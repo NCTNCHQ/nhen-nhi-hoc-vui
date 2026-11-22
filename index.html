@@ -352,6 +352,8 @@ svg.build{width:420px;height:270px}
 @keyframes sway{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-4deg)}}
 .mascot-hang.jump{animation:jump .7s}
 @keyframes jump{30%{transform:translateY(-30px) rotate(-8deg)}60%{transform:translateY(6px) rotate(6deg)}}
+.prpop{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);z-index:60;pointer-events:none;white-space:nowrap;font-size:64px;font-weight:800;color:var(--sun);-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;text-shadow:0 7px 0 rgba(61,44,94,.3);animation:prpop 1.6s ease-out forwards}
+@keyframes prpop{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}30%{transform:translate(-50%,-50%) scale(1)}75%{opacity:1;transform:translate(-50%,-75%) scale(1)}100%{opacity:0;transform:translate(-50%,-110%) scale(.9)}}
 .say{position:absolute;z-index:30;pointer-events:none;background:#fff;border:5px solid var(--ink);border-radius:26px;padding:8px 22px 4px;font-size:26px;font-weight:800;max-width:560px;box-shadow:0 6px 0 rgba(61,44,94,.25);display:none;animation:popin .3s cubic-bezier(.3,1.6,.5,1)}
 .say:before{content:"";position:absolute;left:-22px;top:22px;border:12px solid transparent;border-right:14px solid var(--ink)}
 @keyframes popin{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
@@ -1554,8 +1556,8 @@ function nextGift() { for (const t of [...myThemes(), ...THEME_KEYS]) { const u 
 
 // ---------- Tốc độ đọc ----------
 // ── PHIÊN BẢN: mỗi lần thêm nội dung mới thì TĂNG số này (vd 2.0.0 → 2.1.0) và ghi điều mới vào APP_NOTES ──
-const APP_VER = '2.9.0';
-const APP_NOTES = ["Bảng xếp hạng chung tự có trên mọi máy, không cần nhập mã (chỉ hiện tên gọi của bé)", "Bảng xếp hạng chung: ô ⚙️ Bảng chung nhận luôn link riêng (tiện cho iPhone / máy đã thêm ra màn hình chính)", "Bảng xếp hạng chung: các bé ở nhiều máy cùng xếp hạng (bố mẹ nhập mã gia đình một lần trên mỗi máy)", "Máy tính bảng: cập nhật xong, thoát ra mở lại vẫn giữ bản mới", "Câu hỏi mở khóa / thoát game là phép tính thường dưới 100 (vd 37 + 48, 85 − 29, 7 × 9)", "Máy tính bảng: bàn phím không tự bật lên ở ô nhập tên và tự đóng khi sang màn hình khác", "Giọng đọc qua mạng ổn định hơn (tải trước, tự thử lại, báo khi mạng yếu); bảng ℹ️ cho biết đang dùng giọng nào", "Sửa lỗi: đang khóa màn hình vẫn bấm Cập nhật ngay được", "Máy không có giọng tiếng Việt (vd máy tính bảng Huawei) thì tự đọc bằng giọng qua mạng","Máy tính bảng: nút 🔒 Khóa màn hình (toàn màn hình, nằm ngang), mở khóa bằng câu hỏi dành cho bố mẹ","Đổi phông chữ: chữ a, g viết kiểu chữ in như sách giáo khoa Việt Nam (dùng được cả khi không có mạng)","Có thêm bộ chạy trên máy tính bảng (mở bằng trình duyệt), sao lưu dữ liệu ra file","Tự báo khi có phiên bản mới, bấm một nút là cập nhật", "Có nút ⬅️ Trở về ngay trong lúc làm bài","Chọn lớp → chọn môn → bản đồ bài học, có nút Trở về", "Bài chưa học hiện mờ, phải học xong bài trước (và đạt bài kiểm tra từ 8 điểm) mới mở bài sau", "Bản đồ gom bài thành từng hàng theo cụm ôn tập / chủ đề", "Bộ sưu tập Thủy cung, Công viên khủng long, Khu vườn, Lâu đài: mỗi bộ 32 hình","Toán 5 – thêm Chủ đề 5: Một số hình phẳng, chu vi và diện tích (bài 25–29) và bài kiểm tra chủ đề 5","Toán 5 – thêm Chủ đề 4: Các phép tính với số thập phân (bài 19–24) và bài kiểm tra chủ đề 4","Toán 5 – thêm Chủ đề 3: Một số đơn vị đo diện tích (bài 15–18) và bài kiểm tra chủ đề 3","Lớp 5: hình vẽ mới dễ thương, chữ và ô nhập to hơn, không còn chữ bị hình che","Mở Lớp 5 – Toán 5: Chủ đề 1 (Ôn tập và bổ sung) và Chủ đề 2 (Số thập phân), bài 1–14", "Bàn phím số, ô phân số, hình minh họa và gợi ý cách làm", "Bài kiểm tra cuối mỗi chủ đề (10 câu, đạt từ 8 điểm)","Đổi tên thành Nhện Nhí Học Vui (Mầm non đến Lớp 5)", "3 mức tốc độ mới: Chậm, Vừa, Nhanh", "Thêm mục Thông tin tác giả và Cập nhật ứng dụng", "Tự sao lưu dữ liệu học của các bé"];
+const APP_VER = '2.10.1';
+const APP_NOTES = ["Máy tính bảng: màn hình không tự tắt khi bé đang học (bé để yên quá 10 phút thì máy mới được tắt)","Lời khen phong phú theo mức độ câu hỏi (Xuất sắc, Tuyệt vời, Con giỏi quá…), khen chuỗi đúng liên tiếp và khen sự kiên trì, có đọc to", "Bảng xếp hạng chung tự có trên mọi máy, không cần nhập mã (chỉ hiện tên gọi của bé)", "Bảng xếp hạng chung: ô ⚙️ Bảng chung nhận luôn link riêng (tiện cho iPhone / máy đã thêm ra màn hình chính)", "Bảng xếp hạng chung: các bé ở nhiều máy cùng xếp hạng (bố mẹ nhập mã gia đình một lần trên mỗi máy)", "Máy tính bảng: cập nhật xong, thoát ra mở lại vẫn giữ bản mới", "Câu hỏi mở khóa / thoát game là phép tính thường dưới 100 (vd 37 + 48, 85 − 29, 7 × 9)", "Máy tính bảng: bàn phím không tự bật lên ở ô nhập tên và tự đóng khi sang màn hình khác", "Giọng đọc qua mạng ổn định hơn (tải trước, tự thử lại, báo khi mạng yếu); bảng ℹ️ cho biết đang dùng giọng nào", "Sửa lỗi: đang khóa màn hình vẫn bấm Cập nhật ngay được", "Máy không có giọng tiếng Việt (vd máy tính bảng Huawei) thì tự đọc bằng giọng qua mạng","Máy tính bảng: nút 🔒 Khóa màn hình (toàn màn hình, nằm ngang), mở khóa bằng câu hỏi dành cho bố mẹ","Đổi phông chữ: chữ a, g viết kiểu chữ in như sách giáo khoa Việt Nam (dùng được cả khi không có mạng)","Có thêm bộ chạy trên máy tính bảng (mở bằng trình duyệt), sao lưu dữ liệu ra file","Tự báo khi có phiên bản mới, bấm một nút là cập nhật", "Có nút ⬅️ Trở về ngay trong lúc làm bài","Chọn lớp → chọn môn → bản đồ bài học, có nút Trở về", "Bài chưa học hiện mờ, phải học xong bài trước (và đạt bài kiểm tra từ 8 điểm) mới mở bài sau", "Bản đồ gom bài thành từng hàng theo cụm ôn tập / chủ đề", "Bộ sưu tập Thủy cung, Công viên khủng long, Khu vườn, Lâu đài: mỗi bộ 32 hình","Toán 5 – thêm Chủ đề 5: Một số hình phẳng, chu vi và diện tích (bài 25–29) và bài kiểm tra chủ đề 5","Toán 5 – thêm Chủ đề 4: Các phép tính với số thập phân (bài 19–24) và bài kiểm tra chủ đề 4","Toán 5 – thêm Chủ đề 3: Một số đơn vị đo diện tích (bài 15–18) và bài kiểm tra chủ đề 3","Lớp 5: hình vẽ mới dễ thương, chữ và ô nhập to hơn, không còn chữ bị hình che","Mở Lớp 5 – Toán 5: Chủ đề 1 (Ôn tập và bổ sung) và Chủ đề 2 (Số thập phân), bài 1–14", "Bàn phím số, ô phân số, hình minh họa và gợi ý cách làm", "Bài kiểm tra cuối mỗi chủ đề (10 câu, đạt từ 8 điểm)","Đổi tên thành Nhện Nhí Học Vui (Mầm non đến Lớp 5)", "3 mức tốc độ mới: Chậm, Vừa, Nhanh", "Thêm mục Thông tin tác giả và Cập nhật ứng dụng", "Tự sao lưu dữ liệu học của các bé"];
 const SPEEDS = { cham: { ic: '🐢', n: 'Chậm', rate: 1.1, k: 1 }, vua: { ic: '🚶', n: 'Vừa', rate: 1.35, k: .7 }, nhanh: { ic: '🐇', n: 'Nhanh', rate: 1.6, k: .5 } };
 const SPD = () => SPEEDS[(G.p && G.p.speed) || 'vua'] || SPEEDS.vua;
 const D = ms => Math.round(ms * SPD().k);
@@ -2162,6 +2164,47 @@ function bubDown(e, n) {
     }
   };
 }
+/* ═════════════════ LỜI KHEN THEO MỨC ĐỘ ═════════════════
+   Mức 1: câu dễ • Mức 2: câu vừa • Mức 3: câu khó (nhiều ô, bài kiểm tra, lớp 5)
+   + khen chuỗi đúng liên tiếp, + khen sự kiên trì khi làm lại mới đúng. Không lặp lại câu vừa nói. */
+const PR = {
+  streak: 0, missed: false, recent: [],
+  L1: ['Đúng rồi!', 'Giỏi lắm!', 'Hay quá!', 'Chuẩn luôn!', 'Đúng rồi, con giỏi quá!', 'Tuyệt!', 'Đúng rồi nè!', 'Giỏi ghê!', 'Con làm đúng rồi!', 'Hoan hô!'],
+  L2: ['Tuyệt vời!', 'Con giỏi quá!', 'Xuất sắc!', 'Chính xác luôn!', 'Quá đỉnh!', 'Con làm hay lắm!', 'Giỏi quá đi mất!', 'Siêu thật đó!', 'Tuyệt cú mèo!', 'Đúng quá chuẩn!'],
+  L3: ['Xuất sắc! Câu này khó mà con làm đúng ngay!', 'Tuyệt đỉnh! {n} thông minh quá!', 'Câu khó thế mà con làm được, giỏi quá!', 'Đỉnh của đỉnh luôn!', 'Quá xuất sắc! Ai cũng phục con luôn đó!', 'Thiên tài nhí đây rồi!', 'Hoàn hảo! Con suy nghĩ rất giỏi!'],
+  RETRY: ['Đúng rồi! Con kiên trì giỏi lắm!', 'Làm lại là đúng ngay, giỏi quá!', 'Cố gắng thế là tuyệt lắm!', 'Đúng rồi! Sai rồi sửa là giỏi nhất!', 'Tốt lắm, con không bỏ cuộc!'],
+  STREAK: { 3: ['Ba câu liền đúng hết! Siêu quá!', 'Đúng ba câu liên tiếp rồi, giỏi ghê!'], 5: ['Năm câu liên tiếp! {n} đang cháy lắm! 🔥', 'Năm câu liền không sai! Tuyệt vời!'], 10: ['Mười câu liền không sai câu nào! Vô địch luôn! 🏆', 'Mười câu liên tiếp! {n} là nhà vô địch!'], 15: ['Mười lăm câu liên tiếp! Không ai cản nổi {n}!'], 20: ['Hai mươi câu liền đúng hết! Huyền thoại luôn! 👑'] },
+  EMO: { 1: ['⭐', '👍', '😊', '✨'], 2: ['🌟', '🎉', '💯', '👏'], 3: ['🏆', '🚀', '👑', '💎'] },
+  pickFresh(list) {   // tránh lặp 4 câu gần nhất
+    const fresh = list.filter(t => !this.recent.includes(t)), t = pick(fresh.length ? fresh : list);
+    this.recent.push(t); if (this.recent.length > 4) this.recent.shift();
+    return t;
+  },
+  // level: 1 dễ, 2 vừa, 3 khó. Trả về { text (hiện kèm biểu tượng), say (để đọc), big (có hiện chữ to) }
+  get(level = 1) {
+    const retry = this.missed; this.missed = false;
+    this.streak = retry ? 0 : this.streak + 1;
+    let t, lv = level;
+    const st = !retry && this.STREAK[this.streak];
+    if (st) { t = pick(st); lv = 3; }
+    else if (retry) t = this.pickFresh(this.RETRY);
+    else {
+      if (level === 1 && Math.random() < .25) lv = 2;   // thỉnh thoảng khen "to" hơn cho vui
+      t = this.pickFresh(lv >= 3 ? this.L3 : lv === 2 ? this.L2 : this.L1);
+      if (lv < 3 && Math.random() < .25 && G.p) t = t.replace(/!$/, ` ${this.nm()} ơi!`);
+    }
+    t = t.replace(/\{n\}/g, this.nm());
+    const e = /\p{Extended_Pictographic}/u.test(t) ? '' : ' ' + pick(this.EMO[Math.min(3, lv)]);
+    return { text: t + e, say: t.replace(/[^\p{L}\p{N}\s,.!?]/gu, '').trim(), big: lv >= 2 || !!st };
+  },
+  nm() { const w = pname().trim().split(/\s+/); return w.length >= 3 ? w.slice(-2).join(' ') : w.join(' '); },   // gọi tên thân mật: "Nguyễn Minh Anh" → "Minh Anh"
+  // hiện chữ khen to bay lên giữa màn hình (chỉ phần đầu câu cho gọn)
+  pop(text) {
+    const e = (text.match(/\p{Extended_Pictographic}/u) || [''])[0], head = text.split('!')[0].replace(/\p{Extended_Pictographic}/gu, '').trim();
+    const d = document.createElement('div'); d.className = 'prpop'; d.textContent = (head.length > 22 ? head.split(' ').slice(0, 4).join(' ') : head) + '! ' + e;
+    $('#stage').appendChild(d); setTimeout(() => d.remove(), 1700);
+  },
+};
 function talk(text, ms = 2600, speak = true) {
   const s = $('#say'); s.textContent = text; s.style.display = 'block'; s.style.left = '130px'; s.style.top = '120px';
   s.style.animation = 'none'; void s.offsetWidth; s.style.animation = '';
@@ -2185,8 +2228,9 @@ function tryMatch(n, cnt) {
     if (B.kind === 'abc') {
       const [U, l, s] = B.pairs[n];
       card.el.querySelector('.lower').classList.add('hopL');
-      VOICE.say(`Đúng rồi! ${s}!`);
-      talk(`Đúng rồi! ${U} – ${l}`, 2000, false);
+      const P = PR.get(1); if (P.big) PR.pop(P.text);
+      VOICE.say(`${P.say} ${s}!`);
+      talk(`${P.text} ${U} – ${l}`, 2000, false);
       later(() => { B.busy = false; B.matched++; if (B.matched === 3) later(stepDone, 700); }, 1500);
       return;
     }
@@ -2195,8 +2239,9 @@ function tryMatch(n, cnt) {
     wait(D(100)).then(() => countAloud(cells)).then(() => {
       if (tok !== TOKEN) return;
       B.busy = false; B.matched++;
-      talk(`${pick(['Đúng rồi!', 'Giỏi quá!', 'Tuyệt vời!', 'Chính xác!'])} ${cnt} ${card.name.toLowerCase()}!`, 2000, false);
-      if (B.matched === 3) later(stepDone, D(400));
+      const P = PR.get(1); if (P.big) PR.pop(P.text);
+      talk(`${P.text} ${cnt} ${card.name.toLowerCase()}!`, 2000, false);
+      sayP(P.say, 3500).then(() => { if (tok === TOKEN && B.matched === 3) later(stepDone, D(250)); });
     });
   } else {
     miss(); AU.sfx('wrong'); setMood('sad');
@@ -2261,15 +2306,16 @@ function answerQ(v, el) {
   const seq = r && r.then ? r : wait(D(r ? 400 + r : 200));
   seq.then(() => q.ok && !q.okSpoken ? sayP(q.ok) : null).then(() => {
     if (tok !== TOKEN) return;
-    talk(pick(['Đúng rồi!', 'Giỏi quá!', 'Tuyệt vời!', 'Chính xác!']) + (q.okText ? ' ' + q.okText : ''), 1800, false);
+    const P = PR.get(q.lv || 1); if (P.big) PR.pop(P.text);
+    talk(P.text + (q.okText ? ' ' + q.okText : ''), 2200, false);
     B.q++;
-    later(() => { if (B.q < B.qs.length) renderQ(); else stepDone(); }, D(350));
+    sayP(P.say, 3500).then(() => { if (tok === TOKEN) later(() => { if (B.q < B.qs.length) renderQ(); else stepDone(); }, D(200)); });
   });
 }
 
 /* ═════════════════ BÀI HỌC THEO SÁCH ═════════════════ */
 let LS = null;
-const miss = () => { if (LS) LS.mistakes++; };
+const miss = () => { if (LS) LS.mistakes++; PR.missed = true; };
 function startLesson(subj, idx) {
   const les = CUR[subj][idx];
   saveProg();
@@ -2645,6 +2691,20 @@ if (UPD.web) {
 }
 // Bộ máy tính bảng: xin trình duyệt giữ dữ liệu lâu dài, mở toàn màn hình khi bé bắt đầu chơi
 if (UPD.web && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { });
+/* Giữ màn hình luôn sáng khi bé đang học (máy tính bảng hay tự tắt màn hình khi bé ngồi suy nghĩ).
+   Bé không chạm gì quá 10 phút thì thả ra cho máy tự tắt, đỡ hao pin. */
+const AWAKE = {
+  lock: null, last: Date.now(), IDLE: 10 * 60 * 1000,
+  async on() {
+    this.last = Date.now();
+    if (this.lock || !('wakeLock' in navigator) || document.visibilityState !== 'visible') return;
+    try { this.lock = await navigator.wakeLock.request('screen'); this.lock.addEventListener('release', () => { this.lock = null; }); } catch (e) { this.lock = null; }
+  },
+  off() { if (this.lock) { this.lock.release().catch(() => { }); this.lock = null; } },
+};
+addEventListener('pointerdown', () => AWAKE.on(), true);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - AWAKE.last < AWAKE.IDLE) AWAKE.on(); });
+setInterval(() => { if (Date.now() - AWAKE.last > AWAKE.IDLE) AWAKE.off(); }, 30000);
 function goFull() {
   if (!UPD.web) return;
   const land = () => { try { screen.orientation.lock('landscape').catch(() => { }); } catch (e) { } }; // giữ màn hình nằm ngang
@@ -2680,7 +2740,7 @@ const infoClose = () => { AU.sfx('tap'); $('#ovInfo').classList.remove('on'); };
 function showAuthor() {
   $('#infoPanel').innerHTML = `<div class="wtitle" style="color:var(--grape)">ℹ️ Thông tin ứng dụng</div>
     <div class="infoBox">🕷️ <b>Nhện Nhí Học Vui</b><small>Mầm non đến Lớp 5 • Tiếng Việt • Toán • Màu sắc</small>
-      ✏️ Tác giả: <b>Nguyễn Công Trung</b><br>✉️ congtrung127@gmail.com<small>Phiên bản ${APP_VER}<br>🗣️ Giọng đọc: ${VOICE.v ? 'có sẵn trong máy (' + esc(VOICE.v.name) + ')' : VOICE.net ? 'qua mạng (cần internet)' : 'không có'}</small></div>
+      ✏️ Tác giả: <b>Nguyễn Công Trung</b><br>✉️ congtrung127@gmail.com<small>Phiên bản ${APP_VER}<br>🗣️ Giọng đọc: ${VOICE.v ? 'có sẵn trong máy (' + esc(VOICE.v.name) + ')' : VOICE.net ? 'qua mạng (cần internet)' : 'không có'}<br>💡 Giữ màn hình sáng: ${AWAKE.lock ? 'đang bật ✅' : 'wakeLock' in navigator ? 'có (bật khi bé chạm màn hình)' : 'trình duyệt này không hỗ trợ'}</small></div>
     <button class="btn grape" id="iOk">👍 Đóng</button>`;
   $('#ovInfo').classList.add('on'); $('#iOk').onclick = infoClose;
 }
@@ -3772,7 +3832,8 @@ function q5Right() {
   if (S.tries === 0) S.first++;
   AU.sfx('ok'); setMood('happy'); G.stars++; updateTop();
   VOICE.stop();
-  talk(pick(['Đúng rồi!', 'Giỏi quá!', 'Tuyệt vời!', 'Chính xác!']) + (q.ok ? ' ' + q.ok : ''), 2200);
+  const lv = S.test || (S.B && S.B.length >= 3) || q.k === 'pick' || q.k === 'ord' ? 3 : 2, P = PR.get(lv); if (P.big) PR.pop(P.text);
+  talk(P.text + (q.ok ? ' ' + q.ok : ''), 2600);
   if (q.sol && !S.test) { showSol(q, true); q5NextBtn(); return; }
   later(q5Next, D(1300));
 }
@@ -4620,13 +4681,15 @@ function numberDone() {
   document.querySelectorAll('#fills polyline').forEach(p => p.setAttribute('stroke', '#6cc24a'));
   const it = T.items[T.i], num = it.v, isNum = it.t === 'n'; AU.sfx('tada');
   if (isNum) {
-    $('#tTitle').textContent = `Giỏi quá! Số ${num} – ${WORDS[num]} 🌟`;
-    VOICE.say(`Giỏi quá! Số ${WORDS[num]}!`);
+    const P = PR.get(2); PR.pop(P.text);
+    $('#tTitle').textContent = `${P.text} Số ${num} – ${WORDS[num]}`;
+    VOICE.say(`${P.say} Số ${WORDS[num]}!`);
     for (let k = 0; k < num; k++) later(() => { const s = document.getElementById('st' + k); s.setAttribute('fill', '#ffd23f'); s.setAttribute('stroke', K); }, 150 + k * 80);
   } else {
     const wi = wordInfo(num);
-    $('#tTitle').textContent = `Giỏi quá! ${num} 🌟`;
-    VOICE.say(`Giỏi quá! ${wi.isVan ? 'Vần' : 'Chữ'} ${wi.read}!`);
+    const P = PR.get(2); PR.pop(P.text);
+    $('#tTitle').textContent = `${P.text} ${num}`;
+    VOICE.say(`${P.say} ${wi.isVan ? 'Vần' : 'Chữ'} ${wi.read}!`);
   }
   later(() => {
     T.i++;
