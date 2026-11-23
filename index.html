@@ -379,6 +379,7 @@ svg.build{width:420px;height:270px}
 .sgRow{display:flex;align-items:center;gap:10px;background:#faf7ff;border-radius:16px;padding:6px 10px;font-size:22px}
 .sgRow b{flex:1}.sgK{font-size:15px;font-weight:800;color:#8a7fb0;width:64px}.sgBtns{display:flex;gap:6px}.sgBtns .btn{font-size:16px;padding:5px 12px 3px;margin:0}
 .sgIn{width:100%;font:inherit;font-size:18px;border:4px solid #c9bfe6;border-radius:14px;padding:6px 12px;margin:6px 0;background:#f6f2ff;user-select:text;-webkit-user-select:text}
+.bub.ans.rd,.opt.rd{box-shadow:0 0 0 8px var(--sun),0 8px 0 rgba(61,44,94,.25);transform:scale(1.08);z-index:7}
 .prpop{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);z-index:60;pointer-events:none;white-space:nowrap;font-size:64px;font-weight:800;color:var(--sun);-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;text-shadow:0 7px 0 rgba(61,44,94,.3);animation:prpop 1.6s ease-out forwards}
 @keyframes prpop{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}30%{transform:translate(-50%,-50%) scale(1)}75%{opacity:1;transform:translate(-50%,-75%) scale(1)}100%{opacity:0;transform:translate(-50%,-110%) scale(.9)}}
 .say{position:absolute;z-index:30;pointer-events:none;background:#fff;border:5px solid var(--ink);border-radius:26px;padding:8px 22px 4px;font-size:26px;font-weight:800;max-width:560px;box-shadow:0 6px 0 rgba(61,44,94,.25);display:none;animation:popin .3s cubic-bezier(.3,1.6,.5,1)}
@@ -1583,8 +1584,8 @@ function nextGift() { for (const t of [...myThemes(), ...THEME_KEYS]) { const u 
 
 // ---------- Tốc độ đọc ----------
 // ── PHIÊN BẢN: mỗi lần thêm nội dung mới thì TĂNG số này (vd 2.0.0 → 2.1.0) và ghi điều mới vào APP_NOTES ──
-const APP_VER = '2.11.0';
-const APP_NOTES = ["Mầm non: môn Truyện, thơ, hát (truyện kể lại + câu hỏi, đồng dao đọc theo, bài hát/thơ bố mẹ tự nhập lời hoặc mở YouTube)", "Mầm non: Ôn tập tháng 9–10 (số 4, nhóm 4, thêm bớt, đặc điểm hình, các khối) và môn Tô màu mới (bóng bay, hướng dương, quà Trung thu, khuôn mặt, kính mắt)", "Máy tính bảng: màn hình không tự tắt khi bé đang học (bé để yên quá 10 phút thì máy mới được tắt)","Lời khen phong phú theo mức độ câu hỏi (Xuất sắc, Tuyệt vời, Con giỏi quá…), khen chuỗi đúng liên tiếp và khen sự kiên trì, có đọc to", "Bảng xếp hạng chung tự có trên mọi máy, không cần nhập mã (chỉ hiện tên gọi của bé)", "Bảng xếp hạng chung: ô ⚙️ Bảng chung nhận luôn link riêng (tiện cho iPhone / máy đã thêm ra màn hình chính)", "Bảng xếp hạng chung: các bé ở nhiều máy cùng xếp hạng (bố mẹ nhập mã gia đình một lần trên mỗi máy)", "Máy tính bảng: cập nhật xong, thoát ra mở lại vẫn giữ bản mới", "Câu hỏi mở khóa / thoát game là phép tính thường dưới 100 (vd 37 + 48, 85 − 29, 7 × 9)", "Máy tính bảng: bàn phím không tự bật lên ở ô nhập tên và tự đóng khi sang màn hình khác", "Giọng đọc qua mạng ổn định hơn (tải trước, tự thử lại, báo khi mạng yếu); bảng ℹ️ cho biết đang dùng giọng nào", "Sửa lỗi: đang khóa màn hình vẫn bấm Cập nhật ngay được", "Máy không có giọng tiếng Việt (vd máy tính bảng Huawei) thì tự đọc bằng giọng qua mạng","Máy tính bảng: nút 🔒 Khóa màn hình (toàn màn hình, nằm ngang), mở khóa bằng câu hỏi dành cho bố mẹ","Đổi phông chữ: chữ a, g viết kiểu chữ in như sách giáo khoa Việt Nam (dùng được cả khi không có mạng)","Có thêm bộ chạy trên máy tính bảng (mở bằng trình duyệt), sao lưu dữ liệu ra file","Tự báo khi có phiên bản mới, bấm một nút là cập nhật", "Có nút ⬅️ Trở về ngay trong lúc làm bài","Chọn lớp → chọn môn → bản đồ bài học, có nút Trở về", "Bài chưa học hiện mờ, phải học xong bài trước (và đạt bài kiểm tra từ 8 điểm) mới mở bài sau", "Bản đồ gom bài thành từng hàng theo cụm ôn tập / chủ đề", "Bộ sưu tập Thủy cung, Công viên khủng long, Khu vườn, Lâu đài: mỗi bộ 32 hình","Toán 5 – thêm Chủ đề 5: Một số hình phẳng, chu vi và diện tích (bài 25–29) và bài kiểm tra chủ đề 5","Toán 5 – thêm Chủ đề 4: Các phép tính với số thập phân (bài 19–24) và bài kiểm tra chủ đề 4","Toán 5 – thêm Chủ đề 3: Một số đơn vị đo diện tích (bài 15–18) và bài kiểm tra chủ đề 3","Lớp 5: hình vẽ mới dễ thương, chữ và ô nhập to hơn, không còn chữ bị hình che","Mở Lớp 5 – Toán 5: Chủ đề 1 (Ôn tập và bổ sung) và Chủ đề 2 (Số thập phân), bài 1–14", "Bàn phím số, ô phân số, hình minh họa và gợi ý cách làm", "Bài kiểm tra cuối mỗi chủ đề (10 câu, đạt từ 8 điểm)","Đổi tên thành Nhện Nhí Học Vui (Mầm non đến Lớp 5)", "3 mức tốc độ mới: Chậm, Vừa, Nhanh", "Thêm mục Thông tin tác giả và Cập nhật ứng dụng", "Tự sao lưu dữ liệu học của các bé"];
+const APP_VER = '2.11.1';
+const APP_NOTES = ["Mầm non: đọc to câu hỏi và từng đáp án (đáp án sáng lên khi được đọc), đáp án có hình minh họa thay cho chữ", "Mầm non: môn Truyện, thơ, hát (truyện kể lại + câu hỏi, đồng dao đọc theo, bài hát/thơ bố mẹ tự nhập lời hoặc mở YouTube)", "Mầm non: Ôn tập tháng 9–10 (số 4, nhóm 4, thêm bớt, đặc điểm hình, các khối) và môn Tô màu mới (bóng bay, hướng dương, quà Trung thu, khuôn mặt, kính mắt)", "Máy tính bảng: màn hình không tự tắt khi bé đang học (bé để yên quá 10 phút thì máy mới được tắt)","Lời khen phong phú theo mức độ câu hỏi (Xuất sắc, Tuyệt vời, Con giỏi quá…), khen chuỗi đúng liên tiếp và khen sự kiên trì, có đọc to", "Bảng xếp hạng chung tự có trên mọi máy, không cần nhập mã (chỉ hiện tên gọi của bé)", "Bảng xếp hạng chung: ô ⚙️ Bảng chung nhận luôn link riêng (tiện cho iPhone / máy đã thêm ra màn hình chính)", "Bảng xếp hạng chung: các bé ở nhiều máy cùng xếp hạng (bố mẹ nhập mã gia đình một lần trên mỗi máy)", "Máy tính bảng: cập nhật xong, thoát ra mở lại vẫn giữ bản mới", "Câu hỏi mở khóa / thoát game là phép tính thường dưới 100 (vd 37 + 48, 85 − 29, 7 × 9)", "Máy tính bảng: bàn phím không tự bật lên ở ô nhập tên và tự đóng khi sang màn hình khác", "Giọng đọc qua mạng ổn định hơn (tải trước, tự thử lại, báo khi mạng yếu); bảng ℹ️ cho biết đang dùng giọng nào", "Sửa lỗi: đang khóa màn hình vẫn bấm Cập nhật ngay được", "Máy không có giọng tiếng Việt (vd máy tính bảng Huawei) thì tự đọc bằng giọng qua mạng","Máy tính bảng: nút 🔒 Khóa màn hình (toàn màn hình, nằm ngang), mở khóa bằng câu hỏi dành cho bố mẹ","Đổi phông chữ: chữ a, g viết kiểu chữ in như sách giáo khoa Việt Nam (dùng được cả khi không có mạng)","Có thêm bộ chạy trên máy tính bảng (mở bằng trình duyệt), sao lưu dữ liệu ra file","Tự báo khi có phiên bản mới, bấm một nút là cập nhật", "Có nút ⬅️ Trở về ngay trong lúc làm bài","Chọn lớp → chọn môn → bản đồ bài học, có nút Trở về", "Bài chưa học hiện mờ, phải học xong bài trước (và đạt bài kiểm tra từ 8 điểm) mới mở bài sau", "Bản đồ gom bài thành từng hàng theo cụm ôn tập / chủ đề", "Bộ sưu tập Thủy cung, Công viên khủng long, Khu vườn, Lâu đài: mỗi bộ 32 hình","Toán 5 – thêm Chủ đề 5: Một số hình phẳng, chu vi và diện tích (bài 25–29) và bài kiểm tra chủ đề 5","Toán 5 – thêm Chủ đề 4: Các phép tính với số thập phân (bài 19–24) và bài kiểm tra chủ đề 4","Toán 5 – thêm Chủ đề 3: Một số đơn vị đo diện tích (bài 15–18) và bài kiểm tra chủ đề 3","Lớp 5: hình vẽ mới dễ thương, chữ và ô nhập to hơn, không còn chữ bị hình che","Mở Lớp 5 – Toán 5: Chủ đề 1 (Ôn tập và bổ sung) và Chủ đề 2 (Số thập phân), bài 1–14", "Bàn phím số, ô phân số, hình minh họa và gợi ý cách làm", "Bài kiểm tra cuối mỗi chủ đề (10 câu, đạt từ 8 điểm)","Đổi tên thành Nhện Nhí Học Vui (Mầm non đến Lớp 5)", "3 mức tốc độ mới: Chậm, Vừa, Nhanh", "Thêm mục Thông tin tác giả và Cập nhật ứng dụng", "Tự sao lưu dữ liệu học của các bé"];
 const SPEEDS = { cham: { ic: '🐢', n: 'Chậm', rate: 1.1, k: 1 }, vua: { ic: '🚶', n: 'Vừa', rate: 1.35, k: .7 }, nhanh: { ic: '🐇', n: 'Nhanh', rate: 1.6, k: .5 } };
 const SPD = () => SPEEDS[(G.p && G.p.speed) || 'vua'] || SPEEDS.vua;
 const D = ms => Math.round(ms * SPD().k);
@@ -2285,6 +2286,9 @@ function tryMatch(n, cnt) {
 /* ═════════════════ CÂU HỎI TRẮC NGHIỆM CHUNG ═════════════════ */
 function stageRect(el) { const r = el.getBoundingClientRect(), s = stage.getBoundingClientRect(); return { x: (r.left - s.left) / SC, y: (r.top - s.top) / SC, w: r.width / SC, h: r.height / SC }; }
 const stripT = t => t.replace(/<[^>]+>/g, ' ').replace(/[^\p{L}\p{N}\s,.!?+=−<>-]/gu, '');
+const isMN = () => G.viewGrade === 'mn' || !!(LS && /^mn_/.test(LS.subj));
+// Tên đọc to của một đáp án: o.say, hoặc chữ trong đáp án, hoặc số
+const optLabel = o => o.say || (o.html != null ? stripT(String(o.html)).replace(/\s+/g, ' ').trim() : typeof o.v === 'number' ? (WORDS[o.v] ?? String(o.v)) : String(o.v));
 function startQuiz(qs) { B = { kind: 'quiz', qs, q: 0, busy: false, bubs: {}, cards: {}, chosen: [] }; renderQ(); }
 function renderQ() {
   const q = B.qs[B.q], board = $('#board'); board.innerHTML = ''; $('#web').innerHTML = '';
@@ -2310,7 +2314,15 @@ function renderQ() {
     d.addEventListener('click', () => answerQ(o.v, d));
     board.appendChild(d);
   });
-  const sayIt = () => VOICE.say(q.say || stripT(q.text));
+  // Mầm non (bé chưa biết đọc): đọc câu hỏi rồi đọc lần lượt từng đáp án, đáp án nào đang đọc thì sáng lên
+  const els = [...board.querySelectorAll('.bub.ans, .opt')], labels = order.map(optLabel);
+  const readOpts = isMN() && kind !== 'word' && !q.noRead && labels.every(Boolean);
+  const clearRd = () => els.forEach(e => e.classList.remove('rd'));
+  const sayIt = () => {
+    if (!readOpts) return VOICE.say(q.say || stripT(q.text));
+    VOICE.stop(); clearRd();
+    speakSeq([{ text: q.say || stripT(q.text), show: () => { } }, ...els.map((el, i) => ({ text: labels[i], show: () => { clearRd(); el.classList.add('rd'); } }))], D(900)).then(clearRd);
+  };
   $('#qtext').onclick = sayIt;
   later(sayIt, D(180));
 }
@@ -3051,7 +3063,7 @@ function qSplit(max) {
 }
 function qShape() {
   const types = ['vuong', 'tron', 'tamgiac', 'chunhat'], t = pick(types), others = shuffle(types.filter(x => x !== t)).slice(0, 2);
-  if (Math.random() < .6) return { text: `Đâu là ${SHAPES[t]}?`, kind: 'card', opts: [t, ...others].map(x => ({ v: x, html: shapeSVG(x) })), ans: t, ok: `Đây là ${SHAPES[t]}` };
+  if (Math.random() < .6 || isMN()) return { text: `Đâu là ${SHAPES[t]}?`, kind: 'card', opts: [t, ...others].map(x => ({ v: x, html: shapeSVG(x) })), ans: t, ok: `Đây là ${SHAPES[t]}` };
   return { text: 'Đây là hình gì?', vis: `<div class="bigshape">${shapeSVG(t)}</div>`, kind: 'card', opts: [t, ...others].map(x => ({ v: x, html: `<div class="cap2">${SHAPES[x]}</div>` })), ans: t, ok: `Đây là ${SHAPES[t]}` };
 }
 function qCountShapes() {
@@ -3545,7 +3557,7 @@ CUR.mn_dem = MN_DEM.map(([bai, name, make, rev, head, free]) => ({ id: 'mnd' + b
 const BIGD = n => `<div class="big2" style="font-size:96px;line-height:1">${n}</div>`;
 function qDigit(n) {   // Đâu là chữ số 4?
   const others = shuffle([1, 2, 3, 5, 7].filter(x => x !== n)).slice(0, 2);
-  return { text: `Đâu là chữ số ${n}?`, say: `Đâu là chữ số ${WORDS[n]}?`, kind: 'card', opts: [n, ...others].map(x => ({ v: x, html: BIGD(x) })), ans: n, ok: `Đây là chữ số ${WORDS[n]}` };
+  return { text: `Đâu là chữ số ${n}?`, say: `Đâu là chữ số ${WORDS[n]}?`, noRead: 1, kind: 'card', opts: [n, ...others].map(x => ({ v: x, html: BIGD(x) })), ans: n, ok: `Đây là chữ số ${WORDS[n]}` };
 }
 function qGroupN(n) {   // Nhóm nào có 4 …?
   const v = vpick(), sizes = shuffle([n, n - 1, n === 4 ? 2 : n + 1].filter(x => x > 0));
@@ -3576,7 +3588,7 @@ function qShapeFeat() {
 const MN_BLOCK = { cau: 'khối cầu', tru: 'khối trụ', lapphuong: 'khối vuông', hopcn: 'khối chữ nhật' };
 function qBlockMN() {   // Đâu là khối cầu / khối trụ / khối vuông / khối chữ nhật?
   const ks = Object.keys(MN_BLOCK), t = pick(ks), col = pick(SCOL), set = shuffle([t, ...shuffle(ks.filter(x => x !== t)).slice(0, 2)]);
-  if (Math.random() < .55) return { text: `Đâu là ${MN_BLOCK[t]}?`, kind: 'card', opts: set.map(x => ({ v: x, html: shapeSVG(x, col) })), ans: t, ok: `Đây là ${MN_BLOCK[t]}` };
+  if (Math.random() < .55 || isMN()) return { text: `Đâu là ${MN_BLOCK[t]}?`, kind: 'card', opts: set.map(x => ({ v: x, html: shapeSVG(x, col) })), ans: t, ok: `Đây là ${MN_BLOCK[t]}` };
   return { text: 'Đây là khối gì?', vis: `<div class="bigshape">${shapeSVG(t, col)}</div>`, kind: 'card', opts: set.map(x => ({ v: x, html: `<div class="cap2">${MN_BLOCK[x]}</div>` })), ans: t, ok: `Đây là ${MN_BLOCK[t]}` };
 }
 const BLOCK_LIKE = [['⚽', 'quả bóng', 'cau'], ['🍊', 'quả cam', 'cau'], ['🥫', 'lon nước', 'tru'], ['🕯️', 'cây nến', 'tru'], ['🎲', 'con xúc xắc', 'lapphuong'], ['🧊', 'viên đá', 'lapphuong'], ['🧱', 'viên gạch', 'hopcn'], ['🎁', 'hộp quà', 'hopcn']];
@@ -3715,7 +3727,7 @@ GRADE_TABS.mn.push('mn_ve');
 const YT = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
 const ytBtn = (q, label = '▶️ Tìm trên YouTube') => `<a class="btn small ytb" href="${YT(q)}" target="_blank" rel="noopener">${label}</a>`;
 const storyPg = (emo, txt) => `<div class="stPg"><div class="stEm">${emo.map(e => VZ.emo(e, 92)).join('')}</div><div class="stTx">${txt}</div></div>`;
-const capOpt = (v, t) => ({ v, html: `<div class="cap2" style="font-size:22px;line-height:1.25;padding:0 6px">${t}</div>` });
+const capOpt = (v, t, e) => ({ v, say: t, html: `${e ? VZ.emo(e, 60) : ''}<div class="cap2" style="font-size:20px;line-height:1.2;padding:0 6px">${t}</div>` });
 const MN_TRUYEN = [
   { id: 'gau', name: 'Gấu con bị đau răng', make: () => [
     { t: 'kp', cards: [
@@ -3725,10 +3737,10 @@ const MN_TRUYEN = [
       { t: 'Răng lại trắng khỏe', h: storyPg(['🪥', '😁', '✨'], 'Từ đó, Gấu con chăm đánh răng mỗi ngày. Hàm răng của Gấu con lại trắng và khỏe.') },
     ] },
     { t: 'quiz', qs: shuffle([
-      { text: 'Bạn nào bị đau răng?', kind: 'card', opts: [['gau', '🐻'], ['vit', '🦆'], ['tho', '🐰']].map(([v, e]) => ({ v, html: VZ.emo(e, 90) })), ans: 'gau', ok: 'Gấu con bị đau răng' },
-      { text: 'Vì sao Gấu con bị đau răng?', kind: 'card', opts: [capOpt('a', 'Ăn nhiều kẹo, lười đánh răng'), capOpt('b', 'Chạy nhảy nhiều quá'), capOpt('c', 'Đi ngủ sớm')], ans: 'a', ok: 'Vì Gấu con ăn nhiều kẹo mà lười đánh răng' },
-      { text: 'Muốn có hàm răng khỏe, con cần làm gì?', kind: 'card', opts: [capOpt('a', 'Đánh răng sáng và tối'), capOpt('b', 'Ăn thật nhiều kẹo'), capOpt('c', 'Không cần đánh răng')], ans: 'a', ok: 'Con nhớ đánh răng buổi sáng và buổi tối nhé!' },
-      { text: 'Đâu là đồ dùng để đánh răng?', kind: 'card', opts: [['a', '🪥'], ['b', '🍭'], ['c', '⚽']].map(([v, e]) => ({ v, html: VZ.emo(e, 90) })), ans: 'a', ok: 'Đây là bàn chải đánh răng' },
+      { text: 'Bạn nào bị đau răng?', kind: 'card', opts: [['gau', '🐻', 'Gấu con'], ['vit', '🦆', 'Vịt con'], ['tho', '🐰', 'Thỏ con']].map(([v, e, s]) => ({ v, say: s, html: VZ.emo(e, 90) })), ans: 'gau', ok: 'Gấu con bị đau răng' },
+      { text: 'Vì sao Gấu con bị đau răng?', kind: 'card', opts: [capOpt('a', 'Ăn nhiều kẹo, lười đánh răng', '🍭'), capOpt('b', 'Chạy nhảy nhiều quá', '🏃'), capOpt('c', 'Đi ngủ sớm', '😴')], ans: 'a', ok: 'Vì Gấu con ăn nhiều kẹo mà lười đánh răng' },
+      { text: 'Muốn có hàm răng khỏe, con cần làm gì?', kind: 'card', opts: [capOpt('a', 'Đánh răng sáng và tối', '🪥'), capOpt('b', 'Ăn thật nhiều kẹo', '🍭'), capOpt('c', 'Không cần đánh răng', '🙅')], ans: 'a', ok: 'Con nhớ đánh răng buổi sáng và buổi tối nhé!' },
+      { text: 'Đâu là đồ dùng để đánh răng?', kind: 'card', opts: [['a', '🪥', 'bàn chải'], ['b', '🍭', 'cái kẹo'], ['c', '⚽', 'quả bóng']].map(([v, e, s]) => ({ v, say: s, html: VZ.emo(e, 90) })), ans: 'a', ok: 'Đây là bàn chải đánh răng' },
     ]) },
   ] },
   { id: 'vit', name: 'Vịt con đi học', make: () => [
