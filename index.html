@@ -380,6 +380,12 @@ svg.build{width:420px;height:270px}
 .sgRow b{flex:1}.sgK{font-size:15px;font-weight:800;color:#8a7fb0;width:64px}.sgBtns{display:flex;gap:6px}.sgBtns .btn{font-size:16px;padding:5px 12px 3px;margin:0}
 .sgIn{width:100%;font:inherit;font-size:18px;border:4px solid #c9bfe6;border-radius:14px;padding:6px 12px;margin:6px 0;background:#f6f2ff;user-select:text;-webkit-user-select:text}
 .bub.ans.rd,.opt.rd{box-shadow:0 0 0 8px var(--sun),0 8px 0 rgba(61,44,94,.25);transform:scale(1.08);z-index:7}
+.pmVoices{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 6px}.pmVt{font-size:18px;font-weight:800;color:#8a7fb0}
+.pmVl{display:flex;gap:6px;flex-wrap:wrap;flex:1}.pmVoices .btn{font-size:17px;padding:5px 12px 3px;margin:0}
+.pmVc{font:inherit;font-size:17px;font-weight:800;padding:5px 12px;border-radius:999px;border:3px solid #e4dcf5;background:#fff;color:var(--ink);cursor:pointer}
+.pmVc.on{border-color:var(--leaf);background:#ecfbe3}.pmHeart{margin-left:4px;padding:1px 8px;border-radius:999px;background:#fff0f3;color:#e0405e;filter:grayscale(.6)}.pmHeart.on{filter:none;background:#ffd6df}
+.rcOk{display:flex;gap:8px;align-items:center;font-size:17px;font-weight:700;color:#5b4f86;margin:4px 0 10px;text-align:left}.rcOk input{width:22px;height:22px}
+.btn[disabled]{opacity:.45;pointer-events:none}
 .prpop{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);z-index:60;pointer-events:none;white-space:nowrap;font-size:64px;font-weight:800;color:var(--sun);-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;text-shadow:0 7px 0 rgba(61,44,94,.3);animation:prpop 1.6s ease-out forwards}
 @keyframes prpop{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}30%{transform:translate(-50%,-50%) scale(1)}75%{opacity:1;transform:translate(-50%,-75%) scale(1)}100%{opacity:0;transform:translate(-50%,-110%) scale(.9)}}
 .say{position:absolute;z-index:30;pointer-events:none;background:#fff;border:5px solid var(--ink);border-radius:26px;padding:8px 22px 4px;font-size:26px;font-weight:800;max-width:560px;box-shadow:0 6px 0 rgba(61,44,94,.25);display:none;animation:popin .3s cubic-bezier(.3,1.6,.5,1)}
@@ -1584,8 +1590,8 @@ function nextGift() { for (const t of [...myThemes(), ...THEME_KEYS]) { const u 
 
 // ---------- Tốc độ đọc ----------
 // ── PHIÊN BẢN: mỗi lần thêm nội dung mới thì TĂNG số này (vd 2.0.0 → 2.1.0) và ghi điều mới vào APP_NOTES ──
-const APP_VER = '2.11.1';
-const APP_NOTES = ["Mầm non: đọc to câu hỏi và từng đáp án (đáp án sáng lên khi được đọc), đáp án có hình minh họa thay cho chữ", "Mầm non: môn Truyện, thơ, hát (truyện kể lại + câu hỏi, đồng dao đọc theo, bài hát/thơ bố mẹ tự nhập lời hoặc mở YouTube)", "Mầm non: Ôn tập tháng 9–10 (số 4, nhóm 4, thêm bớt, đặc điểm hình, các khối) và môn Tô màu mới (bóng bay, hướng dương, quà Trung thu, khuôn mặt, kính mắt)", "Máy tính bảng: màn hình không tự tắt khi bé đang học (bé để yên quá 10 phút thì máy mới được tắt)","Lời khen phong phú theo mức độ câu hỏi (Xuất sắc, Tuyệt vời, Con giỏi quá…), khen chuỗi đúng liên tiếp và khen sự kiên trì, có đọc to", "Bảng xếp hạng chung tự có trên mọi máy, không cần nhập mã (chỉ hiện tên gọi của bé)", "Bảng xếp hạng chung: ô ⚙️ Bảng chung nhận luôn link riêng (tiện cho iPhone / máy đã thêm ra màn hình chính)", "Bảng xếp hạng chung: các bé ở nhiều máy cùng xếp hạng (bố mẹ nhập mã gia đình một lần trên mỗi máy)", "Máy tính bảng: cập nhật xong, thoát ra mở lại vẫn giữ bản mới", "Câu hỏi mở khóa / thoát game là phép tính thường dưới 100 (vd 37 + 48, 85 − 29, 7 × 9)", "Máy tính bảng: bàn phím không tự bật lên ở ô nhập tên và tự đóng khi sang màn hình khác", "Giọng đọc qua mạng ổn định hơn (tải trước, tự thử lại, báo khi mạng yếu); bảng ℹ️ cho biết đang dùng giọng nào", "Sửa lỗi: đang khóa màn hình vẫn bấm Cập nhật ngay được", "Máy không có giọng tiếng Việt (vd máy tính bảng Huawei) thì tự đọc bằng giọng qua mạng","Máy tính bảng: nút 🔒 Khóa màn hình (toàn màn hình, nằm ngang), mở khóa bằng câu hỏi dành cho bố mẹ","Đổi phông chữ: chữ a, g viết kiểu chữ in như sách giáo khoa Việt Nam (dùng được cả khi không có mạng)","Có thêm bộ chạy trên máy tính bảng (mở bằng trình duyệt), sao lưu dữ liệu ra file","Tự báo khi có phiên bản mới, bấm một nút là cập nhật", "Có nút ⬅️ Trở về ngay trong lúc làm bài","Chọn lớp → chọn môn → bản đồ bài học, có nút Trở về", "Bài chưa học hiện mờ, phải học xong bài trước (và đạt bài kiểm tra từ 8 điểm) mới mở bài sau", "Bản đồ gom bài thành từng hàng theo cụm ôn tập / chủ đề", "Bộ sưu tập Thủy cung, Công viên khủng long, Khu vườn, Lâu đài: mỗi bộ 32 hình","Toán 5 – thêm Chủ đề 5: Một số hình phẳng, chu vi và diện tích (bài 25–29) và bài kiểm tra chủ đề 5","Toán 5 – thêm Chủ đề 4: Các phép tính với số thập phân (bài 19–24) và bài kiểm tra chủ đề 4","Toán 5 – thêm Chủ đề 3: Một số đơn vị đo diện tích (bài 15–18) và bài kiểm tra chủ đề 3","Lớp 5: hình vẽ mới dễ thương, chữ và ô nhập to hơn, không còn chữ bị hình che","Mở Lớp 5 – Toán 5: Chủ đề 1 (Ôn tập và bổ sung) và Chủ đề 2 (Số thập phân), bài 1–14", "Bàn phím số, ô phân số, hình minh họa và gợi ý cách làm", "Bài kiểm tra cuối mỗi chủ đề (10 câu, đạt từ 8 điểm)","Đổi tên thành Nhện Nhí Học Vui (Mầm non đến Lớp 5)", "3 mức tốc độ mới: Chậm, Vừa, Nhanh", "Thêm mục Thông tin tác giả và Cập nhật ứng dụng", "Tự sao lưu dữ liệu học của các bé"];
+const APP_VER = '2.12.0';
+const APP_NOTES = ["Thơ, đồng dao, bài hát: bố mẹ ghi âm giọng đọc, chia sẻ cho các gia đình khác (chờ duyệt), bình chọn ❤️ – giọng nhiều tim phát trước; giọng máy đọc thơ chậm và ngắt nhịp mềm hơn", "Mầm non: đọc to câu hỏi và từng đáp án (đáp án sáng lên khi được đọc), đáp án có hình minh họa thay cho chữ", "Mầm non: môn Truyện, thơ, hát (truyện kể lại + câu hỏi, đồng dao đọc theo, bài hát/thơ bố mẹ tự nhập lời hoặc mở YouTube)", "Mầm non: Ôn tập tháng 9–10 (số 4, nhóm 4, thêm bớt, đặc điểm hình, các khối) và môn Tô màu mới (bóng bay, hướng dương, quà Trung thu, khuôn mặt, kính mắt)", "Máy tính bảng: màn hình không tự tắt khi bé đang học (bé để yên quá 10 phút thì máy mới được tắt)","Lời khen phong phú theo mức độ câu hỏi (Xuất sắc, Tuyệt vời, Con giỏi quá…), khen chuỗi đúng liên tiếp và khen sự kiên trì, có đọc to", "Bảng xếp hạng chung tự có trên mọi máy, không cần nhập mã (chỉ hiện tên gọi của bé)", "Bảng xếp hạng chung: ô ⚙️ Bảng chung nhận luôn link riêng (tiện cho iPhone / máy đã thêm ra màn hình chính)", "Bảng xếp hạng chung: các bé ở nhiều máy cùng xếp hạng (bố mẹ nhập mã gia đình một lần trên mỗi máy)", "Máy tính bảng: cập nhật xong, thoát ra mở lại vẫn giữ bản mới", "Câu hỏi mở khóa / thoát game là phép tính thường dưới 100 (vd 37 + 48, 85 − 29, 7 × 9)", "Máy tính bảng: bàn phím không tự bật lên ở ô nhập tên và tự đóng khi sang màn hình khác", "Giọng đọc qua mạng ổn định hơn (tải trước, tự thử lại, báo khi mạng yếu); bảng ℹ️ cho biết đang dùng giọng nào", "Sửa lỗi: đang khóa màn hình vẫn bấm Cập nhật ngay được", "Máy không có giọng tiếng Việt (vd máy tính bảng Huawei) thì tự đọc bằng giọng qua mạng","Máy tính bảng: nút 🔒 Khóa màn hình (toàn màn hình, nằm ngang), mở khóa bằng câu hỏi dành cho bố mẹ","Đổi phông chữ: chữ a, g viết kiểu chữ in như sách giáo khoa Việt Nam (dùng được cả khi không có mạng)","Có thêm bộ chạy trên máy tính bảng (mở bằng trình duyệt), sao lưu dữ liệu ra file","Tự báo khi có phiên bản mới, bấm một nút là cập nhật", "Có nút ⬅️ Trở về ngay trong lúc làm bài","Chọn lớp → chọn môn → bản đồ bài học, có nút Trở về", "Bài chưa học hiện mờ, phải học xong bài trước (và đạt bài kiểm tra từ 8 điểm) mới mở bài sau", "Bản đồ gom bài thành từng hàng theo cụm ôn tập / chủ đề", "Bộ sưu tập Thủy cung, Công viên khủng long, Khu vườn, Lâu đài: mỗi bộ 32 hình","Toán 5 – thêm Chủ đề 5: Một số hình phẳng, chu vi và diện tích (bài 25–29) và bài kiểm tra chủ đề 5","Toán 5 – thêm Chủ đề 4: Các phép tính với số thập phân (bài 19–24) và bài kiểm tra chủ đề 4","Toán 5 – thêm Chủ đề 3: Một số đơn vị đo diện tích (bài 15–18) và bài kiểm tra chủ đề 3","Lớp 5: hình vẽ mới dễ thương, chữ và ô nhập to hơn, không còn chữ bị hình che","Mở Lớp 5 – Toán 5: Chủ đề 1 (Ôn tập và bổ sung) và Chủ đề 2 (Số thập phân), bài 1–14", "Bàn phím số, ô phân số, hình minh họa và gợi ý cách làm", "Bài kiểm tra cuối mỗi chủ đề (10 câu, đạt từ 8 điểm)","Đổi tên thành Nhện Nhí Học Vui (Mầm non đến Lớp 5)", "3 mức tốc độ mới: Chậm, Vừa, Nhanh", "Thêm mục Thông tin tác giả và Cập nhật ứng dụng", "Tự sao lưu dữ liệu học của các bé"];
 const SPEEDS = { cham: { ic: '🐢', n: 'Chậm', rate: 1.1, k: 1 }, vua: { ic: '🚶', n: 'Vừa', rate: 1.35, k: .7 }, nhanh: { ic: '🐇', n: 'Nhanh', rate: 1.6, k: .5 } };
 const SPD = () => SPEEDS[(G.p && G.p.speed) || 'vua'] || SPEEDS.vua;
 const D = ms => Math.round(ms * SPD().k);
@@ -1748,7 +1754,7 @@ const NETV = {
   fill() { for (const it of this.q) if (!this.assign(it)) break; },   // tải trước các câu sắp đọc
   add(text, h = {}) {
     const parts = this.split(text); if (!parts.length) { h.onend && h.onend(); return; }
-    parts.forEach((p, i) => this.q.push({ t: p, fast: h.fast, onstart: i === 0 ? h.onstart : null, onend: i === parts.length - 1 ? h.onend : null }));
+    parts.forEach((p, i) => this.q.push({ t: p, fast: h.fast, slow: h.slow, onstart: i === 0 ? h.onstart : null, onend: i === parts.length - 1 ? h.onend : null }));
     this.fill(); if (!this.cur) this.next();
   },
   release(it) { const a = it.el; if (!a) return; a.onended = a.onerror = a.onplaying = null; try { a.pause(); } catch (e) { } a._it = null; it.el = null; },
@@ -1764,7 +1770,7 @@ const NETV = {
       it.onend && it.onend(); this.fill(); this.next();
     };
     const play = () => { try { const p = el.play(); if (p && p.catch) p.catch(e => { if (e && e.name === 'NotAllowedError') fin(false); }); } catch (e) { fin(false); } };
-    el.defaultPlaybackRate = el.playbackRate = Math.max(.9, Math.min(1.8, SPD().rate / 1.1 * (it.fast ? 1.15 : 1)));
+    el.defaultPlaybackRate = el.playbackRate = Math.max(.8, Math.min(1.8, SPD().rate / 1.1 * (it.fast ? 1.15 : 1) * (it.slow ? .88 : 1)));
     el.onplaying = () => { if (started) return; started = true; it.onstart && it.onstart(); clearTimeout(to); to = setTimeout(() => fin(true), 20000); };
     el.onended = () => fin(true);
     el.onerror = () => { if (it.retry) return fin(false); it.retry = 1; el.src = this.url(it.t) + '&r=' + Date.now(); play(); };   // lỗi thì thử lại 1 lần
@@ -1813,7 +1819,7 @@ const VOICE = {
     if (!AU.voice || !this.ok) return false;
     if (!this.v) { NETV.add(text, h); return true; }
     const u = new SpeechSynthesisUtterance(text);
-    u.voice = this.v; u.lang = this.v.lang; u.rate = Math.min(2, SPD().rate * (h.fast ? 1.1 : 1)); u.pitch = 1.15;
+    u.voice = this.v; u.lang = this.v.lang; u.rate = Math.min(2, SPD().rate * (h.fast ? 1.1 : 1) * (h.slow ? .8 : 1)); u.pitch = h.slow ? 1.25 : 1.15;
     u.onstart = () => { AU.duck(true); h.onstart && h.onstart(); };
     u.onend = u.onerror = () => { AU.duck(false); h.onend && h.onend(); };
     (this.keep = this.keep || []).push(u); if (this.keep.length > 30) this.keep.shift();
@@ -1839,7 +1845,7 @@ function speakSeq(list, gap) {
     SKIP = () => { VOICE.stop(); finish(); };
     const fast = list.length >= 6;   // đếm nhiều thì đọc nhanh hơn một chút
     if (VOICE.ok && AU.voice) {
-      list.forEach((it, j) => VOICE.sayQ(it.text, { fast, onstart: () => showUpTo(j), onend: () => { if (j === list.length - 1) setTimeout(finish, 40); } }));
+      list.forEach((it, j) => VOICE.sayQ(it.text, { fast, slow: it.slow, onstart: () => showUpTo(j), onend: () => { if (j === list.length - 1) setTimeout(finish, 40); } }));
       // dự phòng nếu giọng đọc bị kẹt: tự hiện mục tiếp theo
       let last = -2, t0 = Date.now();
       wd = setInterval(() => {
@@ -1924,6 +1930,7 @@ function buildScene(t = 'xe') {
 
 /* ═════════════════ ĐIỀU HƯỚNG ═════════════════ */
 function show(id) {
+  if (typeof stopPAud === 'function') stopPAud();
   TOKEN++; VOICE.seq = 0;
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();   // đóng bàn phím ảo khi đổi màn hình
   document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === id));
@@ -3755,18 +3762,124 @@ const DONG_DAO = [
   { id: 'dungdang', name: 'Đồng dao: Dung dăng dung dẻ', emo: ['👧', '👦', '🐐', '🐸', '🐔'], lines: ['Dung dăng dung dẻ', 'Dắt trẻ đi chơi', 'Đến ngõ nhà trời', 'Lạy cậu, lạy mợ', 'Cho cháu về quê', 'Cho dê đi học', 'Cho cóc ở nhà', 'Cho gà bới bếp', 'Ngồi xệp xuống đây!'] },
   { id: 'nuna', name: 'Đồng dao: Nu na nu nống', emo: ['🐝', '🍠', '🐸', '🐔'], lines: ['Nu na nu nống', 'Cái cống nằm trong', 'Cái ong nằm ngoài', 'Củ khoai chấm mật', 'Phật ngồi phật khóc', 'Con cóc nhảy ra', 'Con gà ú ụ', 'Nhà mụ thổi xôi', 'Nhà tôi nấu chè', 'Tay ai có nhẫn', 'Thì rụt tay vào!'] },
 ];
+// ── Giọng đọc của bố mẹ: ghi âm trên máy, chia sẻ (chờ duyệt), nghe và bình chọn ❤️ ──
+const RECV = {
+  dev() { if (!DB.d.devId) { DB.d.devId = Math.random().toString(36).slice(2) + Date.now().toString(36); DB.save(); } return DB.d.devId; },
+  own(key) { try { return JSON.parse(localStorage.getItem('nn_rec_' + key) || 'null'); } catch (e) { return null; } },
+  saveOwn(key, r) { try { localStorage.setItem('nn_rec_' + key, JSON.stringify(r)); return true; } catch (e) { return false; } },
+  delOwn(key) { try { localStorage.removeItem('nn_rec_' + key); } catch (e) { } },
+  cached(id) { try { return JSON.parse(localStorage.getItem('nn_rc_' + id) || 'null'); } catch (e) { return null; } },
+  cache(id, r) {   // nhớ tối đa 12 giọng đã tải để lần sau nghe không cần mạng
+    try { const ix = JSON.parse(localStorage.getItem('nn_rc_ix') || '[]').filter(x => x !== id); ix.push(id); while (ix.length > 12) localStorage.removeItem('nn_rc_' + ix.shift()); localStorage.setItem('nn_rc_' + id, JSON.stringify(r)); localStorage.setItem('nn_rc_ix', JSON.stringify(ix)); } catch (e) { }
+  },
+  voted(id) { return !!(DB.d.votes || {})[id]; },
+  get(id) { const c = this.cached(id); if (c) return Promise.resolve(c); return LB.call({ op: 'rec_get', id }, 45000).then(r => { if (!r || !r.ok || !r.b64) throw 0; const v = { mime: r.mime, b64: r.b64 }; this.cache(id, v); return v; }); },
+  list(key) { return LB.call({ op: 'rec_list', song: key }).then(r => (r && r.ok ? r.recs || [] : [])).catch(() => []); },
+  url: r => 'data:' + r.mime + ';base64,' + r.b64,
+};
+let PAUD = null;
+function stopPAud() { if (PAUD) { try { PAUD.pause(); } catch (e) { } PAUD = null; } }
+// Giọng máy đọc thơ: ngắt nhịp giữa câu, đọc chậm và mềm hơn
+const poemTxt = l => { const w = String(l).replace(/[!.?…]+$/, '').trim().split(/\s+/); return (w.length >= 4 ? w.slice(0, Math.ceil(w.length / 2)).join(' ') + ', ' + w.slice(Math.ceil(w.length / 2)).join(' ') : w.join(' ')) + '.'; };
 // Bài đọc theo từng câu: chữ sáng lên đúng lúc giọng đọc tới câu đó
 function startPoem(p) {
+  const key = p.key || ('dd:' + p.id), lines = p.lines && p.lines.length ? p.lines : [p.name];
+  VOICE.stop(); stopPAud();
   $('#board').innerHTML = `<div class="q5 poem5"><div class="q5h"><span class="q5tag" style="background:var(--leaf)">📜 ${esc(p.name)}</span>${p.note ? `<span class="pmNote">${esc(p.note)}</span>` : ''}</div>
-    <div class="pmWrap"><div class="pmEm">${(p.emo || []).map(e => VZ.emo(e, 70)).join('')}</div><div class="pmLines">${p.lines.map(l => `<div class="pmL">${esc(l)}</div>`).join('')}</div></div>
-    <div class="kpn"><button class="btn blue small" id="pmAgain">🔁 Đọc lại</button>${p.url ? `<a class="btn small ytb" href="${esc(p.url)}" target="_blank" rel="noopener">▶️ Mở video</a>` : ''}<button class="btn" id="pmDone">✅ Xong</button></div></div>`;
+    <div class="pmWrap"><div class="pmEm">${(p.emo || []).map(e => VZ.emo(e, 70)).join('')}</div><div class="pmLines">${lines.map(l => `<div class="pmL">${esc(l)}</div>`).join('')}</div></div>
+    <div class="pmVoices"><span class="pmVt">🎧 Giọng đọc:</span><span id="pmVl" class="pmVl"></span><button class="btn small grape" id="pmRec">🎙️ Bố mẹ ghi âm</button></div>
+    <div class="kpn"><button class="btn blue small" id="pmAgain">🔁 Nghe lại</button>${p.url ? `<a class="btn small ytb" href="${esc(p.url)}" target="_blank" rel="noopener">▶️ Mở video</a>` : ''}<button class="btn" id="pmDone">✅ Xong</button></div></div>`;
   const els = [...document.querySelectorAll('.pmL')];
-  const read = () => { els.forEach(e => e.classList.remove('on', 'did')); speakSeq(els.map((e, i) => ({ text: p.lines[i], show: () => { els.forEach(x => x.classList.remove('on')); if (i) els[i - 1].classList.add('did'); e.classList.add('on'); } })), D(1400)).then(() => els.forEach(e => e.classList.remove('on'))); };
-  later(read, D(500));
-  $('#pmAgain').onclick = () => { AU.sfx('tap'); VOICE.stop(); read(); };
-  $('#pmDone').onclick = () => { AU.sfx('tap'); VOICE.stop(); const P = PR.get(1); PR.pop(P.text); G.stars += 2; updateTop(); sayP(P.say, 3000).then(stepDone); };
+  const hl = i => els.forEach((e, j) => { e.classList.toggle('on', j === i); e.classList.toggle('did', i >= 0 && j < i); });
+  const readTTS = () => { stopPAud(); VOICE.stop(); hl(-1); speakSeq(lines.map((l, i) => ({ text: poemTxt(l), slow: 1, show: () => hl(i) })), D(1600)).then(() => els.forEach(e => e.classList.remove('on'))); };
+  const playRec = r => {
+    VOICE.stop(); stopPAud(); hl(-1);
+    const a = PAUD = new Audio(RECV.url(r)), w = lines.map(l => l.length + 8), tot = w.reduce((s, x) => s + x, 0);
+    a.ontimeupdate = () => { const d = isFinite(a.duration) && a.duration > 0 ? a.duration : (r.dur || 0); if (!d) return; let t = a.currentTime / d * tot, i = 0; while (i < w.length - 1 && t > w[i]) { t -= w[i]; i++; } hl(i); };
+    a.onended = () => { els.forEach(e => e.classList.remove('on')); };
+    const pr = a.play(); if (pr && pr.catch) pr.catch(() => { });
+  };
+  let cur = null; const voices = [];
+  const own = RECV.own(key); if (own) voices.push({ id: 'own', name: own.name || 'Bố mẹ nhà mình', own: 1, rec: own });
+  const renderV = () => {
+    $('#pmVl').innerHTML = [`<button class="pmVc ${cur === 'tts' ? 'on' : ''}" data-v="tts">🤖 Nhện Nhí</button>`,
+      ...voices.map(v => `<button class="pmVc ${cur === v.id ? 'on' : ''}" data-v="${esc(v.id)}">${v.own ? '⭐' : '👤'} ${esc(v.name)}${v.own ? '' : ` <span class="pmHeart ${RECV.voted(v.id) ? 'on' : ''}" data-h="${esc(v.id)}">❤️ ${v.votes || 0}</span>`}</button>`)].join('');
+    document.querySelectorAll('.pmVc').forEach(b => b.onclick = e => { if (e.target.closest('.pmHeart')) return; AU.sfx('tap'); play(b.dataset.v); });
+    document.querySelectorAll('.pmHeart').forEach(h => h.onclick = e => { e.stopPropagation(); vote(h.dataset.h); });
+  };
+  const play = id => {
+    cur = id; renderV();
+    if (id === 'tts') return readTTS();
+    const v = voices.find(x => x.id === id); if (!v) return readTTS();
+    if (v.own) return playRec(v.rec);
+    talk('⏳ Đang tải giọng đọc…', 1500, false);
+    RECV.get(id).then(r => { if (cur === id) playRec(Object.assign({ dur: v.dur }, r)); })
+      .catch(() => { talk('📶 Chưa tải được giọng đọc, Nhện Nhí đọc thay nhé!', 2600); cur = 'tts'; renderV(); readTTS(); });
+  };
+  const vote = id => {
+    if (RECV.voted(id)) { talk('Con đã thả tim cho giọng đọc này rồi! ❤️', 2000); return; }
+    AU.sfx('pop', 5); const v = voices.find(x => x.id === id); if (v) { v.votes = (v.votes || 0) + 1; }
+    (DB.d.votes || (DB.d.votes = {}))[id] = 1; DB.save(); renderV(); talk('❤️ Cảm ơn con đã bình chọn!', 1800);
+    LB.call({ op: 'rec_vote', id, dev: RECV.dev() }).then(r => { if (r && r.ok && v) { v.votes = r.votes; renderV(); } }).catch(() => { });
+  };
+  // Bắt đầu: giọng bố mẹ nhà mình → giọng được thả tim nhiều nhất → Nhện Nhí đọc
+  let started = false; const start = () => { if (started || !$('#pmVl')) return; started = true; play(voices[0] ? voices[0].id : 'tts'); };
+  renderV();
+  if (LB.cfg) RECV.list(key).then(rs => { if (!$('#pmVl')) return; voices.push(...rs.slice(0, 5)); renderV(); start(); });
+  setTimeout(start, D(2200));
+  $('#pmAgain').onclick = () => { AU.sfx('tap'); play(cur || 'tts'); };
+  $('#pmRec').onclick = () => { AU.sfx('tap'); stopPAud(); VOICE.stop(); parentGate('Ghi âm giọng đọc', () => openRecorder(key, p.name, r => { const i = voices.findIndex(v => v.own); const v = { id: 'own', name: r.name || 'Bố mẹ nhà mình', own: 1, rec: r }; if (i >= 0) voices[i] = v; else voices.unshift(v); play('own'); })); };
+  $('#pmDone').onclick = () => { AU.sfx('tap'); VOICE.stop(); stopPAud(); if (p.onDone) return p.onDone(); const P = PR.get(1); PR.pop(P.text); G.stars += 2; updateTop(); sayP(P.say, 3000).then(stepDone); };
 }
-// Bài hát, bài thơ của bé: tên bài theo tờ ôn tập của cô; lời do bố mẹ tự nhập
+// Bảng ghi âm cho bố mẹ (tối đa 2 phút)
+function openRecorder(key, title, onSaved) {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) { talk('Trình duyệt này chưa ghi âm được 😿', 2600); return; }
+  const mime = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/webm'].find(t => MediaRecorder.isTypeSupported(t)) || '';
+  let mr = null, chunks = [], blob = null, t0 = 0, timer = null, dur = 0, stream = null;
+  $('#infoPanel').innerHTML = `<div class="wtitle" style="color:var(--grape)">🎙️ Ghi âm: ${esc(title)}</div>
+    <div class="updMsg" id="rcMsg">Bấm <b>⏺ Bắt đầu</b> rồi đọc (hoặc hát) thật truyền cảm nhé. Tối đa 2 phút.</div>
+    <div class="updRow" style="margin-bottom:10px"><button class="btn coral" id="rcGo">⏺ Bắt đầu</button><button class="btn blue" id="rcPlay" disabled>▶️ Nghe lại</button></div>
+    <input id="rcName" class="sgIn" maxlength="30" placeholder="Tên hiển thị, ví dụ: Mẹ bé Na">
+    <label class="rcOk"><input type="checkbox" id="rcAgree"> Tôi đồng ý chia sẻ giọng đọc này cho các gia đình khác dùng app nghe</label>
+    <div class="updRow"><button class="btn small" id="rcSave" disabled>💾 Lưu cho bé nhà mình</button><button class="btn small grape" id="rcShare" disabled>📤 Lưu và chia sẻ</button><button class="btn gray small" id="rcX">✕ Thôi</button></div>`;
+  $('#ovInfo').classList.add('on');
+  const msg = t => { $('#rcMsg').innerHTML = t; };
+  const old = RECV.own(key); if (old && old.name) $('#rcName').value = old.name;
+  const close = () => { clearInterval(timer); if (mr && mr.state !== 'inactive') mr.stop(); if (stream) stream.getTracks().forEach(t => t.stop()); stopPAud(); $('#ovInfo').classList.remove('on'); };
+  const stop = () => { if (mr && mr.state !== 'inactive') mr.stop(); };
+  $('#rcX').onclick = () => { AU.sfx('tap'); close(); };
+  $('#rcGo').onclick = () => {
+    if (mr && mr.state === 'recording') return stop();
+    navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }).then(s => {
+      stream = s; chunks = []; blob = null;
+      mr = new MediaRecorder(s, Object.assign({ audioBitsPerSecond: 24000 }, mime ? { mimeType: mime } : {}));
+      mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+      mr.onstop = () => {
+        clearInterval(timer); dur = Math.round((Date.now() - t0) / 1000); s.getTracks().forEach(t => t.stop());
+        blob = new Blob(chunks, { type: (mr.mimeType || mime || 'audio/webm').split(';')[0] });
+        $('#rcGo').textContent = '⏺ Ghi lại'; $('#rcPlay').disabled = $('#rcSave').disabled = $('#rcShare').disabled = false;
+        msg(`✅ Đã ghi ${dur} giây. Bấm <b>▶️ Nghe lại</b> để kiểm tra.`);
+      };
+      mr.start(1000); t0 = Date.now(); $('#rcGo').textContent = '⏹ Dừng';
+      $('#rcPlay').disabled = $('#rcSave').disabled = $('#rcShare').disabled = true;
+      timer = setInterval(() => { const s2 = Math.round((Date.now() - t0) / 1000); msg(`🔴 Đang ghi… ${s2} giây`); if (s2 >= 120) stop(); }, 500);
+    }).catch(() => msg('😿 Chưa dùng được micro. Bố mẹ bấm <b>Cho phép</b> khi trình duyệt hỏi, hoặc mở quyền Micrô cho trình duyệt trong Cài đặt.'));
+  };
+  $('#rcPlay').onclick = () => { if (!blob) return; stopPAud(); PAUD = new Audio(URL.createObjectURL(blob)); PAUD.play().catch(() => { }); };
+  const toRec = () => new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => { const u = String(fr.result), i = u.indexOf(','); res({ mime: blob.type || 'audio/webm', b64: u.slice(i + 1), dur, name: ($('#rcName').value || '').trim().slice(0, 30) }); }; fr.onerror = rej; fr.readAsDataURL(blob); });
+  $('#rcSave').onclick = () => toRec().then(r => { if (!RECV.saveOwn(key, r)) return msg('😿 Máy hết chỗ lưu. Bố mẹ xóa bớt bản ghi khác nhé.'); AU.sfx('ok'); close(); onSaved && onSaved(r); });
+  $('#rcShare').onclick = () => {
+    if (!$('#rcAgree').checked) return msg('☑️ Bố mẹ tích ô <b>đồng ý chia sẻ</b> trước khi gửi nhé.');
+    toRec().then(r => {
+      RECV.saveOwn(key, r); msg('⏳ Đang gửi bản ghi…'); $('#rcShare').disabled = true;
+      return LB.call({ op: 'rec_up', song: key, name: r.name, dur: r.dur, mime: r.mime, b64: r.b64 }, 60000).then(x => {
+        if (!x || !x.ok) throw new Error(x && x.err || 'lỗi');
+        AU.sfx('tada'); msg('🎉 Đã gửi! Bản ghi sẽ hiện cho các bé sau khi được <b>duyệt</b>. Trên máy nhà mình thì nghe được ngay.');
+        setTimeout(() => { close(); onSaved && onSaved(r); }, 2600);
+      });
+    }).catch(e => { $('#rcShare').disabled = false; msg('😿 Chưa gửi được: ' + esc(e.message === 'Failed to fetch' ? 'không có mạng' : e.message || 'lỗi') + '. Bản ghi vẫn đã lưu trên máy.'); });
+  };
+}// Bài hát, bài thơ của bé: tên bài theo tờ ôn tập của cô; lời do bố mẹ tự nhập
 const MN_BAI = [
   ['hat', 'Em đi mẫu giáo'], ['hat', 'Trường chúng cháu là trường mầm non'], ['hat', 'Đêm Trung thu'], ['hat', 'Cái mũi'], ['hat', 'Bé khỏe bé ngoan'], ['hat', 'Mời bạn ăn'],
   ['tho', 'Bé tới trường'], ['tho', 'Trung thu của bé'], ['tho', 'Bé ơi'],
@@ -3774,13 +3887,14 @@ const MN_BAI = [
 function songList() { const own = (DB.d.songs || {}); return [...MN_BAI.map(([k, t]) => ({ k, t })), ...Object.keys(own).filter(t => !MN_BAI.some(b => b[1] === t)).map(t => ({ k: own[t].k || 'hat', t }))]; }
 function startSongs() {
   const own = DB.d.songs || (DB.d.songs = {});
+  let CNT = {}; if (LB.cfg) LB.call({ op: 'rec_counts' }).then(r => { if (r && r.ok && $('.song5')) { CNT = r.counts || {}; draw(); } }).catch(() => { });
   const draw = () => {
     $('#board').innerHTML = `<div class="q5 song5"><div class="q5h"><span class="q5tag" style="background:var(--coral)">🎵 Bài hát &amp; bài thơ của bé</span></div>
       <div class="sgInfo">Bài hát, bài thơ có tác giả nên game không có sẵn lời. Bố mẹ bấm <b>▶️ YouTube</b> cho bé nghe, hoặc bấm <b>✏️ Lời</b> để chép lời từ vở của cô vào — game sẽ đọc từng câu cho bé đọc theo.</div>
       <div class="sgList">${songList().map(s => { const o = own[s.t]; return `<div class="sgRow"><span class="sgK">${s.k === 'tho' ? '📜 Thơ' : '🎵 Hát'}</span><b>${esc(s.t)}</b>
-        <span class="sgBtns">${o && o.lines && o.lines.length ? `<button class="btn small" data-play="${esc(s.t)}">🔊 Đọc theo</button>` : ''}<a class="btn small ytb" href="${o && o.url ? esc(o.url) : YT((s.k === 'tho' ? 'bài thơ ' : 'bài hát ') + s.t + ' mầm non')}" target="_blank" rel="noopener">▶️ YouTube</a><button class="btn gray small" data-edit="${esc(s.t)}">✏️ Lời</button></span></div>`; }).join('')}</div>
+        <span class="sgBtns"><button class="btn small" data-play="${esc(s.t)}">🎧 Nghe${CNT['bh:' + s.t] ? ` <small>(${CNT['bh:' + s.t]} giọng)</small>` : ''}</button><a class="btn small ytb" href="${o && o.url ? esc(o.url) : YT((s.k === 'tho' ? 'bài thơ ' : 'bài hát ') + s.t + ' mầm non')}" target="_blank" rel="noopener">▶️ YouTube</a><button class="btn gray small" data-edit="${esc(s.t)}">✏️ Lời</button></span></div>`; }).join('')}</div>
       <div class="kpn"><button class="btn blue small" id="sgAdd">➕ Thêm bài khác</button><button class="btn" id="sgDone">✅ Xong</button></div></div>`;
-    document.querySelectorAll('[data-play]').forEach(b => b.onclick = () => { AU.sfx('tap'); const t = b.dataset.play, o = own[t]; startPoem({ name: t, lines: o.lines, url: o.url, emo: ['🎵', '🎤'], note: 'Lời do bố mẹ nhập' }); $('#pmDone').onclick = () => { AU.sfx('tap'); VOICE.stop(); draw(); }; });
+    document.querySelectorAll('[data-play]').forEach(b => b.onclick = () => { AU.sfx('tap'); const t = b.dataset.play, o = own[t] || {}; startPoem({ name: t, key: 'bh:' + t, lines: o.lines, url: o.url, emo: ['🎵', '🎤'], note: o.lines && o.lines.length ? 'Lời do bố mẹ nhập' : 'Chưa có lời – bố mẹ bấm ✏️ Lời để thêm', onDone: draw }); });
     document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => { AU.sfx('tap'); parentGate('Nhập lời bài', () => editSong(b.dataset.edit)); });
     $('#sgAdd').onclick = () => { AU.sfx('tap'); parentGate('Thêm bài mới', () => editSong('')); };
     $('#sgDone').onclick = () => { AU.sfx('tap'); const P = PR.get(1); PR.pop(P.text); G.stars += 1; updateTop(); sayP(P.say, 3000).then(stepDone); };
