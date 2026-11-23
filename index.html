@@ -377,6 +377,7 @@ svg.build{width:420px;height:270px}
 .pmNote{margin-left:10px;font-size:15px;color:#8a7fb0;font-weight:700}
 .sgInfo{font-size:18px;font-weight:600;color:#5b4f86;background:#fff8e6;border-radius:16px;padding:8px 14px;margin:4px 0 8px}
 .sgList{flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.sgHead{font-size:17px;font-weight:800;color:var(--grape);margin:6px 4px 0}
 .sgRow{display:flex;align-items:center;gap:10px;background:#faf7ff;border-radius:16px;padding:6px 10px;font-size:22px}
 .sgRow b{flex:1}.sgK{font-size:15px;font-weight:800;color:#8a7fb0;width:64px}.sgBtns{display:flex;gap:6px}.sgBtns .btn{font-size:16px;padding:5px 12px 3px;margin:0}
 .sgIn{width:100%;font:inherit;font-size:18px;border:4px solid #c9bfe6;border-radius:14px;padding:6px 12px;margin:6px 0;background:#f6f2ff;user-select:text;-webkit-user-select:text}
@@ -1591,8 +1592,8 @@ function nextGift() { for (const t of [...myThemes(), ...THEME_KEYS]) { const u 
 
 // ---------- Tốc độ đọc ----------
 // ── PHIÊN BẢN: mỗi lần thêm nội dung mới thì TĂNG số này (vd 2.0.0 → 2.1.0) và ghi điều mới vào APP_NOTES ──
-const APP_VER = '2.12.1';
-const APP_NOTES = ["Sửa lỗi: đang đọc thơ, chạm hoặc kéo lời bài không làm dừng giọng đọc nữa", "Thơ, đồng dao, bài hát: bố mẹ ghi âm giọng đọc, chia sẻ cho các gia đình khác (chờ duyệt), bình chọn ❤️ – giọng nhiều tim phát trước; giọng máy đọc thơ chậm và ngắt nhịp mềm hơn", "Mầm non: đọc to câu hỏi và từng đáp án (đáp án sáng lên khi được đọc), đáp án có hình minh họa thay cho chữ", "Mầm non: môn Truyện, thơ, hát (truyện kể lại + câu hỏi, đồng dao đọc theo, bài hát/thơ bố mẹ tự nhập lời hoặc mở YouTube)", "Mầm non: Ôn tập tháng 9–10 (số 4, nhóm 4, thêm bớt, đặc điểm hình, các khối) và môn Tô màu mới (bóng bay, hướng dương, quà Trung thu, khuôn mặt, kính mắt)", "Máy tính bảng: màn hình không tự tắt khi bé đang học (bé để yên quá 10 phút thì máy mới được tắt)","Lời khen phong phú theo mức độ câu hỏi (Xuất sắc, Tuyệt vời, Con giỏi quá…), khen chuỗi đúng liên tiếp và khen sự kiên trì, có đọc to", "Bảng xếp hạng chung tự có trên mọi máy, không cần nhập mã (chỉ hiện tên gọi của bé)", "Bảng xếp hạng chung: ô ⚙️ Bảng chung nhận luôn link riêng (tiện cho iPhone / máy đã thêm ra màn hình chính)", "Bảng xếp hạng chung: các bé ở nhiều máy cùng xếp hạng (bố mẹ nhập mã gia đình một lần trên mỗi máy)", "Máy tính bảng: cập nhật xong, thoát ra mở lại vẫn giữ bản mới", "Câu hỏi mở khóa / thoát game là phép tính thường dưới 100 (vd 37 + 48, 85 − 29, 7 × 9)", "Máy tính bảng: bàn phím không tự bật lên ở ô nhập tên và tự đóng khi sang màn hình khác", "Giọng đọc qua mạng ổn định hơn (tải trước, tự thử lại, báo khi mạng yếu); bảng ℹ️ cho biết đang dùng giọng nào", "Sửa lỗi: đang khóa màn hình vẫn bấm Cập nhật ngay được", "Máy không có giọng tiếng Việt (vd máy tính bảng Huawei) thì tự đọc bằng giọng qua mạng","Máy tính bảng: nút 🔒 Khóa màn hình (toàn màn hình, nằm ngang), mở khóa bằng câu hỏi dành cho bố mẹ","Đổi phông chữ: chữ a, g viết kiểu chữ in như sách giáo khoa Việt Nam (dùng được cả khi không có mạng)","Có thêm bộ chạy trên máy tính bảng (mở bằng trình duyệt), sao lưu dữ liệu ra file","Tự báo khi có phiên bản mới, bấm một nút là cập nhật", "Có nút ⬅️ Trở về ngay trong lúc làm bài","Chọn lớp → chọn môn → bản đồ bài học, có nút Trở về", "Bài chưa học hiện mờ, phải học xong bài trước (và đạt bài kiểm tra từ 8 điểm) mới mở bài sau", "Bản đồ gom bài thành từng hàng theo cụm ôn tập / chủ đề", "Bộ sưu tập Thủy cung, Công viên khủng long, Khu vườn, Lâu đài: mỗi bộ 32 hình","Toán 5 – thêm Chủ đề 5: Một số hình phẳng, chu vi và diện tích (bài 25–29) và bài kiểm tra chủ đề 5","Toán 5 – thêm Chủ đề 4: Các phép tính với số thập phân (bài 19–24) và bài kiểm tra chủ đề 4","Toán 5 – thêm Chủ đề 3: Một số đơn vị đo diện tích (bài 15–18) và bài kiểm tra chủ đề 3","Lớp 5: hình vẽ mới dễ thương, chữ và ô nhập to hơn, không còn chữ bị hình che","Mở Lớp 5 – Toán 5: Chủ đề 1 (Ôn tập và bổ sung) và Chủ đề 2 (Số thập phân), bài 1–14", "Bàn phím số, ô phân số, hình minh họa và gợi ý cách làm", "Bài kiểm tra cuối mỗi chủ đề (10 câu, đạt từ 8 điểm)","Đổi tên thành Nhện Nhí Học Vui (Mầm non đến Lớp 5)", "3 mức tốc độ mới: Chậm, Vừa, Nhanh", "Thêm mục Thông tin tác giả và Cập nhật ứng dụng", "Tự sao lưu dữ liệu học của các bé"];
+const APP_VER = '2.13.0';
+const APP_NOTES = ["Mầm non – ôn tập tháng 11 đến tháng 1: Toán bài 15–18 (gộp tách nhóm 5, rộng hơn – hẹp hơn, hình tròn – hình vuông), 5 tranh tô màu mới (đồ dùng nghề nông, máy cày, vườn cây ăn quả, lẵng hoa, hoa đào – hoa mai), truyện Thần Sắt, thêm bài thơ và bài hát theo tháng", "Sửa lỗi: đang đọc thơ, chạm hoặc kéo lời bài không làm dừng giọng đọc nữa", "Thơ, đồng dao, bài hát: bố mẹ ghi âm giọng đọc, chia sẻ cho các gia đình khác (chờ duyệt), bình chọn ❤️ – giọng nhiều tim phát trước; giọng máy đọc thơ chậm và ngắt nhịp mềm hơn", "Mầm non: đọc to câu hỏi và từng đáp án (đáp án sáng lên khi được đọc), đáp án có hình minh họa thay cho chữ", "Mầm non: môn Truyện, thơ, hát (truyện kể lại + câu hỏi, đồng dao đọc theo, bài hát/thơ bố mẹ tự nhập lời hoặc mở YouTube)", "Mầm non: Ôn tập tháng 9–10 (số 4, nhóm 4, thêm bớt, đặc điểm hình, các khối) và môn Tô màu mới (bóng bay, hướng dương, quà Trung thu, khuôn mặt, kính mắt)", "Máy tính bảng: màn hình không tự tắt khi bé đang học (bé để yên quá 10 phút thì máy mới được tắt)","Lời khen phong phú theo mức độ câu hỏi (Xuất sắc, Tuyệt vời, Con giỏi quá…), khen chuỗi đúng liên tiếp và khen sự kiên trì, có đọc to", "Bảng xếp hạng chung tự có trên mọi máy, không cần nhập mã (chỉ hiện tên gọi của bé)", "Bảng xếp hạng chung: ô ⚙️ Bảng chung nhận luôn link riêng (tiện cho iPhone / máy đã thêm ra màn hình chính)", "Bảng xếp hạng chung: các bé ở nhiều máy cùng xếp hạng (bố mẹ nhập mã gia đình một lần trên mỗi máy)", "Máy tính bảng: cập nhật xong, thoát ra mở lại vẫn giữ bản mới", "Câu hỏi mở khóa / thoát game là phép tính thường dưới 100 (vd 37 + 48, 85 − 29, 7 × 9)", "Máy tính bảng: bàn phím không tự bật lên ở ô nhập tên và tự đóng khi sang màn hình khác", "Giọng đọc qua mạng ổn định hơn (tải trước, tự thử lại, báo khi mạng yếu); bảng ℹ️ cho biết đang dùng giọng nào", "Sửa lỗi: đang khóa màn hình vẫn bấm Cập nhật ngay được", "Máy không có giọng tiếng Việt (vd máy tính bảng Huawei) thì tự đọc bằng giọng qua mạng","Máy tính bảng: nút 🔒 Khóa màn hình (toàn màn hình, nằm ngang), mở khóa bằng câu hỏi dành cho bố mẹ","Đổi phông chữ: chữ a, g viết kiểu chữ in như sách giáo khoa Việt Nam (dùng được cả khi không có mạng)","Có thêm bộ chạy trên máy tính bảng (mở bằng trình duyệt), sao lưu dữ liệu ra file","Tự báo khi có phiên bản mới, bấm một nút là cập nhật", "Có nút ⬅️ Trở về ngay trong lúc làm bài","Chọn lớp → chọn môn → bản đồ bài học, có nút Trở về", "Bài chưa học hiện mờ, phải học xong bài trước (và đạt bài kiểm tra từ 8 điểm) mới mở bài sau", "Bản đồ gom bài thành từng hàng theo cụm ôn tập / chủ đề", "Bộ sưu tập Thủy cung, Công viên khủng long, Khu vườn, Lâu đài: mỗi bộ 32 hình","Toán 5 – thêm Chủ đề 5: Một số hình phẳng, chu vi và diện tích (bài 25–29) và bài kiểm tra chủ đề 5","Toán 5 – thêm Chủ đề 4: Các phép tính với số thập phân (bài 19–24) và bài kiểm tra chủ đề 4","Toán 5 – thêm Chủ đề 3: Một số đơn vị đo diện tích (bài 15–18) và bài kiểm tra chủ đề 3","Lớp 5: hình vẽ mới dễ thương, chữ và ô nhập to hơn, không còn chữ bị hình che","Mở Lớp 5 – Toán 5: Chủ đề 1 (Ôn tập và bổ sung) và Chủ đề 2 (Số thập phân), bài 1–14", "Bàn phím số, ô phân số, hình minh họa và gợi ý cách làm", "Bài kiểm tra cuối mỗi chủ đề (10 câu, đạt từ 8 điểm)","Đổi tên thành Nhện Nhí Học Vui (Mầm non đến Lớp 5)", "3 mức tốc độ mới: Chậm, Vừa, Nhanh", "Thêm mục Thông tin tác giả và Cập nhật ứng dụng", "Tự sao lưu dữ liệu học của các bé"];
 const SPEEDS = { cham: { ic: '🐢', n: 'Chậm', rate: 1.1, k: 1 }, vua: { ic: '🚶', n: 'Vừa', rate: 1.35, k: .7 }, nhanh: { ic: '🐇', n: 'Nhanh', rate: 1.6, k: .5 } };
 const SPD = () => SPEEDS[(G.p && G.p.speed) || 'vua'] || SPEEDS.vua;
 const D = ms => Math.round(ms * SPD().k);
@@ -3546,6 +3547,11 @@ const MN_DEM = [
   [12, 'Đặc điểm các hình', () => [Q([qShapeFeat, qShapeFeat, qShape], 5)], 0, 'Ôn tập tháng 9 – 10'],
   [13, 'Khối cầu, trụ, vuông, chữ nhật', () => [Q([qBlockMN, qBlockMN, qBlockLike], 5)], 0, 'Ôn tập tháng 9 – 10'],
   [14, 'Kiểm tra tháng 9 – 10', () => [Q([() => qCount(1, 4), () => qDigit(4), () => qNeedMore(4), () => qMath('+', 4), () => qMath('-', 4), qShapeFeat, qBlockMN, qBlockLike], 8)], 1, 'Ôn tập tháng 9 – 10'],
+  // Ôn tập tháng 11: gộp – tách nhóm có 5, rộng hơn – hẹp hơn, hình tròn – hình vuông
+  [15, 'Gộp, tách nhóm có 5', () => [{ t: 'count', min: 1, max: 5 }, Q([qGop5, qTach5, qWays5, qTach5], 5)], 0, 'Ôn tập tháng 11', 1],
+  [16, 'Rộng hơn, hẹp hơn', () => [Q([qWide], 5)], 0, 'Ôn tập tháng 11'],
+  [17, 'Hình tròn, hình vuông', () => [Q([qTronVuong], 5)], 0, 'Ôn tập tháng 11'],
+  [18, 'Kiểm tra tháng 11', () => [Q([qGop5, qTach5, qWays5, qWide, qWide, qTronVuong, qTronVuong, () => qCount(1, 5)], 8)], 1, 'Ôn tập tháng 11'],
 ];
 // Các nhóm chữ cái học ở mẫu giáo: o ô ơ, a ă â, e ê, u ư, i t c, b d đ, l m n, h k, p q, g y, s x, v r
 const MN_CHU = [['o', 'ô', 'ơ'], ['a', 'ă', 'â'], ['e', 'ê'], 'on', ['u', 'ư'], ['i', 't', 'c'], ['b', 'd', 'đ'], 'on', ['l', 'm', 'n'], ['h', 'k'], ['p', 'q'], 'on', ['g', 'y'], ['s', 'x'], ['v', 'r'], 'on'];
@@ -3604,6 +3610,64 @@ function qBlockLike() {   // Quả bóng giống khối gì?
   const [e, nm, t] = pick(BLOCK_LIKE), others = shuffle(Object.keys(MN_BLOCK).filter(x => x !== t)).slice(0, 2);
   return { text: `${upFirst(nm)} giống khối gì?`, vis: `<div class="bigshape">${VZ.emo(e, 150)}</div>`, kind: 'card',
     opts: shuffle([t, ...others]).map(x => ({ v: x, html: shapeSVG(x, '#ffb84d') + `<div class="cap">${MN_BLOCK[x]}</div>` })), ans: t, ok: `${upFirst(nm)} giống ${MN_BLOCK[t]}` };
+}
+/* ---------- Câu hỏi ôn tập tháng 11 (mầm non) ---------- */
+function qGop5() {   // Gộp 2 nhóm: được mấy?
+  const n = pick([5, 5, 5, 4, 3]), a = rint(1, n - 1), b = n - a, v = vpick(), cw = Math.min(110, 640 / (a + b) - 6);
+  return { text: `Có ${a} ${v.nm} và ${b} ${v.nm}. Gộp lại được mấy ${v.nm}?`, say: `Có ${WORDS[a]} ${v.nm} và ${WORDS[b]} ${v.nm}. Gộp lại được mấy ${v.nm}?`,
+    vis: grpHTML(v, a, 'g1', cw) + `<div class="sign" style="font-size:54px">và</div>` + grpHTML(v, b, 'g2 arrive', cw), opts: numOpts(n, 1, 6), ans: n,
+    ok: `Gộp lại được ${WORDS[n]} ${v.nm}!`, hint: 'Con đếm hết cả hai nhóm nhé!', onOk: () => badges('.mq .mc') };
+}
+function qTach5() {   // 5 … tách thành 2 nhóm
+  const a = rint(1, 4), b = 5 - a, v = vpick(), cw = Math.min(110, 640 / 5 - 6);
+  return { text: `Có 5 ${v.nm}, tách ra: nhóm này ${a} ${v.nm}, nhóm kia mấy ${v.nm}?`, say: `Có năm ${v.nm}. Tách ra hai nhóm: nhóm này có ${WORDS[a]} ${v.nm}. Nhóm kia có mấy ${v.nm}?`,
+    vis: grpHTML(v, a, 'g1', cw) + `<div class="sign" style="font-size:54px">|</div>` + grpHTML(v, b, 'g2 hide', cw), opts: numOpts(b, 0, 5), ans: b,
+    ok: `Năm ${v.nm} tách thành ${WORDS[a]} và ${WORDS[b]}`, hint: 'Con đếm tiếp từ nhóm này cho đủ năm nhé!',
+    onOk: () => { document.querySelector('.grp.hide').classList.remove('hide'); return badges('.g2 .mc'); } };
+}
+function qWays5() {   // Nhóm nào gộp lại đủ 5? (nhiều cách gộp: 1 và 4, 2 và 3…)
+  const v = vpick(), a = rint(1, 4), wrong = shuffle([[1, 2], [2, 2], [1, 3], [3, 3], [2, 4], [1, 5]]).slice(0, 2);
+  const opt = (x, y, k) => ({ v: k, say: `${WORDS[x]} và ${WORDS[y]}`, html: `<div style="display:flex;align-items:center;gap:4px">${grpHTML(v, x, 'gsm', Math.min(46, Math.floor(200 / (x + y))))}<b style="font-size:30px">+</b>${grpHTML(v, y, 'gsm', Math.min(46, Math.floor(200 / (x + y))))}</div><div class="cap">${x} và ${y}</div>` });
+  return { text: `Cách nào gộp lại được 5 ${v.nm}?`, say: `Cách nào gộp lại được năm ${v.nm}?`, kind: 'card', ans: 'ok', vis: grpHTML(v, 5, 'g1', 100) + `<div class="sign" style="font-size:70px;color:var(--grape)">= 5</div>`,
+    opts: [opt(a, 5 - a, 'ok'), ...wrong.map(([x, y], i) => opt(x, y, 'x' + i))], ok: `${WORDS[a]} và ${WORDS[5 - a]} gộp lại là năm`, hint: 'Con đếm cả hai nhóm, đủ năm là đúng!' };
+}
+// Rộng hơn – hẹp hơn: vẽ hai đồ vật cùng loại, chỉ khác độ rộng
+const WIDE = {
+  duong: ['con đường', (w, c) => `<rect x="0" y="0" width="200" height="120" fill="#bfe8a0"/><rect x="0" y="${60 - w / 2}" width="200" height="${w}" fill="#8d8d99" stroke="${K}" stroke-width="3"/><line x1="8" y1="60" x2="192" y2="60" stroke="#fff" stroke-width="3" stroke-dasharray="14 10"/>`],
+  song: ['dòng sông', (w, c) => `<rect x="0" y="0" width="200" height="120" fill="#bfe8a0"/><path d="M0 ${60 - w / 2} Q50 ${50 - w / 2} 100 ${60 - w / 2} T200 ${60 - w / 2} V${60 + w / 2} Q150 ${70 + w / 2} 100 ${60 + w / 2} T0 ${60 + w / 2} Z" fill="#6ec6ff" stroke="${K}" stroke-width="3"/>`],
+  ruy: ['dải ruy băng', (w, c) => `<rect x="10" y="${60 - w / 2}" width="180" height="${w}" rx="4" fill="${c}" stroke="${K}" stroke-width="3"/><polygon points="10,${60 - w / 2} 26,60 10,${60 + w / 2}" fill="#fff" stroke="${K}" stroke-width="3"/>`],
+  khan: ['cái khăn', (w, c) => `<rect x="22" y="${60 - w / 2}" width="156" height="${w}" rx="6" fill="${c}" stroke="${K}" stroke-width="3"/>` + [0, 1, 2, 3].map(i => `<line x1="22" y1="${60 - w / 2 + (i + .5) * w / 4}" x2="8" y2="${60 - w / 2 + (i + .5) * w / 4}" stroke="${K}" stroke-width="3"/><line x1="178" y1="${60 - w / 2 + (i + .5) * w / 4}" x2="192" y2="${60 - w / 2 + (i + .5) * w / 4}" stroke="${K}" stroke-width="3"/>`).join('')],
+  cua: ['cái cửa', (w, c) => `<rect x="${100 - w * .7}" y="10" width="${w * 1.4}" height="104" rx="4" fill="${c}" stroke="${K}" stroke-width="3"/><circle cx="${100 + w * .7 - 9}" cy="64" r="5" fill="${K}"/>`],
+};
+function qWide() {
+  const k = pick(Object.keys(WIDE)), [nm, f] = WIDE[k], c = pick(SCOL), mode = pick(['rộng', 'hẹp']), wide = rint(62, 80), narrow = rint(18, 30);
+  const svg = w => `<svg viewBox="0 0 200 120" style="width:200px;height:120px">${f(w, c)}</svg>`;
+  const ans = mode === 'rộng' ? 'w' : 'n';
+  return { text: `${upFirst(nm)} nào ${mode} hơn?`, kind: 'card', ans,
+    opts: shuffle([{ v: 'w', say: nm + ' này', html: svg(wide) }, { v: 'n', say: nm + ' này', html: svg(narrow) }]),
+    ok: mode === 'rộng' ? `Đúng rồi, ${nm} này rộng hơn` : `Đúng rồi, ${nm} này hẹp hơn`, hint: 'Con nhìn xem cái nào to bề ngang hơn nhé!' };
+}
+// Hình tròn – hình vuông: nhận biết, so sánh, tìm đồ vật có dạng hình tròn / vuông
+const TV_OBJ = [
+  ['tron', 'cái đồng hồ', `<circle cx="50" cy="50" r="40" fill="#fff" stroke="${K}" stroke-width="5"/><circle cx="50" cy="50" r="33" fill="none" stroke="#ff9f43" stroke-width="3"/><path d="M50 50 V26 M50 50 H68" stroke="${K}" stroke-width="5" stroke-linecap="round"/>`],
+  ['tron', 'bánh xe', `<circle cx="50" cy="50" r="40" fill="#3d2c5e" stroke="${K}" stroke-width="4"/><circle cx="50" cy="50" r="24" fill="#c9c9d6" stroke="${K}" stroke-width="4"/><path d="M50 26 V74 M26 50 H74" stroke="${K}" stroke-width="4"/><circle cx="50" cy="50" r="6" fill="${K}"/>`],
+  ['tron', 'cái đĩa', `<circle cx="50" cy="50" r="40" fill="#8fd3ff" stroke="${K}" stroke-width="4"/><circle cx="50" cy="50" r="26" fill="#fff" stroke="${K}" stroke-width="3"/>`],
+  ['tron', 'cái bánh quy', `<circle cx="50" cy="50" r="38" fill="#f0b46b" stroke="${K}" stroke-width="4"/><circle cx="38" cy="40" r="5" fill="#6b3d1f"/><circle cx="60" cy="36" r="5" fill="#6b3d1f"/><circle cx="56" cy="60" r="5" fill="#6b3d1f"/><circle cx="36" cy="62" r="4" fill="#6b3d1f"/>`],
+  ['vuong', 'cửa sổ', `<rect x="12" y="12" width="76" height="76" fill="#c6efff" stroke="${K}" stroke-width="5"/><path d="M50 12 V88 M12 50 H88" stroke="${K}" stroke-width="5"/>`],
+  ['vuong', 'bánh chưng', `<rect x="12" y="12" width="76" height="76" rx="3" fill="#4caf50" stroke="${K}" stroke-width="4"/><path d="M38 12 V88 M62 12 V88 M12 38 H88 M12 62 H88" stroke="#e8d9a8" stroke-width="4"/>`],
+  ['vuong', 'chiếc khăn tay', `<rect x="12" y="12" width="76" height="76" rx="2" fill="#ff8fab" stroke="${K}" stroke-width="4"/><rect x="22" y="22" width="56" height="56" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 5"/>`],
+  ['vuong', 'viên gạch hoa', `<rect x="12" y="12" width="76" height="76" fill="#ffd23f" stroke="${K}" stroke-width="4"/><circle cx="50" cy="50" r="16" fill="#ff6b6b" stroke="${K}" stroke-width="3"/>`],
+];
+function qTronVuong() {
+  const k = rint(0, 4), t = pick(['tron', 'vuong']), nm = SHAPES[t], other = t === 'tron' ? 'vuong' : 'tron';
+  const sh = x => ({ v: x, html: shapeSVG(x) });
+  if (k === 0) return { text: `Đâu là ${nm}?`, kind: 'card', opts: shuffle([t, other, 'tamgiac']).map(sh), ans: t, ok: `Đây là ${nm}` };
+  if (k === 1) return { text: 'Hình nào lăn được?', kind: 'card', opts: shuffle(['tron', 'vuong']).map(sh), ans: 'tron', ok: 'Hình tròn lăn được vì hình tròn không có góc' };
+  if (k === 2) return { text: 'Hình nào có 4 cạnh, 4 góc?', kind: 'card', opts: shuffle(['tron', 'vuong', 'tamgiac']).map(sh), ans: 'vuong', ok: 'Hình vuông có bốn cạnh bằng nhau và bốn góc' };
+  if (k === 3) return { text: 'Hình nào không có cạnh, không có góc?', kind: 'card', opts: shuffle(['tron', 'vuong', 'tamgiac']).map(sh), ans: 'tron', ok: 'Hình tròn là đường cong khép kín, không có cạnh, không có góc' };
+  const [ty, onm, svg] = pick(TV_OBJ);   // Đồ vật này có dạng hình gì?
+  return { text: `${upFirst(onm)} có dạng hình gì?`, vis: `<div class="bigshape"><svg viewBox="0 0 100 100">${svg}</svg></div>`, kind: 'card',
+    opts: shuffle(['tron', 'vuong']).map(x => ({ v: x, say: SHAPES[x], html: shapeSVG(x, '#ffb84d') + `<div class="cap">${SHAPES[x]}</div>` })), ans: ty, ok: `${upFirst(onm)} có dạng ${SHAPES[ty]}` };
 }
 CUR.mn_chu = MN_CHU.map((g, i) => ({ id: 'mnc' + (i + 1), bai: i + 1, name: g === 'on' ? 'Ôn tập' : g.map(x => upFirst(x) + ' ' + x).join('  '),
   short: g === 'on' ? 'Ôn tập' : g.map(x => upFirst(x) + x).join(' '), rev: g === 'on', head: 'Mầm non – Làm quen chữ cái', make: () => mnChuLesson(i), traceOf: () => mnChuLesson(i).slice(-1)[0].items }));
@@ -3671,6 +3735,64 @@ const PICS = {
         + ink(`<path d="M112 196 Q132 176 156 172" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".8"/><path d="M392 196 Q412 176 436 172" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".8"/>`);
     },
     lenses: [['tron', '⚪ Tròn'], ['vuong', '⬜ Vuông'], ['tim', '💗 Trái tim'], ['sao', '⭐ Ngôi sao']] },
+  // ── Tháng 11: đồ dùng nghề nông ──
+  nongcu: { name: 'Đồ dùng nghề nông', head: 'Tạo hình tháng 11 – Đồ dùng nghề nông', say: 'Đây là đồ dùng của bác nông dân: nón lá, cái cuốc, cái liềm và thúng lúa. Con tô màu thật đẹp nhé!',
+    svg: () => {
+      let s = rg('troi', `<circle cx="345" cy="78" r="40"/>`);
+      s += rg('non', `<polygon points="50,205 165,62 280,205"/>`) + ink([95, 125, 165, 205, 235].map(x => `<line x1="165" y1="66" x2="${x}" y2="203" stroke="${K}" stroke-width="2.5" opacity=".5"/>`).join('') + `<path d="M110 205 Q165 262 220 205" fill="none" stroke="${K}" stroke-width="4"/>`);
+      s += rg('canCuoc', `<rect x="512" y="100" width="24" height="370" rx="10"/>`) + rg('luoiCuoc', `<polygon points="512,104 442,118 420,212 474,216 512,148"/>`);
+      s += rg('canLiem', `<polygon points="80,330 104,346 60,466 36,454"/>`) + rg('luoiLiem', `<path d="M86 338 Q120 230 228 262 Q262 276 268 318 Q232 286 182 290 Q120 296 98 352 Z"/>`);
+      s += rg('lua', `<path d="M300 372 Q300 270 380 250 Q460 270 460 372 Z"/>`) + ink([320, 345, 380, 415, 440].map((x, i) => `<path d="M380 370 Q${(x + 380) / 2} 320 ${x} ${270 + Math.abs(i - 2) * 14}" fill="none" stroke="#8a6d00" stroke-width="3"/>`).join(''));
+      s += rg('thung', `<path d="M282 384 L478 384 L452 474 L308 474 Z"/>`) + rg('miengThung', `<rect x="272" y="364" width="216" height="26" rx="12"/>`)
+        + ink(`<path d="M296 412 H464 M302 438 H458" stroke="${K}" stroke-width="3" opacity=".45"/>`);
+      return s;
+    } },
+  maycay: { name: 'Máy cày', head: 'Tạo hình tháng 11 – Đồ dùng nghề nông', say: 'Chiếc máy cày giúp bác nông dân cày ruộng thật nhanh! Con tô màu cho máy cày nhé!',
+    svg: () => {
+      let s = rg('troi', `<circle cx="80" cy="80" r="44"/>`) + rg('khoi1', `<circle cx="214" cy="120" r="20"/>`) + rg('khoi2', `<circle cx="244" cy="90" r="26"/>`);
+      s += rg('ongKhoi', `<rect x="196" y="150" width="28" height="104" rx="6"/>`);
+      s += rg('cabin', `<path d="M300 256 L300 120 L438 120 L462 256 Z"/>`) + rg('kinh', `<path d="M320 140 L424 140 L440 236 L320 236 Z"/>`);
+      s += rg('than', `<rect x="130" y="250" width="350" height="104" rx="16"/>`) + rg('den', `<circle cx="150" cy="292" r="14"/>`);
+      s += rg('dat', `<rect x="0" y="452" width="600" height="48"/>`);
+      s += rg('banhTo', `<circle cx="400" cy="370" r="90"/>`) + rg('mayTo', `<circle cx="400" cy="370" r="36"/>`);
+      s += rg('banhNho', `<circle cx="198" cy="400" r="54"/>`) + rg('mayNho', `<circle cx="198" cy="400" r="20"/>`);
+      s += ink(Array.from({ length: 10 }, (_, i) => { const a = i * Math.PI / 5; return `<line x1="${(400 + 80 * Math.cos(a)).toFixed(1)}" y1="${(370 + 80 * Math.sin(a)).toFixed(1)}" x2="${(400 + 92 * Math.cos(a)).toFixed(1)}" y2="${(370 + 92 * Math.sin(a)).toFixed(1)}" stroke="${K}" stroke-width="8"/>`; }).join(''));
+      return s;
+    } },
+  // ── Tháng 1: thế giới thực vật ──
+  vuonqua: { name: 'Vườn cây ăn quả', head: 'Tạo hình tháng 1 – Thế giới thực vật', say: 'Vườn cây ăn quả sai trĩu quả! Con tô màu tán lá, thân cây và từng quả chín nhé!',
+    svg: () => {
+      let s = rg('troi', `<circle cx="300" cy="60" r="36"/>`) + rg('co', `<path d="M0 420 Q150 392 300 418 Q450 444 600 410 L600 500 L0 500 Z"/>`);
+      const tree = (x, id, fr) => rg('than' + id, `<path d="M${x - 18} 430 L${x - 12} 280 L${x + 12} 280 L${x + 18} 430 Z"/>`)
+        + rg('la' + id, `<path d="M${x - 120} 230 Q${x - 140} 150 ${x - 70} 130 Q${x - 50} 70 ${x + 10} 86 Q${x + 80} 70 ${x + 100} 136 Q${x + 150} 160 ${x + 124} 230 Q${x + 110} 296 ${x} 290 Q${x - 110} 300 ${x - 120} 230 Z"/>`)
+        + fr.map(([dx, dy], i) => rg('q' + id + i, `<circle cx="${x + dx}" cy="${dy}" r="21"/>`) + ink(`<path d="M${x + dx} ${dy - 21} q4 -12 12 -12" fill="none" stroke="${K}" stroke-width="4"/>`)).join('');
+      s += tree(150, 'A', [[-70, 200], [-20, 150], [40, 190], [70, 250], [-40, 255]]) + tree(450, 'B', [[-60, 190], [10, 140], [60, 210], [-10, 245]]);
+      return s;
+    } },
+  lanhoa: { name: 'Lẵng hoa', head: 'Tạo hình tháng 1 – Thế giới thực vật', say: 'Lẵng hoa thật xinh! Con tô cánh hoa, nhụy hoa, lá và lẵng hoa nhé!',
+    svg: () => {
+      const cp = (cx, cy, r) => `M${cx - r} ${cy} a${r} ${r} 0 1 0 ${2 * r} 0 a${r} ${r} 0 1 0 ${-2 * r} 0 `;
+      const fl = (id, cx, cy) => rg('c' + id, `<path d="${Array.from({ length: 5 }, (_, i) => { const a = i * 2 * Math.PI / 5 - Math.PI / 2; return cp(cx + 27 * Math.cos(a), cy + 27 * Math.sin(a), 22); }).join('')}"/>`) + rg('n' + id, `<circle cx="${cx}" cy="${cy}" r="17"/>`);
+      let s = rg('quai', `<path d="M150 300 Q150 60 300 60 Q450 60 450 300 L424 300 Q424 88 300 88 Q176 88 176 300 Z"/>`);
+      s += rg('la1', `<ellipse cx="140" cy="268" rx="58" ry="24" transform="rotate(-25 140 268)"/>`) + rg('la2', `<ellipse cx="460" cy="268" rx="58" ry="24" transform="rotate(25 460 268)"/>`);
+      s += fl(1, 205, 250) + fl(2, 395, 250) + fl(3, 300, 196);
+      s += rg('lang', `<path d="M120 300 L480 300 L440 470 L160 470 Z"/>`) + rg('vien', `<rect x="108" y="290" width="384" height="30" rx="14"/>`)
+        + ink(`<path d="M150 360 H450 M158 400 H442 M166 440 H434 M220 320 L235 470 M300 320 V470 M380 320 L365 470" stroke="${K}" stroke-width="3" opacity=".4"/>`);
+      s += rg('no', `<path d="M300 386 L250 360 L250 412 Z M300 386 L350 360 L350 412 Z"/>`);
+      return s;
+    } },
+  daomai: { name: 'Hoa đào, hoa mai', head: 'Tạo hình tháng 1 – Thế giới thực vật', say: 'Tết đến, mùa xuân về có hoa đào màu hồng và hoa mai màu vàng. Con tô màu cho hai cành hoa và bình hoa nhé!',
+    svg: () => {
+      const cp = (cx, cy, r) => `M${cx - r} ${cy} a${r} ${r} 0 1 0 ${2 * r} 0 a${r} ${r} 0 1 0 ${-2 * r} 0 `;
+      const fl = (id, cx, cy, R = 15) => rg('h' + id, `<path d="${Array.from({ length: 5 }, (_, i) => { const a = i * 2 * Math.PI / 5 - Math.PI / 2; return cp(cx + R * 1.05 * Math.cos(a), cy + R * 1.05 * Math.sin(a), R); }).join('')}"/>`) + rg('nh' + id, `<circle cx="${cx}" cy="${cy}" r="${R * .55}"/>`);
+      let s = ink(`<path d="M290 330 Q250 230 150 160 M215 215 Q170 210 120 240 M245 260 Q210 120 230 60" fill="none" stroke="#6b3d1f" stroke-width="10" stroke-linecap="round"/><path d="M310 330 Q350 230 450 160 M385 215 Q430 210 480 240 M355 260 Q390 120 370 60" fill="none" stroke="#6b3d1f" stroke-width="10" stroke-linecap="round"/>`);
+      [[150, 160], [120, 240], [230, 60], [205, 130], [180, 200], [250, 180]].forEach(([x, y], i) => s += fl('d' + i, x, y));
+      [[450, 160], [480, 240], [370, 60], [395, 130], [420, 200], [350, 180]].forEach(([x, y], i) => s += fl('m' + i, x, y));
+      s += rg('binh', `<path d="M250 320 L350 320 Q352 350 380 380 Q420 430 370 478 L230 478 Q180 430 220 380 Q248 350 250 320 Z"/>`) + rg('coBinh', `<rect x="238" y="306" width="124" height="24" rx="10"/>`)
+        + rg('hoaVan', `<circle cx="300" cy="420" r="28"/>`);
+      s += rg('lixi', `<rect x="470" y="380" width="80" height="104" rx="8"/>`) + rg('lixiNap', `<path d="M470 388 L510 420 L550 388 Z"/>`);
+      return s;
+    } },
 };
 let PT = null;
 function startPaint(id) {
@@ -3725,7 +3847,7 @@ function startPaint(id) {
 }
 // Bài tô màu (mầm non) – mỗi tranh một bài, mở sẵn tất cả
 CUR.mn_ve = Object.keys(PICS).map((k, i) => ({ id: 'mnv' + (i + 1), bai: i + 1, name: PICS[k].name, short: PICS[k].name, free: true,
-  head: 'Tạo hình – Tô màu, vẽ tranh (ôn tháng 9 – 10)', make: () => [{ t: 'paint', pic: k }] }));
+  head: PICS[k].head || 'Tạo hình – Tô màu, vẽ tranh (ôn tháng 9 – 10)', make:() => [{ t: 'paint', pic: k }] }));
 SUBJ.mn_ve = ['🖍️', 'Tô màu']; SUBJ_COL.mn_ve = '#ff9f43';
 GRADE_TABS.mn.push('mn_ve');
 /* ═════════════════ MẦM NON – TRUYỆN, THƠ, BÀI HÁT ═════════════════
@@ -3756,6 +3878,21 @@ const MN_TRUYEN = [
       { t: 'Truyện Vịt con đi học', h: storyPg(['🦆', '🎒', '🏫'], `Bố mẹ tìm truyện <b>“Vịt con đi học”</b> cho con nghe nhé!<br>${ytBtn('truyện Vịt con đi học mầm non')}`), say: 'Bố mẹ tìm truyện Vịt con đi học cho con nghe nhé!' },
       { t: '👨‍👩‍👧 Bố mẹ hỏi con', h: storyPg(['💬'], 'Nghe xong, bố mẹ hỏi con:<br>• Truyện tên là gì?<br>• Trong truyện có những bạn nào?<br>• Con thích bạn nào nhất? Vì sao?<br>• Đi học, con cần làm gì để ngoan?'), say: 'Nghe xong, bố mẹ hỏi con: Truyện tên là gì? Trong truyện có những bạn nào? Con thích bạn nào nhất?' },
     ] },
+  ] },
+  // Tháng 11 – chủ đề nghề nghiệp. Nhện Nhí kể lại theo ý chính (có thể khác bản cô kể ở lớp).
+  { id: 'thansat', name: 'Thần Sắt', head: 'Truyện (tháng 11)', make: () => [
+    { t: 'kp', cards: [
+      { t: 'Thần Sắt (Nhện Nhí kể lại)', h: storyPg(['⛰️', '🪨'], 'Ngày xưa, Thần Sắt ngủ say rất lâu trong lòng núi sâu. Thần Sắt cứng lắm, nhưng chưa giúp được ai.') },
+      { t: 'Gặp bác thợ rèn', h: storyPg(['👨‍🏭', '🔥', '🔨'], 'Một hôm, mọi người đào được Thần Sắt và mang về lò rèn. Bác thợ rèn nung Thần Sắt đỏ rực trong lửa, rồi gõ búa: cốc, cốc, cốc!') },
+      { t: 'Thần Sắt biến hình', h: storyPg(['⛏️', '🌾', '🔪'], 'Thần Sắt biến thành cái cuốc, cái liềm, lưỡi cày, con dao… Thần Sắt vui lắm vì từ nay được làm việc có ích.') },
+      { t: 'Giúp bác nông dân', h: storyPg(['👨‍🌾', '🚜', '🌾'], 'Bác nông dân dùng cuốc, cày để làm đất, dùng liềm để gặt lúa. Nhờ có Thần Sắt, công việc nhanh hơn, lúa gạo đầy nhà.') },
+    ] },
+    { t: 'quiz', qs: shuffle([
+      { text: 'Lúc đầu Thần Sắt ở đâu?', kind: 'card', opts: [capOpt('a', 'Trong lòng núi', '⛰️'), capOpt('b', 'Dưới biển', '🌊'), capOpt('c', 'Trên mây', '☁️')], ans: 'a', ok: 'Thần Sắt ngủ trong lòng núi' },
+      { text: 'Ai làm cho Thần Sắt biến thành cái cuốc, cái liềm?', kind: 'card', opts: [capOpt('a', 'Bác thợ rèn', '👨‍🏭'), capOpt('b', 'Bác đầu bếp', '👨‍🍳'), capOpt('c', 'Chú bác sĩ', '👨‍⚕️')], ans: 'a', ok: 'Bác thợ rèn nung và gõ búa thành đồ dùng' },
+      { text: 'Bác nông dân dùng cái liềm để làm gì?', kind: 'card', opts: [capOpt('a', 'Gặt lúa', '🌾'), capOpt('b', 'Nấu cơm', '🍚'), capOpt('c', 'Viết chữ', '✏️')], ans: 'a', ok: 'Cái liềm dùng để gặt lúa' },
+      { text: 'Đâu là đồ dùng của bác nông dân?', kind: 'card', opts: [capOpt('a', 'Cái cuốc', '⛏️'), capOpt('b', 'Cái ống nghe', '🩺'), capOpt('c', 'Phấn viết bảng', '🖍️')], ans: 'a', ok: 'Cái cuốc là đồ dùng của bác nông dân' },
+    ]) },
   ] },
 ];
 // Đồng dao (dân gian)
@@ -3886,17 +4023,20 @@ function openRecorder(key, title, onSaved) {
   };
 }// Bài hát, bài thơ của bé: tên bài theo tờ ôn tập của cô; lời do bố mẹ tự nhập
 const MN_BAI = [
-  ['hat', 'Em đi mẫu giáo'], ['hat', 'Trường chúng cháu là trường mầm non'], ['hat', 'Đêm Trung thu'], ['hat', 'Cái mũi'], ['hat', 'Bé khỏe bé ngoan'], ['hat', 'Mời bạn ăn'],
-  ['tho', 'Bé tới trường'], ['tho', 'Trung thu của bé'], ['tho', 'Bé ơi'],
+  ['hat', 'Em đi mẫu giáo', 'Tháng 9 – 10'], ['hat', 'Trường chúng cháu là trường mầm non', 'Tháng 9 – 10'], ['hat', 'Đêm Trung thu', 'Tháng 9 – 10'], ['hat', 'Cái mũi', 'Tháng 9 – 10'], ['hat', 'Bé khỏe bé ngoan', 'Tháng 9 – 10'], ['hat', 'Mời bạn ăn', 'Tháng 9 – 10'],
+  ['tho', 'Bé tới trường', 'Tháng 9 – 10'], ['tho', 'Trung thu của bé', 'Tháng 9 – 10'], ['tho', 'Bé ơi', 'Tháng 9 – 10'],
+  ['tho', 'Cô giáo của con', 'Tháng 11'], ['tho', 'Bé làm bao nhiêu nghề', 'Tháng 11'],
+  ['hat', 'Cô giáo miền xuôi', 'Tháng 12'], ['hat', 'Lớn lên cháu lái máy cày', 'Tháng 12 (gõ đệm theo nhạc)'],
+  ['hat', 'Gà trống, mèo con và cún con', 'Tháng 1'], ['hat', 'Em yêu cây xanh', 'Tháng 1'], ['hat', 'Sắp đến Tết rồi', 'Tháng 1'], ['hat', 'Cùng múa hát mừng xuân', 'Tháng 1'], ['hat', 'Thương con mèo', 'Tháng 1'], ['hat', 'Cá vàng bơi', 'Tháng 1'],
 ];
-function songList() { const own = (DB.d.songs || {}); return [...MN_BAI.map(([k, t]) => ({ k, t })), ...Object.keys(own).filter(t => !MN_BAI.some(b => b[1] === t)).map(t => ({ k: own[t].k || 'hat', t }))]; }
+function songList() { const own = (DB.d.songs || {}); return [...MN_BAI.map(([k, t, m]) => ({ k, t, m })), ...Object.keys(own).filter(t => !MN_BAI.some(b => b[1] === t)).map(t => ({ k: own[t].k || 'hat', t, m: 'Bố mẹ thêm' }))]; }
 function startSongs() {
   const own = DB.d.songs || (DB.d.songs = {});
   let CNT = {}; if (LB.cfg) LB.call({ op: 'rec_counts' }).then(r => { if (r && r.ok && $('.song5')) { CNT = r.counts || {}; draw(); } }).catch(() => { });
   const draw = () => {
     $('#board').innerHTML = `<div class="q5 song5"><div class="q5h"><span class="q5tag" style="background:var(--coral)">🎵 Bài hát &amp; bài thơ của bé</span></div>
       <div class="sgInfo">Bài hát, bài thơ có tác giả nên game không có sẵn lời. Bố mẹ bấm <b>▶️ YouTube</b> cho bé nghe, hoặc bấm <b>✏️ Lời</b> để chép lời từ vở của cô vào — game sẽ đọc từng câu cho bé đọc theo.</div>
-      <div class="sgList">${songList().map(s => { const o = own[s.t]; return `<div class="sgRow"><span class="sgK">${s.k === 'tho' ? '📜 Thơ' : '🎵 Hát'}</span><b>${esc(s.t)}</b>
+      <div class="sgList">${songList().map((s, i, a) => { const o = own[s.t]; return `${i === 0 || a[i - 1].m !== s.m ? `<div class="sgHead">📅 ${esc(s.m)}</div>` : ''}<div class="sgRow"><span class="sgK">${s.k === 'tho' ? '📜 Thơ' : '🎵 Hát'}</span><b>${esc(s.t)}</b>
         <span class="sgBtns"><button class="btn small" data-play="${esc(s.t)}">🎧 Nghe${CNT['bh:' + s.t] ? ` <small>(${CNT['bh:' + s.t]} giọng)</small>` : ''}</button><a class="btn small ytb" href="${o && o.url ? esc(o.url) : YT((s.k === 'tho' ? 'bài thơ ' : 'bài hát ') + s.t + ' mầm non')}" target="_blank" rel="noopener">▶️ YouTube</a><button class="btn gray small" data-edit="${esc(s.t)}">✏️ Lời</button></span></div>`; }).join('')}</div>
       <div class="kpn"><button class="btn blue small" id="sgAdd">➕ Thêm bài khác</button><button class="btn" id="sgDone">✅ Xong</button></div></div>`;
     document.querySelectorAll('[data-play]').forEach(b => b.onclick = () => { AU.sfx('tap'); const t = b.dataset.play, o = own[t] || {}; startPoem({ name: t, key: 'bh:' + t, lines: o.lines, url: o.url, emo: ['🎵', '🎤'], note: o.lines && o.lines.length ? 'Lời do bố mẹ nhập' : 'Chưa có lời – bố mẹ bấm ✏️ Lời để thêm', onDone: draw }); });
@@ -3926,9 +4066,9 @@ function startSongs() {
   draw(); later(() => VOICE.say('Bài hát và bài thơ của bé. Bố mẹ mở bài cho con nghe và hát theo nhé!'), D(300));
 }
 CUR.mn_tr = [
-  ...MN_TRUYEN.map((s, i) => ({ id: 'mnt_' + s.id, bai: i + 1, name: s.name, short: s.name, free: true, head: 'Truyện (ôn tháng 9 – 10)', make: s.make })),
+  ...MN_TRUYEN.map((s, i) => ({ id: 'mnt_' + s.id, bai: i + 1, name: s.name, short: s.name, free: true, head: s.head || 'Truyện (ôn tháng 9 – 10)', make: s.make })),
   ...DONG_DAO.map((d, i) => ({ id: 'mnt_' + d.id, bai: MN_TRUYEN.length + i + 1, name: d.name, short: d.name.replace('Đồng dao: ', ''), free: true, head: 'Đồng dao', make: () => [{ t: 'poem', p: d }] })),
-  { id: 'mnt_bai', bai: MN_TRUYEN.length + DONG_DAO.length + 1, name: 'Bài hát & bài thơ của bé', short: 'Bài hát, bài thơ', free: true, head: 'Bài hát, bài thơ (tháng 9 – 10)', make: () => [{ t: 'songs' }] },
+  { id: 'mnt_bai', bai: MN_TRUYEN.length + DONG_DAO.length + 1, name: 'Bài hát & bài thơ của bé', short: 'Bài hát, bài thơ', free: true, head: 'Bài hát, bài thơ (tháng 9 – tháng 1)', make: () => [{ t: 'songs' }] },
 ];
 SUBJ.mn_tr = ['📚', 'Truyện, thơ, hát']; SUBJ_COL.mn_tr = '#6cc24a';
 GRADE_TABS.mn.push('mn_tr');
