@@ -352,6 +352,33 @@ svg.build{width:420px;height:270px}
 @keyframes sway{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-4deg)}}
 .mascot-hang.jump{animation:jump .7s}
 @keyframes jump{30%{transform:translateY(-30px) rotate(-8deg)}60%{transform:translateY(6px) rotate(6deg)}}
+.paint5 .ptWrap{flex:1;display:flex;gap:16px;min-height:0}
+.ptCanvas{flex:1;background:#fff;border:4px dashed #e4dcf5;border-radius:24px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ptCanvas svg{width:100%;height:100%;touch-action:none;cursor:pointer}
+.ptSide{width:300px;display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.ptTitle{font-size:18px;font-weight:800;color:#8a7fb0}
+.ptPal{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ptCol{height:52px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 3px #e4dcf5;cursor:pointer;aspect-ratio:1}
+.ptCol.on{box-shadow:0 0 0 5px var(--ink);transform:scale(1.08)}
+.ptTools{display:flex;gap:8px}.ptTools .btn{flex:1;font-size:19px;padding:6px 8px 4px}
+.ptTool.on{outline:4px solid var(--sun)}
+.ptParts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ptPart{font:inherit;font-size:17px;font-weight:800;padding:6px 4px;border-radius:14px;border:3px solid #e4dcf5;background:#fff;color:var(--ink);cursor:pointer}
+.ptPart.on{background:#ecfbe3;border-color:var(--leaf)}
+.ptBit{animation:popin .35s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:center}
+.stPg{display:flex;flex-direction:column;align-items:center;gap:14px}.stEm{display:flex;gap:18px;justify-content:center}
+.stTx{font-size:30px;font-weight:700;line-height:1.45;text-align:center;max-width:820px}
+.ytb{text-decoration:none;display:inline-block;margin-top:10px;background:#ff4b4b}
+.poem5 .pmWrap{flex:1;display:flex;gap:24px;align-items:center;justify-content:center;min-height:0}
+.pmEm{display:flex;flex-direction:column;gap:6px}.pmLines{display:flex;flex-direction:column;gap:4px;overflow:auto;max-height:100%}
+.pmL{font-size:30px;font-weight:700;color:#b9b0d6;padding:2px 16px;border-radius:14px;transition:all .25s}
+.pmL.on{color:var(--ink);background:#fff3c4;transform:scale(1.06)}.pmL.did{color:var(--ink)}
+.pmNote{margin-left:10px;font-size:15px;color:#8a7fb0;font-weight:700}
+.sgInfo{font-size:18px;font-weight:600;color:#5b4f86;background:#fff8e6;border-radius:16px;padding:8px 14px;margin:4px 0 8px}
+.sgList{flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.sgRow{display:flex;align-items:center;gap:10px;background:#faf7ff;border-radius:16px;padding:6px 10px;font-size:22px}
+.sgRow b{flex:1}.sgK{font-size:15px;font-weight:800;color:#8a7fb0;width:64px}.sgBtns{display:flex;gap:6px}.sgBtns .btn{font-size:16px;padding:5px 12px 3px;margin:0}
+.sgIn{width:100%;font:inherit;font-size:18px;border:4px solid #c9bfe6;border-radius:14px;padding:6px 12px;margin:6px 0;background:#f6f2ff;user-select:text;-webkit-user-select:text}
 .prpop{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);z-index:60;pointer-events:none;white-space:nowrap;font-size:64px;font-weight:800;color:var(--sun);-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;text-shadow:0 7px 0 rgba(61,44,94,.3);animation:prpop 1.6s ease-out forwards}
 @keyframes prpop{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}30%{transform:translate(-50%,-50%) scale(1)}75%{opacity:1;transform:translate(-50%,-75%) scale(1)}100%{opacity:0;transform:translate(-50%,-110%) scale(.9)}}
 .say{position:absolute;z-index:30;pointer-events:none;background:#fff;border:5px solid var(--ink);border-radius:26px;padding:8px 22px 4px;font-size:26px;font-weight:800;max-width:560px;box-shadow:0 6px 0 rgba(61,44,94,.25);display:none;animation:popin .3s cubic-bezier(.3,1.6,.5,1)}
@@ -1556,8 +1583,8 @@ function nextGift() { for (const t of [...myThemes(), ...THEME_KEYS]) { const u 
 
 // ---------- Tốc độ đọc ----------
 // ── PHIÊN BẢN: mỗi lần thêm nội dung mới thì TĂNG số này (vd 2.0.0 → 2.1.0) và ghi điều mới vào APP_NOTES ──
-const APP_VER = '2.10.1';
-const APP_NOTES = ["Máy tính bảng: màn hình không tự tắt khi bé đang học (bé để yên quá 10 phút thì máy mới được tắt)","Lời khen phong phú theo mức độ câu hỏi (Xuất sắc, Tuyệt vời, Con giỏi quá…), khen chuỗi đúng liên tiếp và khen sự kiên trì, có đọc to", "Bảng xếp hạng chung tự có trên mọi máy, không cần nhập mã (chỉ hiện tên gọi của bé)", "Bảng xếp hạng chung: ô ⚙️ Bảng chung nhận luôn link riêng (tiện cho iPhone / máy đã thêm ra màn hình chính)", "Bảng xếp hạng chung: các bé ở nhiều máy cùng xếp hạng (bố mẹ nhập mã gia đình một lần trên mỗi máy)", "Máy tính bảng: cập nhật xong, thoát ra mở lại vẫn giữ bản mới", "Câu hỏi mở khóa / thoát game là phép tính thường dưới 100 (vd 37 + 48, 85 − 29, 7 × 9)", "Máy tính bảng: bàn phím không tự bật lên ở ô nhập tên và tự đóng khi sang màn hình khác", "Giọng đọc qua mạng ổn định hơn (tải trước, tự thử lại, báo khi mạng yếu); bảng ℹ️ cho biết đang dùng giọng nào", "Sửa lỗi: đang khóa màn hình vẫn bấm Cập nhật ngay được", "Máy không có giọng tiếng Việt (vd máy tính bảng Huawei) thì tự đọc bằng giọng qua mạng","Máy tính bảng: nút 🔒 Khóa màn hình (toàn màn hình, nằm ngang), mở khóa bằng câu hỏi dành cho bố mẹ","Đổi phông chữ: chữ a, g viết kiểu chữ in như sách giáo khoa Việt Nam (dùng được cả khi không có mạng)","Có thêm bộ chạy trên máy tính bảng (mở bằng trình duyệt), sao lưu dữ liệu ra file","Tự báo khi có phiên bản mới, bấm một nút là cập nhật", "Có nút ⬅️ Trở về ngay trong lúc làm bài","Chọn lớp → chọn môn → bản đồ bài học, có nút Trở về", "Bài chưa học hiện mờ, phải học xong bài trước (và đạt bài kiểm tra từ 8 điểm) mới mở bài sau", "Bản đồ gom bài thành từng hàng theo cụm ôn tập / chủ đề", "Bộ sưu tập Thủy cung, Công viên khủng long, Khu vườn, Lâu đài: mỗi bộ 32 hình","Toán 5 – thêm Chủ đề 5: Một số hình phẳng, chu vi và diện tích (bài 25–29) và bài kiểm tra chủ đề 5","Toán 5 – thêm Chủ đề 4: Các phép tính với số thập phân (bài 19–24) và bài kiểm tra chủ đề 4","Toán 5 – thêm Chủ đề 3: Một số đơn vị đo diện tích (bài 15–18) và bài kiểm tra chủ đề 3","Lớp 5: hình vẽ mới dễ thương, chữ và ô nhập to hơn, không còn chữ bị hình che","Mở Lớp 5 – Toán 5: Chủ đề 1 (Ôn tập và bổ sung) và Chủ đề 2 (Số thập phân), bài 1–14", "Bàn phím số, ô phân số, hình minh họa và gợi ý cách làm", "Bài kiểm tra cuối mỗi chủ đề (10 câu, đạt từ 8 điểm)","Đổi tên thành Nhện Nhí Học Vui (Mầm non đến Lớp 5)", "3 mức tốc độ mới: Chậm, Vừa, Nhanh", "Thêm mục Thông tin tác giả và Cập nhật ứng dụng", "Tự sao lưu dữ liệu học của các bé"];
+const APP_VER = '2.11.0';
+const APP_NOTES = ["Mầm non: môn Truyện, thơ, hát (truyện kể lại + câu hỏi, đồng dao đọc theo, bài hát/thơ bố mẹ tự nhập lời hoặc mở YouTube)", "Mầm non: Ôn tập tháng 9–10 (số 4, nhóm 4, thêm bớt, đặc điểm hình, các khối) và môn Tô màu mới (bóng bay, hướng dương, quà Trung thu, khuôn mặt, kính mắt)", "Máy tính bảng: màn hình không tự tắt khi bé đang học (bé để yên quá 10 phút thì máy mới được tắt)","Lời khen phong phú theo mức độ câu hỏi (Xuất sắc, Tuyệt vời, Con giỏi quá…), khen chuỗi đúng liên tiếp và khen sự kiên trì, có đọc to", "Bảng xếp hạng chung tự có trên mọi máy, không cần nhập mã (chỉ hiện tên gọi của bé)", "Bảng xếp hạng chung: ô ⚙️ Bảng chung nhận luôn link riêng (tiện cho iPhone / máy đã thêm ra màn hình chính)", "Bảng xếp hạng chung: các bé ở nhiều máy cùng xếp hạng (bố mẹ nhập mã gia đình một lần trên mỗi máy)", "Máy tính bảng: cập nhật xong, thoát ra mở lại vẫn giữ bản mới", "Câu hỏi mở khóa / thoát game là phép tính thường dưới 100 (vd 37 + 48, 85 − 29, 7 × 9)", "Máy tính bảng: bàn phím không tự bật lên ở ô nhập tên và tự đóng khi sang màn hình khác", "Giọng đọc qua mạng ổn định hơn (tải trước, tự thử lại, báo khi mạng yếu); bảng ℹ️ cho biết đang dùng giọng nào", "Sửa lỗi: đang khóa màn hình vẫn bấm Cập nhật ngay được", "Máy không có giọng tiếng Việt (vd máy tính bảng Huawei) thì tự đọc bằng giọng qua mạng","Máy tính bảng: nút 🔒 Khóa màn hình (toàn màn hình, nằm ngang), mở khóa bằng câu hỏi dành cho bố mẹ","Đổi phông chữ: chữ a, g viết kiểu chữ in như sách giáo khoa Việt Nam (dùng được cả khi không có mạng)","Có thêm bộ chạy trên máy tính bảng (mở bằng trình duyệt), sao lưu dữ liệu ra file","Tự báo khi có phiên bản mới, bấm một nút là cập nhật", "Có nút ⬅️ Trở về ngay trong lúc làm bài","Chọn lớp → chọn môn → bản đồ bài học, có nút Trở về", "Bài chưa học hiện mờ, phải học xong bài trước (và đạt bài kiểm tra từ 8 điểm) mới mở bài sau", "Bản đồ gom bài thành từng hàng theo cụm ôn tập / chủ đề", "Bộ sưu tập Thủy cung, Công viên khủng long, Khu vườn, Lâu đài: mỗi bộ 32 hình","Toán 5 – thêm Chủ đề 5: Một số hình phẳng, chu vi và diện tích (bài 25–29) và bài kiểm tra chủ đề 5","Toán 5 – thêm Chủ đề 4: Các phép tính với số thập phân (bài 19–24) và bài kiểm tra chủ đề 4","Toán 5 – thêm Chủ đề 3: Một số đơn vị đo diện tích (bài 15–18) và bài kiểm tra chủ đề 3","Lớp 5: hình vẽ mới dễ thương, chữ và ô nhập to hơn, không còn chữ bị hình che","Mở Lớp 5 – Toán 5: Chủ đề 1 (Ôn tập và bổ sung) và Chủ đề 2 (Số thập phân), bài 1–14", "Bàn phím số, ô phân số, hình minh họa và gợi ý cách làm", "Bài kiểm tra cuối mỗi chủ đề (10 câu, đạt từ 8 điểm)","Đổi tên thành Nhện Nhí Học Vui (Mầm non đến Lớp 5)", "3 mức tốc độ mới: Chậm, Vừa, Nhanh", "Thêm mục Thông tin tác giả và Cập nhật ứng dụng", "Tự sao lưu dữ liệu học của các bé"];
 const SPEEDS = { cham: { ic: '🐢', n: 'Chậm', rate: 1.1, k: 1 }, vua: { ic: '🚶', n: 'Vừa', rate: 1.35, k: .7 }, nhanh: { ic: '🐇', n: 'Nhanh', rate: 1.6, k: .5 } };
 const SPD = () => SPEEDS[(G.p && G.p.speed) || 'vua'] || SPEEDS.vua;
 const D = ms => Math.round(ms * SPD().k);
@@ -1758,6 +1785,7 @@ const NETV = {
 };
 NETV.init();
 addEventListener('pointerdown', () => { if (VOICE.net) NETV.unlock(); }, true);
+const noEmo = t => String(t ?? '').replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, '').replace(/\s+/g, ' ').trim();   // không đọc biểu tượng cảm xúc
 const VOICE = {
   v: null, net: false,
   get ok() { return !!this.v || this.net; },   // có cách đọc tiếng Việt không (giọng trên máy hoặc qua mạng)
@@ -1769,6 +1797,7 @@ const VOICE = {
   },
   stop() { if (window.speechSynthesis) speechSynthesis.cancel(); NETV.stop(); },
   say(text) {
+    text = noEmo(text);
     if (!AU.voice || !this.ok || this.seq) return;   // đang đếm / đánh vần thì không chen ngang
     this.stop();
     if (!this.v) return NETV.add(text);
@@ -1779,6 +1808,7 @@ const VOICE = {
   },
   // Đọc nối tiếp (không ngắt câu trước), báo lại lúc bắt đầu và lúc đọc xong
   sayQ(text, h = {}) {
+    text = noEmo(text);
     if (!AU.voice || !this.ok) return false;
     if (!this.v) { NETV.add(text, h); return true; }
     const u = new SpeechSynthesisUtterance(text);
@@ -2333,6 +2363,9 @@ function runStep(first) {
   else if (st.t === 'trace') { T = { items: st.items, i: 0, mode: 'lesson' }; drawTrace(); return; }
   else if (st.t === 'kp') startKP(st.cards);
   else if (st.t === 'q5') startQ5(st.qs, st.test);
+  else if (st.t === 'paint') startPaint(st.pic);
+  else if (st.t === 'poem') startPoem(st.p);
+  else if (st.t === 'songs') startSongs();
   else startQuiz(st.qs);
   if (first && st.t === 'quiz') later(() => talk(`Bài ${LS.les.bai}: ${LS.les.name}`, 2000, false), 150);
   if (first && (st.t === 'q5' || st.t === 'kp')) talk(LS.les.test ? LS.les.name : `Bài ${LS.les.bai}: ${LS.les.name}`, 2200, false);
@@ -2391,7 +2424,7 @@ const GRADE_TABS = { mn: ['mn_chu', 'mn_dem', 'mau'], l1: ['tv', 'toan', 'mau'],
 const subjReady = s => !!(CUR[s] && CUR[s].length);
 // ── Khóa theo thứ tự: học xong bài trước (từ 1 sao) mới mở bài sau; sau bài kiểm tra phải đạt từ 8 điểm ──
 const lesPassed = l => { const d = (G.p.done || {})[l.id]; return !!d && (!l.test || ((G.p.tests || {})[l.id] || 0) >= 8); };
-const lesLocked = (list, i) => i > 0 && !(G.p.done || {})[list[i].id] && !lesPassed(list[i - 1]);
+const lesLocked = (list, i) => i > 0 && !list[i].free && !(G.p.done || {})[list[i].id] && !lesPassed(list[i - 1]);   // free: bài đầu cụm mở sẵn
 const lesNext = list => list.findIndex((l, i) => !lesPassed(l) && !lesLocked(list, i));
 function mapNav(back, title) {
   $('#mtabs').innerHTML = `${back ? '<button class="btn gray small" id="mBack">⬅️ Trở về</button>' : ''}<div class="mtitle">${title}</div>`;
@@ -2914,7 +2947,7 @@ function shade(hex, f) { // f<1: tối hơn, f>1: sáng hơn
   if (f < 1) { r *= f; g *= f; b *= f; } else { const t = Math.min(1, f - 1); r += (255 - r) * t; g += (255 - g) * t; b += (255 - b) * t; }
   return '#' + [r, g, b].map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
 }
-const SHAPES = { vuong: 'hình vuông', tron: 'hình tròn', tamgiac: 'hình tam giác', chunhat: 'hình chữ nhật', lapphuong: 'khối lập phương', hopcn: 'khối hộp chữ nhật' };
+const SHAPES = { vuong: 'hình vuông', tron: 'hình tròn', tamgiac: 'hình tam giác', chunhat: 'hình chữ nhật', lapphuong: 'khối lập phương', hopcn: 'khối hộp chữ nhật', cau: 'khối cầu', tru: 'khối trụ' };
 const SCOL = ['#ff6b6b', '#4d96ff', '#ffd23f', '#6cc24a', '#a06cd5', '#ff9f43'];
 function shapeSVG(t, col = pick(SCOL)) {
   const st = `stroke="${K}" stroke-width="5" stroke-linejoin="round"`;
@@ -2924,6 +2957,8 @@ function shapeSVG(t, col = pick(SCOL)) {
     tron: `<circle cx="50" cy="50" r="36" fill="${col}" ${st}/>`,
     tamgiac: `<polygon points="50,12 90,86 10,86" fill="${col}" ${st}/>`,
     lapphuong: `<polygon points="18,38 34,22 80,22 64,38" fill="${shade(col, 1.35)}" ${st}/><polygon points="64,38 80,22 80,68 64,84" fill="${shade(col, .75)}" ${st}/><rect x="18" y="38" width="46" height="46" fill="${col}" ${st}/>`,
+    cau: `<circle cx="50" cy="50" r="38" fill="${col}" ${st}/><ellipse cx="50" cy="52" rx="38" ry="11" fill="none" stroke="${shade(col, .7)}" stroke-width="3" stroke-dasharray="6 5"/><ellipse cx="36" cy="34" rx="10" ry="7" fill="#fff" opacity=".55" transform="rotate(-30 36 34)"/>`,
+    tru: `<path d="M22 24 V78 A28 10 0 0 0 78 78 V24" fill="${shade(col, .8)}" ${st}/><ellipse cx="50" cy="24" rx="28" ry="10" fill="${shade(col, 1.35)}" ${st}/>`,
     hopcn: `<polygon points="4,44 18,30 94,30 80,44" fill="${shade(col, 1.35)}" ${st}/><polygon points="80,44 94,30 94,62 80,76" fill="${shade(col, .75)}" ${st}/><rect x="4" y="44" width="76" height="32" fill="${col}" ${st}/>`,
   }[t];
   return `<svg viewBox="0 0 100 100" class="shp">${g}</svg>`;
@@ -2988,8 +3023,8 @@ function qCalc(max) {
   return { text: 'Tính nhẩm nào!', vis: `<div class="bign">${a} ${op === '+' ? '+' : '−'} ${b} = <span class="qbox" id="qbox">?</span></div>`, opts: numOpts(r), ans: r,
     say: `${WORDS[a]} ${op === '+' ? 'cộng' : 'trừ'} ${WORDS[b]} bằng mấy?`, ok: `${WORDS[a]} ${op === '+' ? 'cộng' : 'trừ'} ${WORDS[b]} bằng ${WORDS[r]}` };
 }
-function qMoreLess() {
-  const [x, y] = twoVehicles(); let a = rint(1, 7), b = rint(1, 7); if (Math.random() < .25) b = a;
+function qMoreLess(max = 7) {
+  const [x, y] = twoVehicles(); let a = rint(1, max), b = rint(1, max); if (Math.random() < .25) b = a;
   const mode = pick(['nhiều', 'ít']), cw = Math.min(96, 600 / Math.max(a, b) - 6);
   const row = (v, n) => `<div class="crow"><div class="clab">${v.name}</div>${Array.from({ length: n }, () => `<div class="mc" style="--cw:${cw}px">${drawOb(v)}</div>`).join('')}</div>`;
   const ans = a === b ? 'eq' : mode === 'nhiều' ? (a > b ? 'x' : 'y') : (a < b ? 'x' : 'y');
@@ -3484,6 +3519,13 @@ const MN_DEM = [
   [6, 'Hình tròn, vuông, tam giác', () => [Q([qShape, qShapeColor], 4)]],
   [7, 'Thêm 1, bớt 1', () => [Q([() => qMath('+', 5), () => qMath('-', 5)], 4)]],
   [8, 'Ôn tập', () => [{ t: 'count', min: 1, max: 10 }, Q([() => qCount(1, 10), qMoreLess, qShape], 3)], 1],
+  // Ôn tập tháng 9 + 10 (theo tờ ôn tập của cô): số 4, nhóm 4, thêm bớt trong phạm vi 4, đặc điểm hình, các khối
+  [9, 'Đếm đến 4, chữ số 4', () => [{ t: 'count', min: 1, max: 4 }, Q([() => qCount(1, 4), () => qDigit(4), () => qGroupN(4)], 4)], 0, 'Ôn tập tháng 9 – 10', 1],
+  [10, 'Tạo nhóm 4, so sánh', () => [Q([() => qNeedMore(4), () => qMoreLess(4), () => qGroupN(4), () => qNeedMore(4)], 4)], 0, 'Ôn tập tháng 9 – 10'],
+  [11, 'Thêm, bớt trong phạm vi 4', () => [Q([() => qMath('+', 4), () => qMath('-', 4)], 4), Q([() => qCalc(4)], 3)], 0, 'Ôn tập tháng 9 – 10'],
+  [12, 'Đặc điểm các hình', () => [Q([qShapeFeat, qShapeFeat, qShape], 5)], 0, 'Ôn tập tháng 9 – 10'],
+  [13, 'Khối cầu, trụ, vuông, chữ nhật', () => [Q([qBlockMN, qBlockMN, qBlockLike], 5)], 0, 'Ôn tập tháng 9 – 10'],
+  [14, 'Kiểm tra tháng 9 – 10', () => [Q([() => qCount(1, 4), () => qDigit(4), () => qNeedMore(4), () => qMath('+', 4), () => qMath('-', 4), qShapeFeat, qBlockMN, qBlockLike], 8)], 1, 'Ôn tập tháng 9 – 10'],
 ];
 // Các nhóm chữ cái học ở mẫu giáo: o ô ơ, a ă â, e ê, u ư, i t c, b d đ, l m n, h k, p q, g y, s x, v r
 const MN_CHU = [['o', 'ô', 'ơ'], ['a', 'ă', 'â'], ['e', 'ê'], 'on', ['u', 'ư'], ['i', 't', 'c'], ['b', 'd', 'đ'], 'on', ['l', 'm', 'n'], ['h', 'k'], ['p', 'q'], 'on', ['g', 'y'], ['s', 'x'], ['v', 'r'], 'on'];
@@ -3498,10 +3540,267 @@ function mnChuLesson(gi) {
   return [{ t: 'abc', pairs }, { t: 'quiz', qs: Array.from({ length: 4 }, (_, i) => g[i % g.length]()) },
     { t: 'trace', items: items.slice(0, 2).flatMap(x => [upFirst(x), x]).map(v => ({ t: 'w', v })) }];
 }
-CUR.mn_dem = MN_DEM.map(([bai, name, make, rev]) => ({ id: 'mnd' + bai, bai, name, short: name, rev: !!rev, head: 'Mầm non – Làm quen với số', make }));
+CUR.mn_dem = MN_DEM.map(([bai, name, make, rev, head, free]) => ({ id: 'mnd' + bai, bai, name, short: name, rev: !!rev, head: head || 'Mầm non – Làm quen với số', free: !!free, make }));
+/* ---------- Câu hỏi ôn tập tháng 9–10 (mầm non) ---------- */
+const BIGD = n => `<div class="big2" style="font-size:96px;line-height:1">${n}</div>`;
+function qDigit(n) {   // Đâu là chữ số 4?
+  const others = shuffle([1, 2, 3, 5, 7].filter(x => x !== n)).slice(0, 2);
+  return { text: `Đâu là chữ số ${n}?`, say: `Đâu là chữ số ${WORDS[n]}?`, kind: 'card', opts: [n, ...others].map(x => ({ v: x, html: BIGD(x) })), ans: n, ok: `Đây là chữ số ${WORDS[n]}` };
+}
+function qGroupN(n) {   // Nhóm nào có 4 …?
+  const v = vpick(), sizes = shuffle([n, n - 1, n === 4 ? 2 : n + 1].filter(x => x > 0));
+  return { text: `Nhóm nào có ${n} ${v.nm}?`, say: `Nhóm nào có ${WORDS[n]} ${v.nm}?`, kind: 'card', ans: n,
+    opts: sizes.map(k => ({ v: k, html: grpHTML(v, k, 'gsm', 54) })), ok: `Nhóm này có ${WORDS[n]} ${v.nm}`, hint: 'Con đếm từng nhóm nhé: một, hai, ba…' };
+}
+function qNeedMore(n) {   // Có 2 …, cần thêm mấy … để đủ 4?
+  const a = rint(1, n - 1), v = vpick();
+  return { text: `Có ${a} ${v.nm}. Cần thêm mấy ${v.nm} để đủ ${n}?`, say: `Có ${WORDS[a]} ${v.nm}. Cần thêm mấy ${v.nm} để đủ ${WORDS[n]}?`,
+    vis: grpHTML(v, a, 'g1', 110) + `<div class="sign">+</div><div class="sign" style="color:var(--grape)">?</div>`, opts: numOpts(n - a, 0, 5), ans: n - a,
+    ok: `Thêm ${WORDS[n - a]} là đủ ${WORDS[n]} ${v.nm}!`, hint: `Con đếm tiếp từ ${a} cho tới ${n} nhé!` };
+}
+const SHAPE_FEAT = {
+  tron: ['Hình nào là một đường cong tròn khép kín, không có cạnh?', 'Hình tròn là một đường cong tròn khép kín'],
+  vuong: ['Hình nào có 4 cạnh dài bằng nhau?', 'Hình vuông có bốn cạnh bằng nhau'],
+  tamgiac: ['Hình nào có 3 cạnh?', 'Hình tam giác có ba cạnh'],
+  chunhat: ['Hình nào có 2 cạnh dài bằng nhau và 2 cạnh ngắn bằng nhau?', 'Hình chữ nhật có hai cạnh dài bằng nhau, hai cạnh ngắn bằng nhau'],
+};
+function qShapeFeat() {
+  const types = ['tron', 'vuong', 'tamgiac', 'chunhat'], t = pick(types);
+  if (t !== 'tron' && Math.random() < .4) {   // Hình … có mấy cạnh?
+    const n = t === 'tamgiac' ? 3 : 4;
+    return { text: `${upFirst(SHAPES[t])} có mấy cạnh?`, vis: `<div class="bigshape">${shapeSVG(t)}</div>`, opts: [3, 4, 2].map(x => ({ v: x, html: x })), ans: n, ok: SHAPE_FEAT[t][1], hint: 'Con chỉ tay vào từng cạnh rồi đếm nhé!' };
+  }
+  const others = shuffle(types.filter(x => x !== t)).slice(0, 2);
+  return { text: SHAPE_FEAT[t][0], kind: 'card', opts: shuffle([t, ...others]).map(x => ({ v: x, html: shapeSVG(x) })), ans: t, ok: SHAPE_FEAT[t][1] };
+}
+const MN_BLOCK = { cau: 'khối cầu', tru: 'khối trụ', lapphuong: 'khối vuông', hopcn: 'khối chữ nhật' };
+function qBlockMN() {   // Đâu là khối cầu / khối trụ / khối vuông / khối chữ nhật?
+  const ks = Object.keys(MN_BLOCK), t = pick(ks), col = pick(SCOL), set = shuffle([t, ...shuffle(ks.filter(x => x !== t)).slice(0, 2)]);
+  if (Math.random() < .55) return { text: `Đâu là ${MN_BLOCK[t]}?`, kind: 'card', opts: set.map(x => ({ v: x, html: shapeSVG(x, col) })), ans: t, ok: `Đây là ${MN_BLOCK[t]}` };
+  return { text: 'Đây là khối gì?', vis: `<div class="bigshape">${shapeSVG(t, col)}</div>`, kind: 'card', opts: set.map(x => ({ v: x, html: `<div class="cap2">${MN_BLOCK[x]}</div>` })), ans: t, ok: `Đây là ${MN_BLOCK[t]}` };
+}
+const BLOCK_LIKE = [['⚽', 'quả bóng', 'cau'], ['🍊', 'quả cam', 'cau'], ['🥫', 'lon nước', 'tru'], ['🕯️', 'cây nến', 'tru'], ['🎲', 'con xúc xắc', 'lapphuong'], ['🧊', 'viên đá', 'lapphuong'], ['🧱', 'viên gạch', 'hopcn'], ['🎁', 'hộp quà', 'hopcn']];
+function qBlockLike() {   // Quả bóng giống khối gì?
+  const [e, nm, t] = pick(BLOCK_LIKE), others = shuffle(Object.keys(MN_BLOCK).filter(x => x !== t)).slice(0, 2);
+  return { text: `${upFirst(nm)} giống khối gì?`, vis: `<div class="bigshape">${VZ.emo(e, 150)}</div>`, kind: 'card',
+    opts: shuffle([t, ...others]).map(x => ({ v: x, html: shapeSVG(x, '#ffb84d') + `<div class="cap">${MN_BLOCK[x]}</div>` })), ans: t, ok: `${upFirst(nm)} giống ${MN_BLOCK[t]}` };
+}
 CUR.mn_chu = MN_CHU.map((g, i) => ({ id: 'mnc' + (i + 1), bai: i + 1, name: g === 'on' ? 'Ôn tập' : g.map(x => upFirst(x) + ' ' + x).join('  '),
   short: g === 'on' ? 'Ôn tập' : g.map(x => upFirst(x) + x).join(' '), rev: g === 'on', head: 'Mầm non – Làm quen chữ cái', make: () => mnChuLesson(i), traceOf: () => mnChuLesson(i).slice(-1)[0].items }));
 
+/* ═════════════════ MẦM NON – TÔ MÀU (tạo hình) ═════════════════
+   Bé chọn màu rồi chạm vào từng phần của tranh để tô; có bút vẽ tự do; tranh khuôn mặt thêm bộ phận còn thiếu;
+   tranh kính mắt (STEAM) chọn kiểu mắt kính rồi tô. Vùng tô: phần tử có data-r. */
+const PAL = ['#ff6b6b', '#ff9f43', '#ffd23f', '#6cc24a', '#4d96ff', '#a06cd5', '#ff8fab', '#a0522d', '#8fd3ff', '#ffd9b8', '#3d2c5e', '#ffffff'];
+const PW = '#ffffff';   // màu ban đầu của vùng chưa tô
+const rg = (id, shape) => shape.replace(/^<(\w+)/, `<$1 data-r="${id}" fill="${PW}" stroke="${K}" stroke-width="6" stroke-linejoin="round"`);
+const ink = s => `<g pointer-events="none">${s}</g>`;
+const starPts = (cx, cy, R, r, n = 5) => Array.from({ length: n * 2 }, (_, i) => { const a = Math.PI / n * i - Math.PI / 2, d = i % 2 ? r : R; return `${(cx + d * Math.cos(a)).toFixed(1)},${(cy + d * Math.sin(a)).toFixed(1)}`; }).join(' ');
+const heartD = (cx, cy, s) => `M${cx} ${cy + .85 * s} C${cx - 1.35 * s} ${cy + .05 * s} ${cx - .95 * s} ${cy - .95 * s} ${cx} ${cy - .35 * s} C${cx + .95 * s} ${cy - .95 * s} ${cx + 1.35 * s} ${cy + .05 * s} ${cx} ${cy + .85 * s}Z`;
+const PICS = {
+  bongbay: { name: 'Chùm bóng bay', say: 'Con tô màu thật đẹp cho chùm bóng bay nhé! Mỗi quả bóng một màu!',
+    svg: () => {
+      const bs = [[300, 120, 64, 78], [175, 160, 60, 74], [425, 160, 60, 74], [238, 245, 56, 68], [362, 245, 56, 68]];
+      let s = rg('may', `<path d="M40 85 Q40 55 70 58 Q82 30 112 42 Q140 36 140 66 Q160 72 152 92 Z"/>`) + rg('troi', `<circle cx="540" cy="70" r="38"/>`);
+      s += ink(bs.map(([x, y, , ry]) => `<path d="M${x} ${y + ry + 8} Q${x + (300 - x) * .4 + 14} ${(y + ry + 410) / 2} 300 410" fill="none" stroke="${K}" stroke-width="4"/>`).join(''));
+      bs.forEach(([x, y, rx, ry], i) => { s += rg('b' + i, `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/>`) + ink(`<polygon points="${x - 9},${y + ry + 10} ${x + 9},${y + ry + 10} ${x},${y + ry - 2}" fill="${K}"/><ellipse cx="${x - rx * .38}" cy="${y - ry * .42}" rx="${rx * .16}" ry="${ry * .22}" fill="#fff" opacity=".7" transform="rotate(-25 ${x - rx * .38} ${y - ry * .42})"/>`); });
+      s += rg('noL', `<polygon points="300,410 250,382 250,438"/>`) + rg('noR', `<polygon points="300,410 350,382 350,438"/>`) + rg('noC', `<circle cx="300" cy="410" r="13"/>`);
+      return s;
+    } },
+  huongduong: { name: 'Hoa hướng dương', say: 'Con tô màu bông hoa hướng dương nhé! Cánh hoa màu gì nhỉ?',
+    svg: () => {
+      let s = rg('than', `<path d="M291 250 Q284 350 292 440 L310 440 Q302 350 309 250 Z"/>`)
+        + rg('la1', `<path d="M296 360 Q220 300 170 340 Q225 395 296 372 Z"/>`) + rg('la2', `<path d="M304 330 Q380 270 430 306 Q378 362 304 344 Z"/>`);
+      for (let i = 0; i < 14; i++) s += rg('c' + i, `<ellipse cx="300" cy="92" rx="25" ry="58" transform="rotate(${(360 / 14 * i).toFixed(1)} 300 185)"/>`);
+      s += rg('nhuy', `<circle cx="300" cy="185" r="62"/>`);
+      let dots = ''; for (let r = 14; r < 56; r += 13) for (let a = 0; a < 360; a += 360 / Math.round(r / 2.2)) dots += `<circle cx="${(300 + r * Math.cos(a * Math.PI / 180)).toFixed(1)}" cy="${(185 + r * Math.sin(a * Math.PI / 180)).toFixed(1)}" r="3" fill="${K}" opacity=".45"/>`;
+      s += ink(dots + `<path d="M276 196 Q300 216 324 196" fill="none" stroke="${K}" stroke-width="5" stroke-linecap="round"/><circle cx="280" cy="172" r="6" fill="${K}"/><circle cx="320" cy="172" r="6" fill="${K}"/>`);
+      s += rg('chau', `<polygon points="222,438 378,438 358,494 242,494"/>`) + rg('mieng', `<rect x="210" y="424" width="180" height="26" rx="10"/>`);
+      return s;
+    } },
+  trungthu: { name: 'Quà Trung thu', say: 'Trung thu đến rồi! Con tô màu đèn ông sao, bánh trung thu và hộp quà để tặng bạn nhé!',
+    svg: () => {
+      let s = ink(`<line x1="150" y1="20" x2="150" y2="112" stroke="${K}" stroke-width="7" stroke-linecap="round"/>`);
+      s += rg('trang', `<circle cx="515" cy="75" r="48"/>`);
+      s += rg('sao', `<polygon points="${starPts(150, 195, 98, 42)}"/>`) + rg('saoTam', `<circle cx="150" cy="195" r="26"/>`);
+      s += rg('tua1', `<path d="M86 268 L80 330 L98 330 L100 270 Z"/>`) + rg('tua2', `<path d="M200 270 L202 330 L220 330 L214 268 Z"/>`);
+      s += '<g transform="translate(34 0)">' + rg('hop', `<rect x="196" y="352" width="168" height="124" rx="10"/>`) + rg('nap', `<rect x="186" y="322" width="188" height="38" rx="10"/>`);
+      s += rg('dayDoc', `<rect x="268" y="322" width="24" height="154"/>`) + rg('no1', `<ellipse cx="256" cy="304" rx="30" ry="18" transform="rotate(-20 256 304)"/>`) + rg('no2', `<ellipse cx="304" cy="304" rx="30" ry="18" transform="rotate(20 304 304)"/>`) + '</g>';
+      s += rg('banh', `<circle cx="500" cy="365" r="78"/>`) + rg('banhTrong', `<circle cx="500" cy="365" r="52"/>`);
+      s += ink(Array.from({ length: 8 }, (_, i) => `<path d="M500 365 L${(500 + 34 * Math.cos(i * Math.PI / 4)).toFixed(1)} ${(365 + 34 * Math.sin(i * Math.PI / 4)).toFixed(1)}" stroke="${K}" stroke-width="4" stroke-linecap="round"/>`).join('') + `<circle cx="500" cy="365" r="12" fill="none" stroke="${K}" stroke-width="4"/>`);
+      return s;
+    } },
+  khuonmat: { name: 'Vẽ khuôn mặt', say: 'Khuôn mặt bạn nhỏ còn thiếu mắt, mũi, miệng… Con chạm vào từng bộ phận để vẽ thêm, rồi tô màu tóc và mặt nhé!',
+    svg: () => rg('toc', `<path d="M128 300 Q112 70 300 64 Q488 70 472 300 Q470 360 440 372 L160 372 Q130 360 128 300 Z"/>`) + rg('mat', `<ellipse cx="300" cy="272" rx="146" ry="170"/>`)
+      + rg('mai', `<path d="M158 222 Q176 112 300 108 Q424 112 442 222 Q396 168 342 182 Q318 150 300 176 Q282 150 258 182 Q204 168 158 222 Z"/>`),
+    parts: [
+      ['tai', '👂 Tai', `<path d="M156 245 Q112 246 114 280 Q118 314 158 308" fill="#ffd9b8" stroke="${K}" stroke-width="6"/><path d="M444 245 Q488 246 486 280 Q482 314 442 308" fill="#ffd9b8" stroke="${K}" stroke-width="6"/>`],
+      ['may', '〰️ Lông mày', `<path d="M215 205 Q245 188 275 202" fill="none" stroke="${K}" stroke-width="9" stroke-linecap="round"/><path d="M325 202 Q355 188 385 205" fill="none" stroke="${K}" stroke-width="9" stroke-linecap="round"/>`],
+      ['mat', '👀 Mắt', `<ellipse cx="245" cy="250" rx="28" ry="32" fill="#fff" stroke="${K}" stroke-width="6"/><ellipse cx="355" cy="250" rx="28" ry="32" fill="#fff" stroke="${K}" stroke-width="6"/><circle cx="250" cy="256" r="14" fill="${K}"/><circle cx="360" cy="256" r="14" fill="${K}"/><circle cx="255" cy="250" r="5" fill="#fff"/><circle cx="365" cy="250" r="5" fill="#fff"/>`],
+      ['mui', '👃 Mũi', `<path d="M300 272 Q286 310 300 318 Q312 320 318 312" fill="none" stroke="${K}" stroke-width="6" stroke-linecap="round"/>`],
+      ['mieng', '👄 Miệng', `<path d="M248 352 Q300 404 352 352 Q300 372 248 352 Z" fill="#ff6b6b" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>`],
+      ['ma', '🌸 Má hồng', `<ellipse cx="210" cy="320" rx="22" ry="14" fill="#ff8fab" opacity=".7"/><ellipse cx="390" cy="320" rx="22" ry="14" fill="#ff8fab" opacity=".7"/>`],
+    ] },
+  kinhmat: { name: 'Thiết kế kính mắt', steam: 1, say: 'Con là nhà thiết kế kính mắt! Con chọn kiểu mắt kính, rồi tô màu gọng và mắt kính thật đẹp nhé!',
+    svg: lens => {
+      const L = { tron: c => `<circle cx="${c}" cy="240" r="98"/>`, vuong: c => `<rect x="${c - 102}" y="150" width="204" height="180" rx="28"/>`,
+        tim: c => `<path d="${heartD(c, 236, 92)}"/>`, sao: c => `<polygon points="${starPts(c, 248, 112, 52)}"/>` }[lens || 'tron'];
+      return rg('gongT', `<path d="M60 222 L10 200 L10 222 L60 248 Z"/>`) + rg('gongP', `<path d="M540 222 L590 200 L590 222 L540 248 Z"/>`)
+        + rg('cau', `<path d="M262 222 Q300 186 338 222 L338 244 Q300 214 262 244 Z"/>`)
+        + rg('kinhT', L(160)) + rg('kinhP', L(440))
+        + ink(`<path d="M112 196 Q132 176 156 172" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".8"/><path d="M392 196 Q412 176 436 172" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".8"/>`);
+    },
+    lenses: [['tron', '⚪ Tròn'], ['vuong', '⬜ Vuông'], ['tim', '💗 Trái tim'], ['sao', '⭐ Ngôi sao']] },
+};
+let PT = null;
+function startPaint(id) {
+  const pic = PICS[id];
+  PT = { pic, col: PAL[2], mode: 'fill', lens: 'tron', parts: new Set(), filled: new Set() };
+  const parts = pic.parts ? `<div class="ptTitle">Thêm bộ phận</div><div class="ptParts">${pic.parts.map(([k, lb]) => `<button class="ptPart" data-k="${k}">${lb}</button>`).join('')}</div>` : '';
+  const lenses = pic.lenses ? `<div class="ptTitle">Kiểu mắt kính</div><div class="ptParts">${pic.lenses.map(([k, lb]) => `<button class="ptPart ptLens ${k === 'tron' ? 'on' : ''}" data-k="${k}">${lb}</button>`).join('')}</div>` : '';
+  $('#board').innerHTML = `<div class="q5 paint5"><div class="q5h"><span class="q5tag" style="background:var(--grape)">🖍️ ${pic.name}${pic.steam ? ' • STEAM' : ''}</span></div>
+    <div class="ptWrap"><div class="ptCanvas"><svg id="ptSvg" viewBox="0 0 600 500"><g id="ptPic"></g><g id="ptBits" pointer-events="none"></g><g id="ptInk" pointer-events="none"></g></svg></div>
+    <div class="ptSide">${parts}${lenses}<div class="ptTitle">Chọn màu</div><div class="ptPal">${PAL.map((c, i) => `<button class="ptCol ${i === 2 ? 'on' : ''}" data-c="${c}" style="background:${c}"></button>`).join('')}</div>
+      <div class="ptTools"><button class="btn small ptTool on" data-m="fill">🪣 Tô</button><button class="btn small blue ptTool" data-m="pen">✏️ Vẽ</button></div>
+      <div class="ptTools"><button class="btn gray small" id="ptUndo">↩️ Xóa nét vẽ</button></div>
+      <button class="btn" id="ptDone">✅ Xong rồi</button></div></div></div>`;
+  const draw = () => { $('#ptPic').innerHTML = id === 'kinhmat' ? pic.svg(PT.lens) : pic.svg(); PT.filled.clear(); };
+  draw();
+  const say = () => VOICE.say(pic.say); later(say, D(300));
+  const svg = $('#ptSvg');
+  const pt = e => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
+  let stroke = null;
+  svg.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    if (PT.mode === 'pen') {
+      const p = pt(e); stroke = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+      stroke.setAttribute('fill', 'none'); stroke.setAttribute('stroke', PT.col); stroke.setAttribute('stroke-width', '10'); stroke.setAttribute('stroke-linecap', 'round'); stroke.setAttribute('stroke-linejoin', 'round');
+      stroke.setAttribute('points', `${p.x.toFixed(1)},${p.y.toFixed(1)}`); $('#ptInk').appendChild(stroke); svg.setPointerCapture(e.pointerId); return;
+    }
+    const r = e.target.closest('[data-r]'); if (!r) return;
+    r.setAttribute('fill', PT.col); PT.filled.add(r.dataset.r); AU.sfx('pop', PT.filled.size % 6);
+    r.animate([{ opacity: .4 }, { opacity: 1 }], { duration: 250 });
+  });
+  svg.addEventListener('pointermove', e => { if (!stroke) return; const p = pt(e); stroke.setAttribute('points', stroke.getAttribute('points') + ` ${p.x.toFixed(1)},${p.y.toFixed(1)}`); });
+  const end = () => { stroke = null; }; svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+  document.querySelectorAll('.ptCol').forEach(b => b.onclick = () => { PT.col = b.dataset.c; AU.sfx('tap'); document.querySelectorAll('.ptCol').forEach(x => x.classList.toggle('on', x === b)); });
+  document.querySelectorAll('.ptTool').forEach(b => b.onclick = () => { PT.mode = b.dataset.m; AU.sfx('tap'); document.querySelectorAll('.ptTool').forEach(x => x.classList.toggle('on', x === b)); talk(PT.mode === 'pen' ? 'Con dùng ngón tay vẽ thêm lên tranh nhé!' : 'Con chạm vào phần muốn tô nhé!', 2000); });
+  $('#ptUndo').onclick = () => { AU.sfx('tap'); const l = $('#ptInk').lastElementChild; if (l) l.remove(); };
+  document.querySelectorAll('.ptPart:not(.ptLens)').forEach(b => b.onclick = () => {
+    const k = b.dataset.k; if (PT.parts.has(k)) return; PT.parts.add(k); b.classList.add('on'); AU.sfx('pop', PT.parts.size);
+    $('#ptBits').insertAdjacentHTML('beforeend', `<g class="ptBit">${pic.parts.find(p => p[0] === k)[2]}</g>`);
+    VOICE.say(b.textContent.replace(/[^\p{L}\s]/gu, '').trim() + '!');
+  });
+  document.querySelectorAll('.ptLens').forEach(b => b.onclick = () => { PT.lens = b.dataset.k; AU.sfx('pop', 2); document.querySelectorAll('.ptLens').forEach(x => x.classList.toggle('on', x === b)); draw(); });
+  $('#ptDone').onclick = () => {
+    AU.init();
+    const total = $('#ptPic').querySelectorAll('[data-r]').length, need = Math.ceil(total * .6);
+    if (pic.parts && PT.parts.size < pic.parts.length) { talk(`Khuôn mặt còn thiếu ${pic.parts.length - PT.parts.size} bộ phận, con thêm vào nhé!`, 2600); return; }
+    if (PT.filled.size < need) { talk(`Con tô thêm ${need - PT.filled.size} chỗ nữa cho thật đẹp nhé!`, 2600); return; }
+    const t = PR.pickFresh(['Bức tranh đẹp quá!', 'Con tô màu khéo quá!', 'Họa sĩ nhí đây rồi!', 'Màu sắc tươi tắn quá!', 'Tuyệt vời, tranh đẹp ghê!', 'Con vẽ giỏi quá!']);
+    PR.pop(t + ' 🎨'); AU.sfx('tada'); setMood('happy'); G.stars += 3; updateTop();
+    talk(`${t} 🎨 ${PR.nm()} ơi, con giỏi lắm!`, 2600, false);
+    sayP(`${t} ${PR.nm()} ơi, con giỏi lắm!`, 4000).then(() => stepDone());
+  };
+}
+// Bài tô màu (mầm non) – mỗi tranh một bài, mở sẵn tất cả
+CUR.mn_ve = Object.keys(PICS).map((k, i) => ({ id: 'mnv' + (i + 1), bai: i + 1, name: PICS[k].name, short: PICS[k].name, free: true,
+  head: 'Tạo hình – Tô màu, vẽ tranh (ôn tháng 9 – 10)', make: () => [{ t: 'paint', pic: k }] }));
+SUBJ.mn_ve = ['🖍️', 'Tô màu']; SUBJ_COL.mn_ve = '#ff9f43';
+GRADE_TABS.mn.push('mn_ve');
+/* ═════════════════ MẦM NON – TRUYỆN, THƠ, BÀI HÁT ═════════════════
+   • Truyện: Nhện Nhí KỂ LẠI theo ý chính (lời của game, không chép nguyên văn) + câu hỏi.
+   • Đồng dao: văn học dân gian, đọc to từng câu.
+   • Bài hát, bài thơ có tác giả: game chỉ ghi tên bài + nút tìm trên YouTube; lời do bố mẹ tự nhập (lưu trên máy). */
+const YT = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
+const ytBtn = (q, label = '▶️ Tìm trên YouTube') => `<a class="btn small ytb" href="${YT(q)}" target="_blank" rel="noopener">${label}</a>`;
+const storyPg = (emo, txt) => `<div class="stPg"><div class="stEm">${emo.map(e => VZ.emo(e, 92)).join('')}</div><div class="stTx">${txt}</div></div>`;
+const capOpt = (v, t) => ({ v, html: `<div class="cap2" style="font-size:22px;line-height:1.25;padding:0 6px">${t}</div>` });
+const MN_TRUYEN = [
+  { id: 'gau', name: 'Gấu con bị đau răng', make: () => [
+    { t: 'kp', cards: [
+      { t: 'Gấu con bị đau răng (Nhện Nhí kể lại)', h: storyPg(['🐻', '🍯', '🍭'], 'Gấu con rất thích ăn bánh ngọt, kẹo và mật ong. Ăn xong, Gấu con lại lười đánh răng.') },
+      { t: 'Răng đau quá!', h: storyPg(['🐻', '😢', '🦷'], 'Một hôm, răng Gấu con đau nhức, má sưng phồng lên. Gấu con khóc mãi không thôi.') },
+      { t: 'Đi khám răng', h: storyPg(['🩺', '🐻'], 'Mẹ đưa Gấu con đi khám răng. Bác sĩ dặn: ăn ít đồ ngọt, đánh răng buổi sáng và buổi tối.') },
+      { t: 'Răng lại trắng khỏe', h: storyPg(['🪥', '😁', '✨'], 'Từ đó, Gấu con chăm đánh răng mỗi ngày. Hàm răng của Gấu con lại trắng và khỏe.') },
+    ] },
+    { t: 'quiz', qs: shuffle([
+      { text: 'Bạn nào bị đau răng?', kind: 'card', opts: [['gau', '🐻'], ['vit', '🦆'], ['tho', '🐰']].map(([v, e]) => ({ v, html: VZ.emo(e, 90) })), ans: 'gau', ok: 'Gấu con bị đau răng' },
+      { text: 'Vì sao Gấu con bị đau răng?', kind: 'card', opts: [capOpt('a', 'Ăn nhiều kẹo, lười đánh răng'), capOpt('b', 'Chạy nhảy nhiều quá'), capOpt('c', 'Đi ngủ sớm')], ans: 'a', ok: 'Vì Gấu con ăn nhiều kẹo mà lười đánh răng' },
+      { text: 'Muốn có hàm răng khỏe, con cần làm gì?', kind: 'card', opts: [capOpt('a', 'Đánh răng sáng và tối'), capOpt('b', 'Ăn thật nhiều kẹo'), capOpt('c', 'Không cần đánh răng')], ans: 'a', ok: 'Con nhớ đánh răng buổi sáng và buổi tối nhé!' },
+      { text: 'Đâu là đồ dùng để đánh răng?', kind: 'card', opts: [['a', '🪥'], ['b', '🍭'], ['c', '⚽']].map(([v, e]) => ({ v, html: VZ.emo(e, 90) })), ans: 'a', ok: 'Đây là bàn chải đánh răng' },
+    ]) },
+  ] },
+  { id: 'vit', name: 'Vịt con đi học', make: () => [
+    { t: 'kp', cards: [
+      { t: 'Truyện Vịt con đi học', h: storyPg(['🦆', '🎒', '🏫'], `Bố mẹ tìm truyện <b>“Vịt con đi học”</b> cho con nghe nhé!<br>${ytBtn('truyện Vịt con đi học mầm non')}`), say: 'Bố mẹ tìm truyện Vịt con đi học cho con nghe nhé!' },
+      { t: '👨‍👩‍👧 Bố mẹ hỏi con', h: storyPg(['💬'], 'Nghe xong, bố mẹ hỏi con:<br>• Truyện tên là gì?<br>• Trong truyện có những bạn nào?<br>• Con thích bạn nào nhất? Vì sao?<br>• Đi học, con cần làm gì để ngoan?'), say: 'Nghe xong, bố mẹ hỏi con: Truyện tên là gì? Trong truyện có những bạn nào? Con thích bạn nào nhất?' },
+    ] },
+  ] },
+];
+// Đồng dao (dân gian)
+const DONG_DAO = [
+  { id: 'dungdang', name: 'Đồng dao: Dung dăng dung dẻ', emo: ['👧', '👦', '🐐', '🐸', '🐔'], lines: ['Dung dăng dung dẻ', 'Dắt trẻ đi chơi', 'Đến ngõ nhà trời', 'Lạy cậu, lạy mợ', 'Cho cháu về quê', 'Cho dê đi học', 'Cho cóc ở nhà', 'Cho gà bới bếp', 'Ngồi xệp xuống đây!'] },
+  { id: 'nuna', name: 'Đồng dao: Nu na nu nống', emo: ['🐝', '🍠', '🐸', '🐔'], lines: ['Nu na nu nống', 'Cái cống nằm trong', 'Cái ong nằm ngoài', 'Củ khoai chấm mật', 'Phật ngồi phật khóc', 'Con cóc nhảy ra', 'Con gà ú ụ', 'Nhà mụ thổi xôi', 'Nhà tôi nấu chè', 'Tay ai có nhẫn', 'Thì rụt tay vào!'] },
+];
+// Bài đọc theo từng câu: chữ sáng lên đúng lúc giọng đọc tới câu đó
+function startPoem(p) {
+  $('#board').innerHTML = `<div class="q5 poem5"><div class="q5h"><span class="q5tag" style="background:var(--leaf)">📜 ${esc(p.name)}</span>${p.note ? `<span class="pmNote">${esc(p.note)}</span>` : ''}</div>
+    <div class="pmWrap"><div class="pmEm">${(p.emo || []).map(e => VZ.emo(e, 70)).join('')}</div><div class="pmLines">${p.lines.map(l => `<div class="pmL">${esc(l)}</div>`).join('')}</div></div>
+    <div class="kpn"><button class="btn blue small" id="pmAgain">🔁 Đọc lại</button>${p.url ? `<a class="btn small ytb" href="${esc(p.url)}" target="_blank" rel="noopener">▶️ Mở video</a>` : ''}<button class="btn" id="pmDone">✅ Xong</button></div></div>`;
+  const els = [...document.querySelectorAll('.pmL')];
+  const read = () => { els.forEach(e => e.classList.remove('on', 'did')); speakSeq(els.map((e, i) => ({ text: p.lines[i], show: () => { els.forEach(x => x.classList.remove('on')); if (i) els[i - 1].classList.add('did'); e.classList.add('on'); } })), D(1400)).then(() => els.forEach(e => e.classList.remove('on'))); };
+  later(read, D(500));
+  $('#pmAgain').onclick = () => { AU.sfx('tap'); VOICE.stop(); read(); };
+  $('#pmDone').onclick = () => { AU.sfx('tap'); VOICE.stop(); const P = PR.get(1); PR.pop(P.text); G.stars += 2; updateTop(); sayP(P.say, 3000).then(stepDone); };
+}
+// Bài hát, bài thơ của bé: tên bài theo tờ ôn tập của cô; lời do bố mẹ tự nhập
+const MN_BAI = [
+  ['hat', 'Em đi mẫu giáo'], ['hat', 'Trường chúng cháu là trường mầm non'], ['hat', 'Đêm Trung thu'], ['hat', 'Cái mũi'], ['hat', 'Bé khỏe bé ngoan'], ['hat', 'Mời bạn ăn'],
+  ['tho', 'Bé tới trường'], ['tho', 'Trung thu của bé'], ['tho', 'Bé ơi'],
+];
+function songList() { const own = (DB.d.songs || {}); return [...MN_BAI.map(([k, t]) => ({ k, t })), ...Object.keys(own).filter(t => !MN_BAI.some(b => b[1] === t)).map(t => ({ k: own[t].k || 'hat', t }))]; }
+function startSongs() {
+  const own = DB.d.songs || (DB.d.songs = {});
+  const draw = () => {
+    $('#board').innerHTML = `<div class="q5 song5"><div class="q5h"><span class="q5tag" style="background:var(--coral)">🎵 Bài hát &amp; bài thơ của bé</span></div>
+      <div class="sgInfo">Bài hát, bài thơ có tác giả nên game không có sẵn lời. Bố mẹ bấm <b>▶️ YouTube</b> cho bé nghe, hoặc bấm <b>✏️ Lời</b> để chép lời từ vở của cô vào — game sẽ đọc từng câu cho bé đọc theo.</div>
+      <div class="sgList">${songList().map(s => { const o = own[s.t]; return `<div class="sgRow"><span class="sgK">${s.k === 'tho' ? '📜 Thơ' : '🎵 Hát'}</span><b>${esc(s.t)}</b>
+        <span class="sgBtns">${o && o.lines && o.lines.length ? `<button class="btn small" data-play="${esc(s.t)}">🔊 Đọc theo</button>` : ''}<a class="btn small ytb" href="${o && o.url ? esc(o.url) : YT((s.k === 'tho' ? 'bài thơ ' : 'bài hát ') + s.t + ' mầm non')}" target="_blank" rel="noopener">▶️ YouTube</a><button class="btn gray small" data-edit="${esc(s.t)}">✏️ Lời</button></span></div>`; }).join('')}</div>
+      <div class="kpn"><button class="btn blue small" id="sgAdd">➕ Thêm bài khác</button><button class="btn" id="sgDone">✅ Xong</button></div></div>`;
+    document.querySelectorAll('[data-play]').forEach(b => b.onclick = () => { AU.sfx('tap'); const t = b.dataset.play, o = own[t]; startPoem({ name: t, lines: o.lines, url: o.url, emo: ['🎵', '🎤'], note: 'Lời do bố mẹ nhập' }); $('#pmDone').onclick = () => { AU.sfx('tap'); VOICE.stop(); draw(); }; });
+    document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => { AU.sfx('tap'); parentGate('Nhập lời bài', () => editSong(b.dataset.edit)); });
+    $('#sgAdd').onclick = () => { AU.sfx('tap'); parentGate('Thêm bài mới', () => editSong('')); };
+    $('#sgDone').onclick = () => { AU.sfx('tap'); const P = PR.get(1); PR.pop(P.text); G.stars += 1; updateTop(); sayP(P.say, 3000).then(stepDone); };
+  };
+  const editSong = t => {
+    const o = own[t] || {}, kind = (MN_BAI.find(b => b[1] === t) || [o.k || 'hat'])[0];
+    $('#infoPanel').innerHTML = `<div class="wtitle" style="color:var(--coral)">✏️ ${t ? esc(t) : 'Thêm bài mới'}</div>
+      ${t ? '' : '<input id="sgT" class="sgIn" maxlength="60" placeholder="Tên bài hát / bài thơ">'}
+      <textarea id="sgLyr" class="lbCode" style="height:200px;font-family:inherit;font-size:20px" placeholder="Chép lời bài vào đây, mỗi câu một dòng">${esc((o.lines || []).join('\n'))}</textarea>
+      <input id="sgUrl" class="sgIn" placeholder="(Không bắt buộc) dán link YouTube của bài" value="${esc(o.url || '')}">
+      <div class="updMsg" style="font-size:15px">Lời bài chỉ lưu trên máy này để bé đọc theo, không gửi đi đâu.</div>
+      <div class="updRow"><button class="btn small" id="sgSave">💾 Lưu</button>${t && own[t] ? '<button class="btn gray small" id="sgDel">🗑️ Xóa lời</button>' : ''}<button class="btn grape small" id="sgX">✕ Thôi</button></div>`;
+    $('#ovInfo').classList.add('on');
+    $('#sgX').onclick = () => { AU.sfx('tap'); $('#ovInfo').classList.remove('on'); };
+    if ($('#sgDel')) $('#sgDel').onclick = () => { delete own[t]; DB.save(); $('#ovInfo').classList.remove('on'); draw(); };
+    $('#sgSave').onclick = () => {
+      const name = t || ($('#sgT').value || '').trim(); if (!name) return;
+      const lines = $('#sgLyr').value.split(/\r?\n/).map(s => s.trim()).filter(Boolean).slice(0, 80);
+      const url = ($('#sgUrl').value || '').trim();
+      own[name] = { k: kind, lines, url: /^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(url) ? url : '' }; DB.save();
+      AU.sfx('ok'); $('#ovInfo').classList.remove('on'); draw();
+    };
+  };
+  draw(); later(() => VOICE.say('Bài hát và bài thơ của bé. Bố mẹ mở bài cho con nghe và hát theo nhé!'), D(300));
+}
+CUR.mn_tr = [
+  ...MN_TRUYEN.map((s, i) => ({ id: 'mnt_' + s.id, bai: i + 1, name: s.name, short: s.name, free: true, head: 'Truyện (ôn tháng 9 – 10)', make: s.make })),
+  ...DONG_DAO.map((d, i) => ({ id: 'mnt_' + d.id, bai: MN_TRUYEN.length + i + 1, name: d.name, short: d.name.replace('Đồng dao: ', ''), free: true, head: 'Đồng dao', make: () => [{ t: 'poem', p: d }] })),
+  { id: 'mnt_bai', bai: MN_TRUYEN.length + DONG_DAO.length + 1, name: 'Bài hát & bài thơ của bé', short: 'Bài hát, bài thơ', free: true, head: 'Bài hát, bài thơ (tháng 9 – 10)', make: () => [{ t: 'songs' }] },
+];
+SUBJ.mn_tr = ['📚', 'Truyện, thơ, hát']; SUBJ_COL.mn_tr = '#6cc24a';
+GRADE_TABS.mn.push('mn_tr');
 /* ═════════════════ LỚP 5 – TOÁN 5 (Kết nối tri thức) ═════════════════
    Câu hỏi giữ nguyên nội dung sách, chỉ thêm hình minh họa.
    Cách viết công thức trong dữ liệu:
