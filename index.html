@@ -103,6 +103,20 @@ svg{overflow:visible}
 @keyframes driveR{from{left:-160px}to{left:1260px}}
 .driver svg{width:100%;height:100%;animation:jiggle .35s ease-in-out infinite}
 @keyframes jiggle{50%{transform:translateY(-2px)}}
+/* màn hình mở đầu theo chủ đề bé chọn */
+.road.bien{background:none;border:0}.road.bien:before{display:none}
+.road.khunglong{background:#d9a765;border-top-color:#a8743a}
+.road.khunglong:before{background:repeating-linear-gradient(90deg,#b98448 0 14px,transparent 14px 90px);border-radius:4px}
+.road.hoa{background:#e8c98f;border-top-color:#5fae3a}
+.road.hoa:before{height:12px;border-radius:8px;background:repeating-linear-gradient(90deg,#d3ad6b 0 34px,transparent 34px 70px)}
+.road.lautai{background:#f7dcff;border-top-color:#c86bd8}
+.road.lautai:before{top:0;height:64px;background:repeating-linear-gradient(90deg,transparent 0 56px,rgba(200,107,216,.28) 56px 60px),linear-gradient(rgba(200,107,216,.28),rgba(200,107,216,.28)) 0 30px/100% 4px no-repeat}
+#homeFx{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.driver.walk svg{animation-duration:.7s;animation-name:walkBob}
+@keyframes walkBob{0%,100%{transform:rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+.driver.fly svg{animation:flyBob 2.6s ease-in-out infinite}
+@keyframes flyBob{0%,100%{transform:translateY(-14px)}50%{transform:translateY(16px)}}
+.driver.fly svg>ellipse[opacity=".14"]:first-child{display:none}
 /* ---------- tạo hồ sơ ---------- */
 .panel{background:#fff;border-radius:44px;border:7px solid var(--sun);box-shadow:0 14px 0 rgba(61,44,94,.25);text-align:center;position:relative}
 #create .panel{position:absolute;left:170px;top:40px;width:860px;height:670px;padding:24px 40px}
@@ -615,6 +629,7 @@ svg.build{width:420px;height:270px}
 
   <!-- MÀN HÌNH CHÍNH -->
   <div class="scr" id="home">
+    <div id="homeFx"></div>
     <div class="left">
       <div class="big-title" id="logo"></div>
       <div class="sub">Mầm non đến Lớp 5 • Tiếng Việt • Toán</div>
@@ -1592,8 +1607,8 @@ function nextGift() { for (const t of [...myThemes(), ...THEME_KEYS]) { const u 
 
 // ---------- Tốc độ đọc ----------
 // ── PHIÊN BẢN: mỗi lần thêm nội dung mới thì TĂNG số này (vd 2.0.0 → 2.1.0) và ghi điều mới vào APP_NOTES ──
-const APP_VER = '2.13.0';
-const APP_NOTES = ["Mầm non – ôn tập tháng 11 đến tháng 1: Toán bài 15–18 (gộp tách nhóm 5, rộng hơn – hẹp hơn, hình tròn – hình vuông), 5 tranh tô màu mới (đồ dùng nghề nông, máy cày, vườn cây ăn quả, lẵng hoa, hoa đào – hoa mai), truyện Thần Sắt, thêm bài thơ và bài hát theo tháng", "Sửa lỗi: đang đọc thơ, chạm hoặc kéo lời bài không làm dừng giọng đọc nữa", "Thơ, đồng dao, bài hát: bố mẹ ghi âm giọng đọc, chia sẻ cho các gia đình khác (chờ duyệt), bình chọn ❤️ – giọng nhiều tim phát trước; giọng máy đọc thơ chậm và ngắt nhịp mềm hơn", "Mầm non: đọc to câu hỏi và từng đáp án (đáp án sáng lên khi được đọc), đáp án có hình minh họa thay cho chữ", "Mầm non: môn Truyện, thơ, hát (truyện kể lại + câu hỏi, đồng dao đọc theo, bài hát/thơ bố mẹ tự nhập lời hoặc mở YouTube)", "Mầm non: Ôn tập tháng 9–10 (số 4, nhóm 4, thêm bớt, đặc điểm hình, các khối) và môn Tô màu mới (bóng bay, hướng dương, quà Trung thu, khuôn mặt, kính mắt)", "Máy tính bảng: màn hình không tự tắt khi bé đang học (bé để yên quá 10 phút thì máy mới được tắt)","Lời khen phong phú theo mức độ câu hỏi (Xuất sắc, Tuyệt vời, Con giỏi quá…), khen chuỗi đúng liên tiếp và khen sự kiên trì, có đọc to", "Bảng xếp hạng chung tự có trên mọi máy, không cần nhập mã (chỉ hiện tên gọi của bé)", "Bảng xếp hạng chung: ô ⚙️ Bảng chung nhận luôn link riêng (tiện cho iPhone / máy đã thêm ra màn hình chính)", "Bảng xếp hạng chung: các bé ở nhiều máy cùng xếp hạng (bố mẹ nhập mã gia đình một lần trên mỗi máy)", "Máy tính bảng: cập nhật xong, thoát ra mở lại vẫn giữ bản mới", "Câu hỏi mở khóa / thoát game là phép tính thường dưới 100 (vd 37 + 48, 85 − 29, 7 × 9)", "Máy tính bảng: bàn phím không tự bật lên ở ô nhập tên và tự đóng khi sang màn hình khác", "Giọng đọc qua mạng ổn định hơn (tải trước, tự thử lại, báo khi mạng yếu); bảng ℹ️ cho biết đang dùng giọng nào", "Sửa lỗi: đang khóa màn hình vẫn bấm Cập nhật ngay được", "Máy không có giọng tiếng Việt (vd máy tính bảng Huawei) thì tự đọc bằng giọng qua mạng","Máy tính bảng: nút 🔒 Khóa màn hình (toàn màn hình, nằm ngang), mở khóa bằng câu hỏi dành cho bố mẹ","Đổi phông chữ: chữ a, g viết kiểu chữ in như sách giáo khoa Việt Nam (dùng được cả khi không có mạng)","Có thêm bộ chạy trên máy tính bảng (mở bằng trình duyệt), sao lưu dữ liệu ra file","Tự báo khi có phiên bản mới, bấm một nút là cập nhật", "Có nút ⬅️ Trở về ngay trong lúc làm bài","Chọn lớp → chọn môn → bản đồ bài học, có nút Trở về", "Bài chưa học hiện mờ, phải học xong bài trước (và đạt bài kiểm tra từ 8 điểm) mới mở bài sau", "Bản đồ gom bài thành từng hàng theo cụm ôn tập / chủ đề", "Bộ sưu tập Thủy cung, Công viên khủng long, Khu vườn, Lâu đài: mỗi bộ 32 hình","Toán 5 – thêm Chủ đề 5: Một số hình phẳng, chu vi và diện tích (bài 25–29) và bài kiểm tra chủ đề 5","Toán 5 – thêm Chủ đề 4: Các phép tính với số thập phân (bài 19–24) và bài kiểm tra chủ đề 4","Toán 5 – thêm Chủ đề 3: Một số đơn vị đo diện tích (bài 15–18) và bài kiểm tra chủ đề 3","Lớp 5: hình vẽ mới dễ thương, chữ và ô nhập to hơn, không còn chữ bị hình che","Mở Lớp 5 – Toán 5: Chủ đề 1 (Ôn tập và bổ sung) và Chủ đề 2 (Số thập phân), bài 1–14", "Bàn phím số, ô phân số, hình minh họa và gợi ý cách làm", "Bài kiểm tra cuối mỗi chủ đề (10 câu, đạt từ 8 điểm)","Đổi tên thành Nhện Nhí Học Vui (Mầm non đến Lớp 5)", "3 mức tốc độ mới: Chậm, Vừa, Nhanh", "Thêm mục Thông tin tác giả và Cập nhật ứng dụng", "Tự sao lưu dữ liệu học của các bé"];
+const APP_VER = '2.14.0';
+const APP_NOTES = ["Màn hình mở đầu đổi theo chủ đề bé chọn: Xe cộ, Đại dương, Khủng long, Hoa & côn trùng, Lâu đài cổ tích (bé Nhện vẫn giữ nguyên)", "Mầm non – ôn tập tháng 11 đến tháng 1: Toán bài 15–18 (gộp tách nhóm 5, rộng hơn – hẹp hơn, hình tròn – hình vuông), 5 tranh tô màu mới (đồ dùng nghề nông, máy cày, vườn cây ăn quả, lẵng hoa, hoa đào – hoa mai), truyện Thần Sắt, thêm bài thơ và bài hát theo tháng", "Sửa lỗi: đang đọc thơ, chạm hoặc kéo lời bài không làm dừng giọng đọc nữa", "Thơ, đồng dao, bài hát: bố mẹ ghi âm giọng đọc, chia sẻ cho các gia đình khác (chờ duyệt), bình chọn ❤️ – giọng nhiều tim phát trước; giọng máy đọc thơ chậm và ngắt nhịp mềm hơn", "Mầm non: đọc to câu hỏi và từng đáp án (đáp án sáng lên khi được đọc), đáp án có hình minh họa thay cho chữ", "Mầm non: môn Truyện, thơ, hát (truyện kể lại + câu hỏi, đồng dao đọc theo, bài hát/thơ bố mẹ tự nhập lời hoặc mở YouTube)", "Mầm non: Ôn tập tháng 9–10 (số 4, nhóm 4, thêm bớt, đặc điểm hình, các khối) và môn Tô màu mới (bóng bay, hướng dương, quà Trung thu, khuôn mặt, kính mắt)", "Máy tính bảng: màn hình không tự tắt khi bé đang học (bé để yên quá 10 phút thì máy mới được tắt)","Lời khen phong phú theo mức độ câu hỏi (Xuất sắc, Tuyệt vời, Con giỏi quá…), khen chuỗi đúng liên tiếp và khen sự kiên trì, có đọc to", "Bảng xếp hạng chung tự có trên mọi máy, không cần nhập mã (chỉ hiện tên gọi của bé)", "Bảng xếp hạng chung: ô ⚙️ Bảng chung nhận luôn link riêng (tiện cho iPhone / máy đã thêm ra màn hình chính)", "Bảng xếp hạng chung: các bé ở nhiều máy cùng xếp hạng (bố mẹ nhập mã gia đình một lần trên mỗi máy)", "Máy tính bảng: cập nhật xong, thoát ra mở lại vẫn giữ bản mới", "Câu hỏi mở khóa / thoát game là phép tính thường dưới 100 (vd 37 + 48, 85 − 29, 7 × 9)", "Máy tính bảng: bàn phím không tự bật lên ở ô nhập tên và tự đóng khi sang màn hình khác", "Giọng đọc qua mạng ổn định hơn (tải trước, tự thử lại, báo khi mạng yếu); bảng ℹ️ cho biết đang dùng giọng nào", "Sửa lỗi: đang khóa màn hình vẫn bấm Cập nhật ngay được", "Máy không có giọng tiếng Việt (vd máy tính bảng Huawei) thì tự đọc bằng giọng qua mạng","Máy tính bảng: nút 🔒 Khóa màn hình (toàn màn hình, nằm ngang), mở khóa bằng câu hỏi dành cho bố mẹ","Đổi phông chữ: chữ a, g viết kiểu chữ in như sách giáo khoa Việt Nam (dùng được cả khi không có mạng)","Có thêm bộ chạy trên máy tính bảng (mở bằng trình duyệt), sao lưu dữ liệu ra file","Tự báo khi có phiên bản mới, bấm một nút là cập nhật", "Có nút ⬅️ Trở về ngay trong lúc làm bài","Chọn lớp → chọn môn → bản đồ bài học, có nút Trở về", "Bài chưa học hiện mờ, phải học xong bài trước (và đạt bài kiểm tra từ 8 điểm) mới mở bài sau", "Bản đồ gom bài thành từng hàng theo cụm ôn tập / chủ đề", "Bộ sưu tập Thủy cung, Công viên khủng long, Khu vườn, Lâu đài: mỗi bộ 32 hình","Toán 5 – thêm Chủ đề 5: Một số hình phẳng, chu vi và diện tích (bài 25–29) và bài kiểm tra chủ đề 5","Toán 5 – thêm Chủ đề 4: Các phép tính với số thập phân (bài 19–24) và bài kiểm tra chủ đề 4","Toán 5 – thêm Chủ đề 3: Một số đơn vị đo diện tích (bài 15–18) và bài kiểm tra chủ đề 3","Lớp 5: hình vẽ mới dễ thương, chữ và ô nhập to hơn, không còn chữ bị hình che","Mở Lớp 5 – Toán 5: Chủ đề 1 (Ôn tập và bổ sung) và Chủ đề 2 (Số thập phân), bài 1–14", "Bàn phím số, ô phân số, hình minh họa và gợi ý cách làm", "Bài kiểm tra cuối mỗi chủ đề (10 câu, đạt từ 8 điểm)","Đổi tên thành Nhện Nhí Học Vui (Mầm non đến Lớp 5)", "3 mức tốc độ mới: Chậm, Vừa, Nhanh", "Thêm mục Thông tin tác giả và Cập nhật ứng dụng", "Tự sao lưu dữ liệu học của các bé"];
 const SPEEDS = { cham: { ic: '🐢', n: 'Chậm', rate: 1.1, k: 1 }, vua: { ic: '🚶', n: 'Vừa', rate: 1.35, k: .7 }, nhanh: { ic: '🐇', n: 'Nhanh', rate: 1.6, k: .5 } };
 const SPD = () => SPEEDS[(G.p && G.p.speed) || 'vua'] || SPEEDS.vua;
 const D = ms => Math.round(ms * SPD().k);
@@ -1904,7 +1919,7 @@ function buildScene(t = 'xe') {
       + `<path d="M0 600 Q180 520 380 590 T780 570 T1200 560 L1200 750 L0 750Z" fill="#b5c96a"/><path d="M0 660 Q260 600 520 660 T1200 640 L1200 750 L0 750Z" fill="#8fae4a"/>`
       + [[120, 600], [700, 620]].map(([x, y]) => `<rect x="${x - 6}" y="${y - 120}" width="12" height="120" rx="6" fill="#8a5a3c"/>` + [-60, -20, 20, 60].map(r => `<ellipse cx="${x}" cy="${y - 124}" rx="44" ry="12" fill="#5c9e31" transform="rotate(${r} ${x} ${y - 124})"/>`).join('')).join('');
   } else if (t === 'lautai') {
-    ground = ['#ff6b6b', '#ff9f43', '#ffd23f', '#6cc24a', '#4d96ff', '#a06cd5'].map((c, k) => `<path d="M${-60 + k * 16} 560 A${380 - k * 16} ${380 - k * 16} 0 0 1 ${700 - k * 16} 560" fill="none" stroke="${c}" stroke-width="16" opacity=".55"/>`).join('')
+    ground = ['#ff6b6b', '#ff9f43', '#ffd23f', '#6cc24a', '#4d96ff', '#a06cd5'].map((c, k) => `<path d="M${-60 + k * 16} 640 V560 A${380 - k * 16} ${380 - k * 16} 0 0 1 ${700 - k * 16} 560 V640" fill="none" stroke="${c}" stroke-width="16" opacity=".55"/>`).join('')
       + `<path d="M0 610 Q200 540 420 600 T860 580 T1200 570 L1200 750 L0 750Z" fill="#e9b8f0"/>`
       + `<g transform="translate(930 400)" fill="#f8d7ff" stroke="#c86bd8" stroke-width="4"><rect x="0" y="60" width="180" height="140"/><rect x="-30" y="20" width="50" height="180"/><rect x="160" y="20" width="50" height="180"/><rect x="60" y="0" width="60" height="80"/>`
       + `<path d="M-36 20 L-5 -40 L26 20Z" fill="#c86bd8"/><path d="M154 20 L185 -40 L216 20Z" fill="#c86bd8"/><path d="M54 0 L90 -60 L126 0Z" fill="#ff8fab"/><path d="M70 200 L70 150 Q90 125 110 150 L110 200Z" fill="#a0663a"/></g>`
@@ -1953,19 +1968,38 @@ function confetti(n = 60) {
 }
 
 /* ---------- Trang chính ---------- */
+// Màn hình mở đầu theo chủ đề bé chơi gần nhất thích nhất (chủ đề số 1 trong hồ sơ); chưa có bé nào thì là Xe cộ
+function homeTheme() {
+  const p = DB.d.players.find(x => x.id === DB.d.last) || DB.d.players[0];
+  return (p && p.themes || []).find(x => THEMES[x]) || 'xe';
+}
+// [món, kiểu đi: walk/fly, cách đáy (px), số giây đi hết màn hình] – món nào cũng quay mặt sang phải
+const HOME_CAST = {
+  bien: [['ca_he', 'fly', 70, 17], ['ca_map', 'fly', 250, 24], ['rua', 'fly', 150, 28], ['ca_heo', 'fly', 632, 15], ['ca_buom', 'fly', 200, 20], ['cua', 'walk', 6, 34]],
+  khunglong: [['co_dai', 'walk', 16, 24], ['bao_chua', 'walk', 16, 17], ['ba_sung', 'walk', 16, 20], ['ti_hon', 'walk', 10, 12], ['duc_long', 'fly', 190, 19], ['chim_thuy_to', 'fly', 632, 25]],
+  hoa: [['oc_sen', 'walk', 14, 42], ['kien', 'walk', 14, 18], ['sau', 'walk', 14, 30], ['buom', 'fly', 130, 22], ['ong', 'fly', 220, 15], ['chuon_chuon', 'fly', 632, 18]],
+  lautai: [['xe_bi_ngo', 'walk', 16, 22], ['ky_lan', 'walk', 16, 16], ['rong_con', 'walk', 16, 27], ['ngua_bay', 'fly', 160, 19], ['nang_tien', 'fly', 230, 24], ['tham_bay', 'fly', 632, 28]],
+};
+function homeCast(t) {
+  const road = $('#road'), fx = $('#homeFx'); road.innerHTML = fx.innerHTML = ''; road.className = 'road ' + t;
+  const cast = HOME_CAST[t] || shuffle(['xe_buyt', 'o_to', 'taxi', 'xe_may', 'xe_tai', 'cuu_hoa', 'xe_dap', 'xich_lo']).slice(0, 3).map((k, i) => [k, '', 22, 11 + i * 4]);
+  cast.forEach(([k, kind, b, sec], i) => {
+    const d = document.createElement('div'); d.className = 'driver ' + kind; d.style.bottom = b + 'px';
+    d.style.animationDuration = sec + 's'; d.style.animationDelay = (-sec * ((i * .37 + .1) % 1)).toFixed(1) + 's';
+    d.innerHTML = THEMES[t].draw(k); (kind === 'fly' ? fx : road).appendChild(d);
+  });
+}
 function showHome() {
-  saveProg(); G.p = null; buildScene('xe'); show('home');
+  const ht = homeTheme();
+  saveProg(); G.p = null; buildScene(ht); show('home'); homeCast(ht);
   $('#logo').innerHTML = [...'Nhện Nhí'].map((c, i) => `<span style="animation-delay:${i * .12}s">${c === ' ' ? '&nbsp;' : c}</span>`).join('') + '<br>' + [...'Học Vui'].map((c, i) => `<span style="animation-delay:${(i + 8) * .12}s;color:#ff9f43">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
-  $('#homeMascot').innerHTML = mascot('smile');
+  $('#homeMascot').innerHTML = mascot('smile', 0, 'xe');   // bé Nhện luôn giữ nguyên
   const ps = [...DB.d.players].sort((a, b) => (a.id === DB.d.last ? -1 : b.id === DB.d.last ? 1 : 0));
   let h = ps.slice(0, 8).map(p => `<div class="pcard" data-id="${p.id}">${avatar(p.avatar)}<b>${esc(p.name)}</b><small>Màn ${p.level} • ⭐ ${p.stars}</small></div>`).join('');
   h += `<div class="pcard new" id="newP"><div class="plus">＋</div><b>Bạn mới</b><small style="color:#3f8f25">Tạo hồ sơ</small></div>`;
   $('#plist').innerHTML = h;
   document.querySelectorAll('.pcard[data-id]').forEach(c => c.onclick = () => startPlayer(DB.d.players.find(p => p.id === c.dataset.id)));
   $('#newP').onclick = () => { AU.sfx('tap'); showCreate(null); };
-  const road = $('#road'); road.innerHTML = '';
-  const pool = shuffle(['xe_buyt', 'o_to', 'taxi', 'xe_may', 'xe_tai', 'cuu_hoa', 'xe_dap', 'xich_lo']).slice(0, 3);
-  pool.forEach((k, i) => { const d = document.createElement('div'); d.className = 'driver'; d.style.animationDuration = (11 + i * 4) + 's'; d.style.animationDelay = (-i * 5) + 's'; d.innerHTML = vsvg(k); road.appendChild(d); });
 }
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 
@@ -1995,7 +2029,7 @@ function showCreate(p) {
     document.querySelectorAll('.thc').forEach(c => c.onclick = () => {
       const t = c.dataset.t, o = f.themes.indexOf(t);
       if (o >= 0) f.themes.splice(o, 1); else if (f.themes.length < 3) f.themes.push(t); else { $('#cErr').textContent = 'Chọn tối đa 3 chủ đề thôi nhé!'; return; }
-      $('#cErr').textContent = ''; AU.sfx('pop', 4); renderThemes();
+      $('#cErr').textContent = ''; AU.sfx('pop', 4); renderThemes(); buildScene(f.themes[0] || 'xe');
     });
   };
   $('#avgrid').innerHTML = AV.map(([k, n]) => `<div class="av ${k === f.avatar ? 'sel' : ''}" data-k="${k}">${avatar(k)}<span>${n}</span></div>`).join('');
