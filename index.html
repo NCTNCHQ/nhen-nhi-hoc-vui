@@ -683,7 +683,7 @@ svg.build{width:420px;height:270px}
       <div id="cp2" style="display:none">
         <div class="label">Bé mấy tuổi?</div><div class="chips2" id="cAge"></div>
         <div class="label">Bé học lớp mấy?</div><div class="chips2" id="cGrade"></div>
-        <div class="label">Bé thích chủ đề nào? <small class="hintc">(chọn 1–3 chủ đề, chủ đề số 1 là giao diện chính)</small></div>
+        <div class="label">Bé thích chủ đề nào? <small class="hintc">(chọn 1 chủ đề)</small></div>
         <div class="thcards" id="cThemes"></div>
         <div class="crow2"><span class="label">Tốc độ đọc:</span><div class="chips2" id="cSpeed"></div></div>
       </div>
@@ -1606,7 +1606,8 @@ const THEMES = {
     st: { bg: '#fdeefe', c: '#c86bd8', ic: '🏰' }, co: { nm: 'viên đá quý', thisQ: 'Viên đá quý này', which: 'Viên đá quý nào', svg: c => gemSVG(COLORS[c]) } },
 };
 const THEME_KEYS = ['xe', 'bien', 'khunglong', 'hoa', 'lautai'];
-const myThemes = () => { const t = (G.p && G.p.themes || []).filter(x => THEMES[x]); return t.length ? t : ['xe']; };
+// mỗi bé chỉ 1 chủ đề (hồ sơ cũ chọn nhiều thì lấy chủ đề số 1)
+const myThemes = () => { const t = (G.p && G.p.themes || []).filter(x => THEMES[x]); return t.length ? t.slice(0, 1) : ['xe']; };
 const thKey = () => myThemes()[0];
 const TH = () => THEMES[thKey()];
 const gifts = () => Math.max(0, G.unlocked - START);
@@ -1628,8 +1629,8 @@ function nextGift() { for (const t of [...myThemes(), ...THEME_KEYS]) { const u 
 
 // ---------- Tốc độ đọc ----------
 // ── PHIÊN BẢN: mỗi lần thêm nội dung mới thì TĂNG số này (vd 2.0.0 → 2.1.0) và ghi điều mới vào APP_NOTES ──
-const APP_VER = '2.15.0';
-const APP_NOTES = ["Toán 5 đủ cả sách: thêm Chủ đề 6–12 (ôn tập học kì 1, tỉ số, thể tích, hình khối, thời gian – vận tốc, thống kê – xác suất, ôn tập cuối năm), bài 30–75 và bài kiểm tra mỗi chủ đề", "Mầm non – Toán: bài 1–8 thêm câu và dạng khó hơn (nhận chữ số, màu nào nhiều nhất); thêm cụm Nâng cao – Chuẩn bị vào lớp 1 (bài 19–27): chữ số đến 10, số còn thiếu, lớn nhất – bé nhất, gộp tách và thêm bớt trong phạm vi 10, thứ nhất – thứ hai, tìm quy luật, dài ngắn – trái phải, bài kiểm tra", "Sửa lỗi: Mầm non – chữ ă, â đọc và hiện thành \"undefined\"", "Tiếng Việt 1: chữ y chỉ ghép sau qu (quy, quý) như sách bài 28", "Màn hình mở đầu đổi theo chủ đề bé chọn: Xe cộ, Đại dương, Khủng long, Hoa & côn trùng, Lâu đài cổ tích (bé Nhện vẫn giữ nguyên)", "Mầm non – ôn tập tháng 11 đến tháng 1: Toán bài 15–18 (gộp tách nhóm 5, rộng hơn – hẹp hơn, hình tròn – hình vuông), 5 tranh tô màu mới (đồ dùng nghề nông, máy cày, vườn cây ăn quả, lẵng hoa, hoa đào – hoa mai), truyện Thần Sắt, thêm bài thơ và bài hát theo tháng", "Sửa lỗi: đang đọc thơ, chạm hoặc kéo lời bài không làm dừng giọng đọc nữa", "Thơ, đồng dao, bài hát: bố mẹ ghi âm giọng đọc, chia sẻ cho các gia đình khác (chờ duyệt), bình chọn ❤️ – giọng nhiều tim phát trước; giọng máy đọc thơ chậm và ngắt nhịp mềm hơn", "Mầm non: đọc to câu hỏi và từng đáp án (đáp án sáng lên khi được đọc), đáp án có hình minh họa thay cho chữ", "Mầm non: môn Truyện, thơ, hát (truyện kể lại + câu hỏi, đồng dao đọc theo, bài hát/thơ bố mẹ tự nhập lời hoặc mở YouTube)", "Mầm non: Ôn tập tháng 9–10 (số 4, nhóm 4, thêm bớt, đặc điểm hình, các khối) và môn Tô màu mới (bóng bay, hướng dương, quà Trung thu, khuôn mặt, kính mắt)", "Máy tính bảng: màn hình không tự tắt khi bé đang học (bé để yên quá 10 phút thì máy mới được tắt)","Lời khen phong phú theo mức độ câu hỏi (Xuất sắc, Tuyệt vời, Con giỏi quá…), khen chuỗi đúng liên tiếp và khen sự kiên trì, có đọc to", "Bảng xếp hạng chung tự có trên mọi máy, không cần nhập mã (chỉ hiện tên gọi của bé)", "Bảng xếp hạng chung: ô ⚙️ Bảng chung nhận luôn link riêng (tiện cho iPhone / máy đã thêm ra màn hình chính)", "Bảng xếp hạng chung: các bé ở nhiều máy cùng xếp hạng (bố mẹ nhập mã gia đình một lần trên mỗi máy)", "Máy tính bảng: cập nhật xong, thoát ra mở lại vẫn giữ bản mới", "Câu hỏi mở khóa / thoát game là phép tính thường dưới 100 (vd 37 + 48, 85 − 29, 7 × 9)", "Máy tính bảng: bàn phím không tự bật lên ở ô nhập tên và tự đóng khi sang màn hình khác", "Giọng đọc qua mạng ổn định hơn (tải trước, tự thử lại, báo khi mạng yếu); bảng ℹ️ cho biết đang dùng giọng nào", "Sửa lỗi: đang khóa màn hình vẫn bấm Cập nhật ngay được", "Máy không có giọng tiếng Việt (vd máy tính bảng Huawei) thì tự đọc bằng giọng qua mạng","Máy tính bảng: nút 🔒 Khóa màn hình (toàn màn hình, nằm ngang), mở khóa bằng câu hỏi dành cho bố mẹ","Đổi phông chữ: chữ a, g viết kiểu chữ in như sách giáo khoa Việt Nam (dùng được cả khi không có mạng)","Có thêm bộ chạy trên máy tính bảng (mở bằng trình duyệt), sao lưu dữ liệu ra file","Tự báo khi có phiên bản mới, bấm một nút là cập nhật", "Có nút ⬅️ Trở về ngay trong lúc làm bài","Chọn lớp → chọn môn → bản đồ bài học, có nút Trở về", "Bài chưa học hiện mờ, phải học xong bài trước (và đạt bài kiểm tra từ 8 điểm) mới mở bài sau", "Bản đồ gom bài thành từng hàng theo cụm ôn tập / chủ đề", "Bộ sưu tập Thủy cung, Công viên khủng long, Khu vườn, Lâu đài: mỗi bộ 32 hình","Toán 5 – thêm Chủ đề 5: Một số hình phẳng, chu vi và diện tích (bài 25–29) và bài kiểm tra chủ đề 5","Toán 5 – thêm Chủ đề 4: Các phép tính với số thập phân (bài 19–24) và bài kiểm tra chủ đề 4","Toán 5 – thêm Chủ đề 3: Một số đơn vị đo diện tích (bài 15–18) và bài kiểm tra chủ đề 3","Lớp 5: hình vẽ mới dễ thương, chữ và ô nhập to hơn, không còn chữ bị hình che","Mở Lớp 5 – Toán 5: Chủ đề 1 (Ôn tập và bổ sung) và Chủ đề 2 (Số thập phân), bài 1–14", "Bàn phím số, ô phân số, hình minh họa và gợi ý cách làm", "Bài kiểm tra cuối mỗi chủ đề (10 câu, đạt từ 8 điểm)","Đổi tên thành Nhện Nhí Học Vui (Mầm non đến Lớp 5)", "3 mức tốc độ mới: Chậm, Vừa, Nhanh", "Thêm mục Thông tin tác giả và Cập nhật ứng dụng", "Tự sao lưu dữ liệu học của các bé"];
+const APP_VER = '2.15.1';
+const APP_NOTES = ["Mỗi bé chỉ chọn 1 chủ đề yêu thích (hồ sơ cũ chọn nhiều thì giữ chủ đề số 1); đổi chủ đề không mất quà", "Câu \"Nghe và tìm âm\" với chữ ă, â: không viết cách đọc “á”, “ớ” lên màn hình nữa để bé khỏi nhầm, khi đúng mới nhắc chữ ă đọc là “á”, chữ â đọc là “ớ”","Toán 5 đủ cả sách: thêm Chủ đề 6–12 (ôn tập học kì 1, tỉ số, thể tích, hình khối, thời gian – vận tốc, thống kê – xác suất, ôn tập cuối năm), bài 30–75 và bài kiểm tra mỗi chủ đề", "Mầm non – Toán: bài 1–8 thêm câu và dạng khó hơn (nhận chữ số, màu nào nhiều nhất); thêm cụm Nâng cao – Chuẩn bị vào lớp 1 (bài 19–27): chữ số đến 10, số còn thiếu, lớn nhất – bé nhất, gộp tách và thêm bớt trong phạm vi 10, thứ nhất – thứ hai, tìm quy luật, dài ngắn – trái phải, bài kiểm tra", "Sửa lỗi: Mầm non – chữ ă, â đọc và hiện thành \"undefined\"", "Tiếng Việt 1: chữ y chỉ ghép sau qu (quy, quý) như sách bài 28", "Màn hình mở đầu đổi theo chủ đề bé chọn: Xe cộ, Đại dương, Khủng long, Hoa & côn trùng, Lâu đài cổ tích (bé Nhện vẫn giữ nguyên)", "Mầm non – ôn tập tháng 11 đến tháng 1: Toán bài 15–18 (gộp tách nhóm 5, rộng hơn – hẹp hơn, hình tròn – hình vuông), 5 tranh tô màu mới (đồ dùng nghề nông, máy cày, vườn cây ăn quả, lẵng hoa, hoa đào – hoa mai), truyện Thần Sắt, thêm bài thơ và bài hát theo tháng", "Sửa lỗi: đang đọc thơ, chạm hoặc kéo lời bài không làm dừng giọng đọc nữa", "Thơ, đồng dao, bài hát: bố mẹ ghi âm giọng đọc, chia sẻ cho các gia đình khác (chờ duyệt), bình chọn ❤️ – giọng nhiều tim phát trước; giọng máy đọc thơ chậm và ngắt nhịp mềm hơn", "Mầm non: đọc to câu hỏi và từng đáp án (đáp án sáng lên khi được đọc), đáp án có hình minh họa thay cho chữ", "Mầm non: môn Truyện, thơ, hát (truyện kể lại + câu hỏi, đồng dao đọc theo, bài hát/thơ bố mẹ tự nhập lời hoặc mở YouTube)", "Mầm non: Ôn tập tháng 9–10 (số 4, nhóm 4, thêm bớt, đặc điểm hình, các khối) và môn Tô màu mới (bóng bay, hướng dương, quà Trung thu, khuôn mặt, kính mắt)", "Máy tính bảng: màn hình không tự tắt khi bé đang học (bé để yên quá 10 phút thì máy mới được tắt)","Lời khen phong phú theo mức độ câu hỏi (Xuất sắc, Tuyệt vời, Con giỏi quá…), khen chuỗi đúng liên tiếp và khen sự kiên trì, có đọc to", "Bảng xếp hạng chung tự có trên mọi máy, không cần nhập mã (chỉ hiện tên gọi của bé)", "Bảng xếp hạng chung: ô ⚙️ Bảng chung nhận luôn link riêng (tiện cho iPhone / máy đã thêm ra màn hình chính)", "Bảng xếp hạng chung: các bé ở nhiều máy cùng xếp hạng (bố mẹ nhập mã gia đình một lần trên mỗi máy)", "Máy tính bảng: cập nhật xong, thoát ra mở lại vẫn giữ bản mới", "Câu hỏi mở khóa / thoát game là phép tính thường dưới 100 (vd 37 + 48, 85 − 29, 7 × 9)", "Máy tính bảng: bàn phím không tự bật lên ở ô nhập tên và tự đóng khi sang màn hình khác", "Giọng đọc qua mạng ổn định hơn (tải trước, tự thử lại, báo khi mạng yếu); bảng ℹ️ cho biết đang dùng giọng nào", "Sửa lỗi: đang khóa màn hình vẫn bấm Cập nhật ngay được", "Máy không có giọng tiếng Việt (vd máy tính bảng Huawei) thì tự đọc bằng giọng qua mạng","Máy tính bảng: nút 🔒 Khóa màn hình (toàn màn hình, nằm ngang), mở khóa bằng câu hỏi dành cho bố mẹ","Đổi phông chữ: chữ a, g viết kiểu chữ in như sách giáo khoa Việt Nam (dùng được cả khi không có mạng)","Có thêm bộ chạy trên máy tính bảng (mở bằng trình duyệt), sao lưu dữ liệu ra file","Tự báo khi có phiên bản mới, bấm một nút là cập nhật", "Có nút ⬅️ Trở về ngay trong lúc làm bài","Chọn lớp → chọn môn → bản đồ bài học, có nút Trở về", "Bài chưa học hiện mờ, phải học xong bài trước (và đạt bài kiểm tra từ 8 điểm) mới mở bài sau", "Bản đồ gom bài thành từng hàng theo cụm ôn tập / chủ đề", "Bộ sưu tập Thủy cung, Công viên khủng long, Khu vườn, Lâu đài: mỗi bộ 32 hình","Toán 5 – thêm Chủ đề 5: Một số hình phẳng, chu vi và diện tích (bài 25–29) và bài kiểm tra chủ đề 5","Toán 5 – thêm Chủ đề 4: Các phép tính với số thập phân (bài 19–24) và bài kiểm tra chủ đề 4","Toán 5 – thêm Chủ đề 3: Một số đơn vị đo diện tích (bài 15–18) và bài kiểm tra chủ đề 3","Lớp 5: hình vẽ mới dễ thương, chữ và ô nhập to hơn, không còn chữ bị hình che","Mở Lớp 5 – Toán 5: Chủ đề 1 (Ôn tập và bổ sung) và Chủ đề 2 (Số thập phân), bài 1–14", "Bàn phím số, ô phân số, hình minh họa và gợi ý cách làm", "Bài kiểm tra cuối mỗi chủ đề (10 câu, đạt từ 8 điểm)","Đổi tên thành Nhện Nhí Học Vui (Mầm non đến Lớp 5)", "3 mức tốc độ mới: Chậm, Vừa, Nhanh", "Thêm mục Thông tin tác giả và Cập nhật ứng dụng", "Tự sao lưu dữ liệu học của các bé"];
 const SPEEDS = { cham: { ic: '🐢', n: 'Chậm', rate: 1.1, k: 1 }, vua: { ic: '🚶', n: 'Vừa', rate: 1.35, k: .7 }, nhanh: { ic: '🐇', n: 'Nhanh', rate: 1.6, k: .5 } };
 const SPD = () => SPEEDS[(G.p && G.p.speed) || 'vua'] || SPEEDS.vua;
 const D = ms => Math.round(ms * SPD().k);
@@ -2030,7 +2031,7 @@ const AGE_GRADE = { 4: 'mn', 5: 'mn', 6: 'l1', 7: 'l2', 8: 'l3', 9: 'l4', 10: 'l
 function showCreate(p) {
   show('create');
   const f = { avatar: p ? p.avatar : 'nhen', gender: p ? p.gender || '' : '', age: p ? p.age || 0 : 0, grade: p ? p.grade || 'l1' : 'l1',
-    themes: p && p.themes && p.themes.length ? [...p.themes] : [], speed: p ? p.speed || 'vua' : 'vua' };
+    themes: p && p.themes && p.themes.length ? p.themes.slice(0, 1) : [], speed: p ? p.speed || 'vua' : 'vua' };
   let page = 1;
   $('#cTitle').textContent = p ? 'Hồ sơ của bé ✏️' : 'Chào bạn mới! ✨';
   // máy cảm ứng (máy tính bảng): không tự bật bàn phím, bố mẹ chạm vào ô tên mới hiện bàn phím
@@ -2046,11 +2047,11 @@ function showCreate(p) {
   const renderSpeed = () => chips($('#cSpeed'), Object.entries(SPEEDS).map(([k, sp]) => [k, sp.ic + ' ' + sp.n]), f.speed, v => { f.speed = v; renderSpeed(); });
   const renderThemes = () => {
     $('#cThemes').innerHTML = THEME_KEYS.map(t => { const o = f.themes.indexOf(t);
-      return `<div class="thc ${o >= 0 ? 'on' : ''}" data-t="${t}">${o >= 0 ? `<span class="ord">${o + 1}</span>` : ''}${mascot('smile', 0, t)}<b>${THEMES[t].ic} ${THEMES[t].name}</b></div>`; }).join('');
+      return `<div class="thc ${o >= 0 ? 'on' : ''}" data-t="${t}">${mascot('smile', 0, t)}<b>${THEMES[t].ic} ${THEMES[t].name}</b></div>`; }).join('');
+    // chỉ chọn 1 chủ đề: chạm chủ đề khác là đổi sang chủ đề đó
     document.querySelectorAll('.thc').forEach(c => c.onclick = () => {
-      const t = c.dataset.t, o = f.themes.indexOf(t);
-      if (o >= 0) f.themes.splice(o, 1); else if (f.themes.length < 3) f.themes.push(t); else { $('#cErr').textContent = 'Chọn tối đa 3 chủ đề thôi nhé!'; return; }
-      $('#cErr').textContent = ''; AU.sfx('pop', 4); renderThemes(); buildScene(f.themes[0] || 'xe');
+      f.themes = [c.dataset.t];
+      $('#cErr').textContent = ''; AU.sfx('pop', 4); renderThemes(); buildScene(f.themes[0]);
     });
   };
   $('#avgrid').innerHTML = AV.map(([k, n]) => `<div class="av ${k === f.avatar ? 'sel' : ''}" data-k="${k}">${avatar(k)}<span>${n}</span></div>`).join('');
@@ -3394,8 +3395,10 @@ function qFindAm(target, pool) {
   const fill = ['o', 'e', 'u', 'i', 'b', 'm'].filter(x => x !== target && !others.includes(x));
   while (others.length < 2) others.push(fill.shift());
   const up = Math.random() < .5;   // lúc hiện chữ in hoa, lúc hiện chữ thường
-  return { text: `Nghe và tìm âm “${SND[target]}”`, say: `Bé tìm âm ${SND[target]}`, kind: 'word', opts: [target, ...others].map(v => ({ v, html: up ? upFirst(v) : v })), ans: target,
-    ok: `Đúng rồi, âm ${SND[target]}! ${up ? 'Đây là chữ in hoa' : 'Đây là chữ thường'}` };
+  // ă đọc "á", â đọc "ớ": viết cách đọc ra màn hình thì bé tưởng là chữ á, ớ → chỉ đọc bằng tiếng, không viết
+  const an = target === 'ă' || target === 'â';
+  return { text: an ? 'Nghe cô đọc và tìm đúng chữ 🔊' : `Nghe và tìm âm “${SND[target]}”`, say: `Bé tìm âm ${SND[target]}`, kind: 'word', opts: [target, ...others].map(v => ({ v, html: up ? upFirst(v) : v })), ans: target,
+    ok: an ? `Đúng rồi! Chữ ${up ? upFirst(target) : target} đọc là “${SND[target]}”` : `Đúng rồi, âm ${SND[target]}! ${up ? 'Đây là chữ in hoa' : 'Đây là chữ thường'}` };
 }
 // Đan xen chữ IN HOA và chữ thường: "Đâu là chữ A in hoa?" / "Đâu là chữ a thường?"
 function qCase(it, pool) {
@@ -6061,11 +6064,13 @@ CUR.toan5 = [];
 /* ═════════════════ BỘ SƯU TẬP (Gara / Thủy cung / Công viên / Khu vườn / Lâu đài) ═════════════════ */
 let GAR_T = null;
 function openGarage(t) {
-  t = t || GAR_T || thKey(); GAR_T = t;
+  // chỉ chủ đề bé chọn (số quà tính chung cho mọi chủ đề, đổi chủ đề không mất quà)
+  const shown = [thKey()];
+  t = t || GAR_T; if (!shown.includes(t)) t = thKey(); GAR_T = t;
   const th = THEMES[t], u = unl(t), ov = $('#ovGarage'); ov.classList.add('on');
   $('#gTitle').textContent = `${th.collIc} ${th.coll} của ${pname()} (${u}/${th.items.length})`;
-  // các thẻ chủ đề bé đã chọn + nhóm phương tiện của chủ đề xe
-  const tabs = myThemes().length > 1 ? myThemes().map(x => `<span class="gt ${x === t ? 'on' : ''}" data-t="${x}" style="border-color:${x === t ? '#a06cd5' : '#d6d0ea'}">${THEMES[x].ic} ${THEMES[x].coll}</span>`).join('') : '';
+  // các thẻ chủ đề + nhóm phương tiện của chủ đề xe
+  const tabs = shown.length > 1 ? shown.map(x => `<span class="gt ${x === t ? 'on' : ''}" data-t="${x}" style="border-color:${x === t ? '#a06cd5' : '#d6d0ea'}">${THEMES[x].ic} ${THEMES[x].coll}</span>`).join('') : '';
   $('#legend').innerHTML = tabs || (t === 'xe' ? Object.values(GROUPS).map(g => `<span style="border-color:${g.c};background:${g.bg};color:${g.c}">${g.ic} ${g.n}</span>`).join('') : '');
   document.querySelectorAll('#legend .gt').forEach(e => e.onclick = () => { AU.sfx('tap'); openGarage(e.dataset.t); });
   const ng = nextGift(), ready = challengeReady();
