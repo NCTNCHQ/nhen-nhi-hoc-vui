@@ -43,16 +43,39 @@ svg{overflow:visible}
 .btn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(61,44,94,.35)}
 .btn.blue{background:var(--sky)}.btn.orange{background:var(--orange)}.btn.grape{background:var(--grape)}.btn.gray{background:#9a93b8}.btn.coral{background:var(--coral)}
 .btn.small{font-size:20px;padding:6px 22px 4px}
-.topbar{gap:6px!important;padding:0 10px!important}
-.topbar .pill{font-size:20px;padding:4px 12px 2px}
-#garBtn{font-size:21px!important;padding:0 13px!important}
-.chip{max-width:200px!important;padding-right:12px!important}.chip b{font-size:21px!important}
-.gift i{width:20px!important}
-#garBtn{font-size:20px!important;padding:0 14px!important}
-.ibtn{flex:none;white-space:nowrap;width:54px;height:54px;border-radius:50%;border:4px solid #fff;background:var(--sky);font-size:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 5px 0 rgba(61,44,94,.3);transition:transform .08s}
-.ibtn:active{transform:translateY(3px)}
-.ibtn.off{background:#b9b3cf;filter:grayscale(.6)}
-/* ---------- tiêu đề ---------- */
+/* nút khung (thanh trên, màn hình chính): cùng một kiểu, nền trắng, chữ mực; màu dành cho nội dung bài học */
+.ibtn{flex:none;position:relative;white-space:nowrap;width:58px;height:58px;border-radius:20px;border:0;background:#fff;color:var(--ink);font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;box-shadow:0 0 0 3px #ece6f8,0 5px 0 3px #ddd4f0;transition:transform .08s,box-shadow .08s}
+.ibtn:active,.ibtn.open{transform:translateY(3px);box-shadow:0 0 0 3px #ece6f8,0 2px 0 3px #ddd4f0}
+.ibtn.open{background:#f3eeff}
+.ibtn.wide{width:auto;padding:0 20px;font-size:22px}
+.ibtn:focus-visible,.mi:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
+.ibtn .dot,.mi .dot{display:none;position:absolute;right:-5px;top:-5px;width:20px;height:20px;border-radius:50%;background:#ff4d6d;border:3px solid #fff}
+.ibtn.has .dot,.mi.has .dot{display:block}
+.mi .dot{position:static;margin-left:auto}
+/* menu cài đặt */
+.menu{position:absolute;z-index:45;display:none;flex-direction:column;gap:6px;min-width:340px;padding:12px;background:#fff;border-radius:28px;box-shadow:0 0 0 4px #ece6f8,0 22px 44px rgba(61,44,94,.28)}
+.menu.on{display:flex;animation:menuIn .14s ease-out}
+@keyframes menuIn{from{opacity:0;transform:translateY(-8px)}}
+#playMenu{right:16px;top:92px}
+#homeMenu{left:22px;top:94px}
+.mi{display:flex;align-items:center;gap:14px;height:62px;padding:0 18px 0 14px;border-radius:18px;font-size:23px;font-weight:800;color:var(--ink);cursor:pointer;white-space:nowrap}
+.mi:hover{background:#f6f2ff}
+.mi:active{background:#ece4ff}
+.mi .ic{width:40px;font-size:29px;text-align:center;flex:none}
+.mi .st{margin-left:auto;min-width:68px;text-align:center;font-size:18px;padding:3px 12px 1px;border-radius:999px;background:#f0ebfb;color:#6b5f93}
+.mi .tg{background:var(--leaf);color:#fff}.mi .tg:after{content:'Bật'}
+.mi.off .tg{background:#d9d3e8;color:#6b5f93}.mi.off .tg:after{content:'Tắt'}
+.mi.off .ic{filter:grayscale(1);opacity:.6}
+.msep{height:3px;margin:4px 10px;border-radius:2px;background:#f2eefa}
+/* nút bộ sưu tập: chỗ duy nhất có màu trên thanh trên (phần thưởng của bé) */
+#garBtn{background:var(--orange);color:#fff;box-shadow:0 0 0 3px #ffd3a6,0 5px 0 3px #e07d1c;text-shadow:0 2px 0 rgba(0,0,0,.15)}
+#garBtn:active{box-shadow:0 0 0 3px #ffd3a6,0 2px 0 3px #e07d1c}
+/* điện thoại cầm dọc: mời xoay ngang (game vẽ cho màn hình ngang) */
+#rotHint{display:none;position:fixed;inset:0;z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:30px;text-align:center;background:linear-gradient(#6ec3f4,#d6f1ff);color:var(--ink);font-size:24px;font-weight:800}
+#rotHint .ph{width:90px;height:150px;border:8px solid var(--ink);border-radius:22px;background:#fff;animation:rotPh 2.2s ease-in-out infinite}
+@keyframes rotPh{0%,25%{transform:rotate(0)}55%,100%{transform:rotate(-90deg)}}
+#rotHint button{font:inherit;font-size:18px;font-weight:800;color:#6b5f93;background:rgba(255,255,255,.75);border:0;border-radius:999px;padding:10px 22px 8px;cursor:pointer}
+@media (orientation:portrait) and (max-width:600px){html:not(.rotok) #rotHint{display:flex}}/* ---------- tiêu đề ---------- */
 .big-title{font-size:92px;line-height:.95;font-weight:800;color:var(--sun);-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;text-shadow:0 9px 0 rgba(61,44,94,.28);letter-spacing:1px}
 .big-title span{display:inline-block;animation:wave 2.4s ease-in-out infinite}
 @keyframes wave{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
@@ -65,17 +88,15 @@ svg{overflow:visible}
 #home .right{position:absolute;left:600px;top:110px;width:560px;background:rgba(255,255,255,.9);border-radius:40px;border:6px solid #fff;box-shadow:0 12px 0 rgba(61,44,94,.18);padding:20px 22px 24px;text-align:center}
 #home h2{margin:0 0 10px;font-size:36px}
 #home .homeBtns{position:absolute;left:22px;top:20px;display:flex;gap:12px}
-#home .homeBtns .ibtn{position:relative}
-#updBtn .dot{display:none;position:absolute;right:-4px;top:-4px;width:20px;height:20px;border-radius:50%;background:#ff4d6d;border:3px solid #fff}
-#updBtn.has .dot{display:block}
-#updBtn.has{animation:bob 1.6s ease-in-out infinite}
+#homeSet{height:54px;font-size:20px;padding:0 18px 0 14px;color:#6b5f93}
+#homeSet.has{animation:bob 1.6s ease-in-out infinite}
+.lockTag{display:none;align-items:center;height:54px;padding:0 18px;border-radius:20px;background:var(--coral);color:#fff;font-size:20px;font-weight:800;cursor:pointer;box-shadow:0 5px 0 rgba(61,44,94,.25)}
+.lockTag.on{display:flex}
 #ovInfo .panel{width:620px;padding:22px 34px 26px;text-align:center;border-color:var(--grape)}
 .infoBox{background:#f6f2ff;border-radius:22px;padding:14px 18px;margin:12px 0 16px;font-size:20px;font-weight:700;color:#5b4f86;line-height:1.6}
 .infoBox b{color:var(--grape)}
 .infoBox small{display:block;font-size:15px;color:#8a7fb0}
 /* khóa màn hình (máy tính bảng) */
-.ibtn.lockb{width:auto;padding:0 16px;border-radius:999px;font-size:20px;font-weight:800;color:#fff;gap:6px;background:#9a93b8}
-.ibtn.lockb.on{background:var(--coral)}
 #ovLock .panel{width:600px;padding:22px 30px 24px;text-align:center;border-color:var(--coral)}
 .lkQ{font-size:46px;font-weight:800;color:var(--ink);margin:4px 0 10px;font-family:'Segoe UI','Mali',sans-serif}
 .lkQ sup{font-size:.55em}
@@ -134,14 +155,17 @@ svg{overflow:visible}
 .err{color:var(--coral);font-weight:800;font-size:22px;height:28px}
 .label{font-size:26px;font-weight:800}
 /* ---------- thanh trên ---------- */
-.topbar{position:absolute;left:0;right:0;top:0;height:84px;display:flex;align-items:center;gap:12px;padding:0 18px;background:linear-gradient(#ffffffe8,#ffffffc8);border-bottom:5px solid #fff;box-shadow:0 6px 0 rgba(61,44,94,.12);z-index:20}
-.chip{display:flex;align-items:center;gap:8px;background:#fff7e6;border:4px solid var(--sun);border-radius:999px;padding:3px 18px 3px 4px;cursor:pointer;max-width:250px}
-.chip svg{width:56px;height:56px;flex:none}
-.chip b{font-size:25px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pill{background:var(--grape);color:#fff;border-radius:999px;padding:4px 16px 2px;font-size:22px;font-weight:800;box-shadow:0 4px 0 rgba(61,44,94,.25);white-space:nowrap}
-.pill.star{background:var(--sun);color:var(--ink)}
-.gift{display:flex;align-items:center;gap:5px;background:#fff;border-radius:999px;padding:4px 10px;border:3px solid #eee6ff;cursor:default}
-.gift i{width:26px;height:18px;border-radius:9px;background:#e6e0f5;display:block}
+.topbar{position:absolute;left:0;right:0;top:0;height:84px;display:flex;align-items:center;gap:14px;padding:0 16px;background:rgba(255,255,255,.92);box-shadow:0 4px 0 rgba(61,44,94,.08);z-index:20}
+.chip{display:flex;align-items:center;gap:10px;height:62px;background:#fff;border-radius:999px;padding:0 20px 0 4px;cursor:pointer;max-width:270px;box-shadow:0 0 0 3px #ece6f8,0 5px 0 3px #ddd4f0}
+.chip:active{transform:translateY(3px)}
+.chip svg{width:54px;height:54px;flex:none}
+.chip .cn{display:flex;flex-direction:column;min-width:0;line-height:1.05}
+.chip b{font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip .cs{font-size:18px;font-weight:800;color:#b07d00}
+.lvwrap{display:flex;align-items:center;gap:10px;margin-left:6px}
+.pill{background:#f3eeff;color:var(--grape);border-radius:999px;padding:6px 16px 4px;font-size:21px;font-weight:800;white-space:nowrap}
+.gift{display:flex;align-items:center;gap:5px;background:#fff;border-radius:999px;padding:6px 12px;box-shadow:0 0 0 3px #ece6f8;cursor:default}
+.gift i{width:22px;height:16px;border-radius:8px;background:#e6e0f5;display:block}
 .gift i.f{background:linear-gradient(var(--sun),var(--orange))}
 .gift .g{font-size:30px;line-height:1}
 .gift.ready{cursor:pointer;animation:glow 1s ease-in-out infinite;border-color:var(--sun)}
@@ -631,21 +655,26 @@ svg.build{width:420px;height:270px}
 </style>
 </head>
 <body>
+<div id="rotHint"><div class="ph"></div>Xoay ngang điện thoại để chơi nhé!<button onclick="document.documentElement.classList.add('rotok')">Vẫn chơi khi cầm dọc</button></div>
 <div id="stage">
   <div id="scene"></div>
   <div class="topbar" id="topbar" style="display:none">
-    <div class="ibtn" id="homeBtn" title="Về trang chính" style="background:var(--coral)">🏠</div>
+    <div class="ibtn" id="backBtn" title="Quay lại"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <div class="chip" id="chip"></div>
-    <div class="ibtn" id="mapBtn" title="Trở về bản đồ bài học" style="background:var(--grape);width:auto;padding:0 12px;border-radius:999px;font-size:19px;font-weight:800;color:#fff;gap:4px">⬅️ Trở về</div>
-    <div class="pill" id="lvPill"></div>
-    <div class="pill star" id="starPill">⭐ 0</div>
-    <div class="gift" id="gift"></div>
+    <div class="lvwrap"><div class="pill" id="lvPill"></div><div class="gift" id="gift"></div></div>
     <div class="spacer"></div>
-    <div class="ibtn" id="rankBtn" title="Bảng xếp hạng" style="background:var(--sun)">🏆</div>
-    <div class="ibtn" id="garBtn" title="Gara" style="background:var(--orange);width:auto;padding:0 18px;border-radius:999px;font-size:24px;font-weight:800;color:#fff">🚗 Gara</div>
-    <div class="ibtn" id="spdBtn" title="Tốc độ đọc" style="background:#7ed957">🚶</div>
-    <div class="ibtn" id="musBtn" title="Nhạc nền">🎵</div>
-    <div class="ibtn" id="voiBtn" title="Giọng đọc" style="background:var(--mint)">🗣️</div>
+    <div class="ibtn wide" id="garBtn" title="Bộ sưu tập">🚗 Gara</div>
+    <div class="ibtn" id="setBtn" title="Cài đặt"><svg viewBox="0 0 24 24" width="30" height="30"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></g></svg></div>
+  </div>
+  <!-- menu cài đặt khi đang học: gom các nút ít dùng -->
+  <div class="menu" id="playMenu">
+    <div class="mi" id="musBtn"><span class="ic">🎵</span>Nhạc nền<span class="st tg"></span></div>
+    <div class="mi" id="voiBtn"><span class="ic">🗣️</span>Giọng đọc<span class="st tg"></span></div>
+    <div class="mi" id="spdBtn"><span class="ic" id="spdIc">🚶</span>Tốc độ đọc<span class="st" id="spdSt">Vừa</span></div>
+    <div class="msep"></div>
+    <div class="mi" id="rankBtn"><span class="ic">🏆</span>Bảng xếp hạng</div>
+    <div class="mi" id="editBtn"><span class="ic">✏️</span>Sửa hồ sơ của bé</div>
+    <div class="mi" id="homeBtn"><span class="ic">👋</span>Đổi bạn chơi</div>
   </div>
 
   <!-- MÀN HÌNH CHÍNH -->
@@ -657,9 +686,13 @@ svg.build{width:420px;height:270px}
       <div class="mascot-big" id="homeMascot"></div>
     </div>
     <div class="homeBtns">
-      <div class="ibtn" id="infoBtn" title="Tác giả" style="background:var(--grape)">ℹ️</div>
-      <div class="ibtn" id="updBtn" title="Cập nhật ứng dụng" style="background:var(--leaf, #6fcf57)">🔄<span class="dot"></span></div>
-      <div class="ibtn lockb" id="lockBtn" title="Khóa màn hình" style="display:none"></div>
+      <div class="ibtn wide" id="homeSet" title="Dành cho bố mẹ và thầy cô"><svg viewBox="0 0 24 24" width="26" height="26"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></g></svg>Người lớn<span class="dot"></span></div>
+      <div class="lockTag" id="lockTag">🔒 Đang khóa</div>
+    </div>
+    <div class="menu" id="homeMenu">
+      <div class="mi" id="updBtn"><span class="ic">🔄</span>Cập nhật, sao lưu<span class="dot"></span></div>
+      <div class="mi" id="lockBtn" style="display:none"></div>
+      <div class="mi" id="infoBtn"><span class="ic">ℹ️</span>Thông tin ứng dụng</div>
     </div>
     <div class="right">
       <h2>Ai đang chơi nào? 👋</h2>
@@ -1629,8 +1662,8 @@ function nextGift() { for (const t of [...myThemes(), ...THEME_KEYS]) { const u 
 
 // ---------- Tốc độ đọc ----------
 // ── PHIÊN BẢN: mỗi lần thêm nội dung mới thì TĂNG số này (vd 2.0.0 → 2.1.0) và ghi điều mới vào APP_NOTES ──
-const APP_VER = '2.15.1';
-const APP_NOTES = ["Mỗi bé chỉ chọn 1 chủ đề yêu thích (hồ sơ cũ chọn nhiều thì giữ chủ đề số 1); đổi chủ đề không mất quà", "Câu \"Nghe và tìm âm\" với chữ ă, â: không viết cách đọc “á”, “ớ” lên màn hình nữa để bé khỏi nhầm, khi đúng mới nhắc chữ ă đọc là “á”, chữ â đọc là “ớ”","Toán 5 đủ cả sách: thêm Chủ đề 6–12 (ôn tập học kì 1, tỉ số, thể tích, hình khối, thời gian – vận tốc, thống kê – xác suất, ôn tập cuối năm), bài 30–75 và bài kiểm tra mỗi chủ đề", "Mầm non – Toán: bài 1–8 thêm câu và dạng khó hơn (nhận chữ số, màu nào nhiều nhất); thêm cụm Nâng cao – Chuẩn bị vào lớp 1 (bài 19–27): chữ số đến 10, số còn thiếu, lớn nhất – bé nhất, gộp tách và thêm bớt trong phạm vi 10, thứ nhất – thứ hai, tìm quy luật, dài ngắn – trái phải, bài kiểm tra", "Sửa lỗi: Mầm non – chữ ă, â đọc và hiện thành \"undefined\"", "Tiếng Việt 1: chữ y chỉ ghép sau qu (quy, quý) như sách bài 28", "Màn hình mở đầu đổi theo chủ đề bé chọn: Xe cộ, Đại dương, Khủng long, Hoa & côn trùng, Lâu đài cổ tích (bé Nhện vẫn giữ nguyên)", "Mầm non – ôn tập tháng 11 đến tháng 1: Toán bài 15–18 (gộp tách nhóm 5, rộng hơn – hẹp hơn, hình tròn – hình vuông), 5 tranh tô màu mới (đồ dùng nghề nông, máy cày, vườn cây ăn quả, lẵng hoa, hoa đào – hoa mai), truyện Thần Sắt, thêm bài thơ và bài hát theo tháng", "Sửa lỗi: đang đọc thơ, chạm hoặc kéo lời bài không làm dừng giọng đọc nữa", "Thơ, đồng dao, bài hát: bố mẹ ghi âm giọng đọc, chia sẻ cho các gia đình khác (chờ duyệt), bình chọn ❤️ – giọng nhiều tim phát trước; giọng máy đọc thơ chậm và ngắt nhịp mềm hơn", "Mầm non: đọc to câu hỏi và từng đáp án (đáp án sáng lên khi được đọc), đáp án có hình minh họa thay cho chữ", "Mầm non: môn Truyện, thơ, hát (truyện kể lại + câu hỏi, đồng dao đọc theo, bài hát/thơ bố mẹ tự nhập lời hoặc mở YouTube)", "Mầm non: Ôn tập tháng 9–10 (số 4, nhóm 4, thêm bớt, đặc điểm hình, các khối) và môn Tô màu mới (bóng bay, hướng dương, quà Trung thu, khuôn mặt, kính mắt)", "Máy tính bảng: màn hình không tự tắt khi bé đang học (bé để yên quá 10 phút thì máy mới được tắt)","Lời khen phong phú theo mức độ câu hỏi (Xuất sắc, Tuyệt vời, Con giỏi quá…), khen chuỗi đúng liên tiếp và khen sự kiên trì, có đọc to", "Bảng xếp hạng chung tự có trên mọi máy, không cần nhập mã (chỉ hiện tên gọi của bé)", "Bảng xếp hạng chung: ô ⚙️ Bảng chung nhận luôn link riêng (tiện cho iPhone / máy đã thêm ra màn hình chính)", "Bảng xếp hạng chung: các bé ở nhiều máy cùng xếp hạng (bố mẹ nhập mã gia đình một lần trên mỗi máy)", "Máy tính bảng: cập nhật xong, thoát ra mở lại vẫn giữ bản mới", "Câu hỏi mở khóa / thoát game là phép tính thường dưới 100 (vd 37 + 48, 85 − 29, 7 × 9)", "Máy tính bảng: bàn phím không tự bật lên ở ô nhập tên và tự đóng khi sang màn hình khác", "Giọng đọc qua mạng ổn định hơn (tải trước, tự thử lại, báo khi mạng yếu); bảng ℹ️ cho biết đang dùng giọng nào", "Sửa lỗi: đang khóa màn hình vẫn bấm Cập nhật ngay được", "Máy không có giọng tiếng Việt (vd máy tính bảng Huawei) thì tự đọc bằng giọng qua mạng","Máy tính bảng: nút 🔒 Khóa màn hình (toàn màn hình, nằm ngang), mở khóa bằng câu hỏi dành cho bố mẹ","Đổi phông chữ: chữ a, g viết kiểu chữ in như sách giáo khoa Việt Nam (dùng được cả khi không có mạng)","Có thêm bộ chạy trên máy tính bảng (mở bằng trình duyệt), sao lưu dữ liệu ra file","Tự báo khi có phiên bản mới, bấm một nút là cập nhật", "Có nút ⬅️ Trở về ngay trong lúc làm bài","Chọn lớp → chọn môn → bản đồ bài học, có nút Trở về", "Bài chưa học hiện mờ, phải học xong bài trước (và đạt bài kiểm tra từ 8 điểm) mới mở bài sau", "Bản đồ gom bài thành từng hàng theo cụm ôn tập / chủ đề", "Bộ sưu tập Thủy cung, Công viên khủng long, Khu vườn, Lâu đài: mỗi bộ 32 hình","Toán 5 – thêm Chủ đề 5: Một số hình phẳng, chu vi và diện tích (bài 25–29) và bài kiểm tra chủ đề 5","Toán 5 – thêm Chủ đề 4: Các phép tính với số thập phân (bài 19–24) và bài kiểm tra chủ đề 4","Toán 5 – thêm Chủ đề 3: Một số đơn vị đo diện tích (bài 15–18) và bài kiểm tra chủ đề 3","Lớp 5: hình vẽ mới dễ thương, chữ và ô nhập to hơn, không còn chữ bị hình che","Mở Lớp 5 – Toán 5: Chủ đề 1 (Ôn tập và bổ sung) và Chủ đề 2 (Số thập phân), bài 1–14", "Bàn phím số, ô phân số, hình minh họa và gợi ý cách làm", "Bài kiểm tra cuối mỗi chủ đề (10 câu, đạt từ 8 điểm)","Đổi tên thành Nhện Nhí Học Vui (Mầm non đến Lớp 5)", "3 mức tốc độ mới: Chậm, Vừa, Nhanh", "Thêm mục Thông tin tác giả và Cập nhật ứng dụng", "Tự sao lưu dữ liệu học của các bé"];
+const APP_VER = '2.16.0';
+const APP_NOTES = ["Giao diện mới gọn hơn: thanh trên chỉ còn nút quay lại, tên bé kèm số sao, tiến độ bài, Bộ sưu tập và nút menu ☰ (nhạc, giọng đọc, tốc độ, bảng xếp hạng, sửa hồ sơ, đổi bạn chơi)", "Màn hình chính: gộp Cập nhật – sao lưu, Khóa màn hình, Thông tin vào một nút \"Người lớn\" cho bố mẹ và thầy cô; điện thoại cầm dọc sẽ được nhắc xoay ngang", "Mỗi bé chỉ chọn 1 chủ đề yêu thích (hồ sơ cũ chọn nhiều thì giữ chủ đề số 1); đổi chủ đề không mất quà", "Câu \"Nghe và tìm âm\" với chữ ă, â: không viết cách đọc “á”, “ớ” lên màn hình nữa để bé khỏi nhầm, khi đúng mới nhắc chữ ă đọc là “á”, chữ â đọc là “ớ”","Toán 5 đủ cả sách: thêm Chủ đề 6–12 (ôn tập học kì 1, tỉ số, thể tích, hình khối, thời gian – vận tốc, thống kê – xác suất, ôn tập cuối năm), bài 30–75 và bài kiểm tra mỗi chủ đề", "Mầm non – Toán: bài 1–8 thêm câu và dạng khó hơn (nhận chữ số, màu nào nhiều nhất); thêm cụm Nâng cao – Chuẩn bị vào lớp 1 (bài 19–27): chữ số đến 10, số còn thiếu, lớn nhất – bé nhất, gộp tách và thêm bớt trong phạm vi 10, thứ nhất – thứ hai, tìm quy luật, dài ngắn – trái phải, bài kiểm tra", "Sửa lỗi: Mầm non – chữ ă, â đọc và hiện thành \"undefined\"", "Tiếng Việt 1: chữ y chỉ ghép sau qu (quy, quý) như sách bài 28", "Màn hình mở đầu đổi theo chủ đề bé chọn: Xe cộ, Đại dương, Khủng long, Hoa & côn trùng, Lâu đài cổ tích (bé Nhện vẫn giữ nguyên)", "Mầm non – ôn tập tháng 11 đến tháng 1: Toán bài 15–18 (gộp tách nhóm 5, rộng hơn – hẹp hơn, hình tròn – hình vuông), 5 tranh tô màu mới (đồ dùng nghề nông, máy cày, vườn cây ăn quả, lẵng hoa, hoa đào – hoa mai), truyện Thần Sắt, thêm bài thơ và bài hát theo tháng", "Sửa lỗi: đang đọc thơ, chạm hoặc kéo lời bài không làm dừng giọng đọc nữa", "Thơ, đồng dao, bài hát: bố mẹ ghi âm giọng đọc, chia sẻ cho các gia đình khác (chờ duyệt), bình chọn ❤️ – giọng nhiều tim phát trước; giọng máy đọc thơ chậm và ngắt nhịp mềm hơn", "Mầm non: đọc to câu hỏi và từng đáp án (đáp án sáng lên khi được đọc), đáp án có hình minh họa thay cho chữ", "Mầm non: môn Truyện, thơ, hát (truyện kể lại + câu hỏi, đồng dao đọc theo, bài hát/thơ bố mẹ tự nhập lời hoặc mở YouTube)", "Mầm non: Ôn tập tháng 9–10 (số 4, nhóm 4, thêm bớt, đặc điểm hình, các khối) và môn Tô màu mới (bóng bay, hướng dương, quà Trung thu, khuôn mặt, kính mắt)", "Máy tính bảng: màn hình không tự tắt khi bé đang học (bé để yên quá 10 phút thì máy mới được tắt)","Lời khen phong phú theo mức độ câu hỏi (Xuất sắc, Tuyệt vời, Con giỏi quá…), khen chuỗi đúng liên tiếp và khen sự kiên trì, có đọc to", "Bảng xếp hạng chung tự có trên mọi máy, không cần nhập mã (chỉ hiện tên gọi của bé)", "Bảng xếp hạng chung: ô ⚙️ Bảng chung nhận luôn link riêng (tiện cho iPhone / máy đã thêm ra màn hình chính)", "Bảng xếp hạng chung: các bé ở nhiều máy cùng xếp hạng (bố mẹ nhập mã gia đình một lần trên mỗi máy)", "Máy tính bảng: cập nhật xong, thoát ra mở lại vẫn giữ bản mới", "Câu hỏi mở khóa / thoát game là phép tính thường dưới 100 (vd 37 + 48, 85 − 29, 7 × 9)", "Máy tính bảng: bàn phím không tự bật lên ở ô nhập tên và tự đóng khi sang màn hình khác", "Giọng đọc qua mạng ổn định hơn (tải trước, tự thử lại, báo khi mạng yếu); bảng ℹ️ cho biết đang dùng giọng nào", "Sửa lỗi: đang khóa màn hình vẫn bấm Cập nhật ngay được", "Máy không có giọng tiếng Việt (vd máy tính bảng Huawei) thì tự đọc bằng giọng qua mạng","Máy tính bảng: nút 🔒 Khóa màn hình (toàn màn hình, nằm ngang), mở khóa bằng câu hỏi dành cho bố mẹ","Đổi phông chữ: chữ a, g viết kiểu chữ in như sách giáo khoa Việt Nam (dùng được cả khi không có mạng)","Có thêm bộ chạy trên máy tính bảng (mở bằng trình duyệt), sao lưu dữ liệu ra file","Tự báo khi có phiên bản mới, bấm một nút là cập nhật", "Có nút ⬅️ Trở về ngay trong lúc làm bài","Chọn lớp → chọn môn → bản đồ bài học, có nút Trở về", "Bài chưa học hiện mờ, phải học xong bài trước (và đạt bài kiểm tra từ 8 điểm) mới mở bài sau", "Bản đồ gom bài thành từng hàng theo cụm ôn tập / chủ đề", "Bộ sưu tập Thủy cung, Công viên khủng long, Khu vườn, Lâu đài: mỗi bộ 32 hình","Toán 5 – thêm Chủ đề 5: Một số hình phẳng, chu vi và diện tích (bài 25–29) và bài kiểm tra chủ đề 5","Toán 5 – thêm Chủ đề 4: Các phép tính với số thập phân (bài 19–24) và bài kiểm tra chủ đề 4","Toán 5 – thêm Chủ đề 3: Một số đơn vị đo diện tích (bài 15–18) và bài kiểm tra chủ đề 3","Lớp 5: hình vẽ mới dễ thương, chữ và ô nhập to hơn, không còn chữ bị hình che","Mở Lớp 5 – Toán 5: Chủ đề 1 (Ôn tập và bổ sung) và Chủ đề 2 (Số thập phân), bài 1–14", "Bàn phím số, ô phân số, hình minh họa và gợi ý cách làm", "Bài kiểm tra cuối mỗi chủ đề (10 câu, đạt từ 8 điểm)","Đổi tên thành Nhện Nhí Học Vui (Mầm non đến Lớp 5)", "3 mức tốc độ mới: Chậm, Vừa, Nhanh", "Thêm mục Thông tin tác giả và Cập nhật ứng dụng", "Tự sao lưu dữ liệu học của các bé"];
 const SPEEDS = { cham: { ic: '🐢', n: 'Chậm', rate: 1.1, k: 1 }, vua: { ic: '🚶', n: 'Vừa', rate: 1.35, k: .7 }, nhanh: { ic: '🐇', n: 'Nhanh', rate: 1.6, k: .5 } };
 const SPD = () => SPEEDS[(G.p && G.p.speed) || 'vua'] || SPEEDS.vua;
 const D = ms => Math.round(ms * SPD().k);
@@ -1930,6 +1963,9 @@ let SCENE_T = null;
 function buildScene(t = 'xe') {
   if (SCENE_T === t && $('#scene').innerHTML) return; SCENE_T = t;
   const SKY = { xe: ['#6ec3f4', '#d6f1ff'], hoa: ['#7fd0f7', '#e6f8ff'], bien: ['#45b8ee', '#0d5fa8'], khunglong: ['#ffc98a', '#fff1d6'], lautai: ['#f3bdfc', '#fff0fb'] }[t] || ['#6ec3f4', '#d6f1ff'];
+  // hai dải viền ngoài khung game (màn hình dài hơn hoặc vuông hơn) lấy màu trời và màu đất của cảnh, không còn dải xanh trơn
+  const LAND = { bien: '#f3d58a', khunglong: '#8fae4a', lautai: '#d59ae6' }[t] || '#7ccf55';
+  document.body.style.background = `linear-gradient(${SKY[0]} 50%, ${LAND} 50%)`;
   let ground = '';
   if (t === 'bien') {
     ground = `<path d="M0 640 Q200 600 420 640 T860 630 T1200 620 L1200 750 L0 750Z" fill="#f3d58a"/>`
@@ -1976,6 +2012,7 @@ function show(id) {
   document.querySelectorAll('.ov').forEach(o => o.classList.remove('on'));
   if ($('#sun')) $('#sun').style.display = (id === 'home' || id === 'create') ? '' : 'none';
   $('#topbar').style.display = (id === 'play' || id === 'map') ? '' : 'none';
+  if (typeof closeMenus === 'function') closeMenus();
   VOICE.stop();
 }
 function confetti(n = 60) {
@@ -2097,14 +2134,14 @@ function startPlayer(p) {
 
 /* ---------- Thanh trên ---------- */
 function updateTop() {
-  $('#chip').innerHTML = avatar(G.p.avatar) + `<b>${esc(G.p.name)}</b>`;
+  // tên bé + số sao gộp một chỗ
+  $('#chip').innerHTML = avatar(G.p.avatar) + `<span class="cn"><b>${esc(G.p.name)}</b><span class="cs">⭐ ${G.stars}</span></span>`;
   const inPlay = $('#play').classList.contains('on') && LS;
   $('#lvPill').style.display = inPlay ? '' : 'none';
   if (inPlay) $('#lvPill').textContent = `${SUBJ[LS.subj][0]} ${LS.les.test ? 'Kiểm tra' : 'Bài ' + LS.les.bai}`;
-  $('#mapBtn').style.display = $('#map').classList.contains('on') ? 'none' : '';
-  $('#starPill').textContent = '⭐ ' + G.stars;
+  $('#backBtn').title = $('#map').classList.contains('on') ? 'Về màn hình chính' : 'Về danh sách bài';
   $('#garBtn').textContent = `${TH().collIc} ${TH().coll}`;
-  $('#spdBtn').textContent = SPD().ic; $('#spdBtn').title = 'Tốc độ đọc: ' + SPD().n;
+  $('#spdIc').textContent = SPD().ic; $('#spdSt').textContent = SPD().n;
   const gift = $('#gift');
   if (!nextGift()) { gift.innerHTML = '<span class="g">🏆</span>'; gift.className = 'gift'; return; }
   const ready = challengeReady(), f = ready ? EVERY : (G.level - 1) % EVERY;
@@ -2118,10 +2155,22 @@ function updateVoiceBtn() {
   b.style.display = VOICE.ok ? '' : 'none';
   b.classList.toggle('off', !AU.voice);
 }
-$('#homeBtn').onclick = () => { AU.sfx('tap'); showHome(); };
-$('#mapBtn').onclick = () => { AU.sfx('tap'); VOICE.stop(); showMap(); };
-$('#chip').onclick = () => { AU.sfx('tap'); saveProg(); showCreate(G.p); };
-$('#garBtn').onclick = () => { AU.sfx('tap'); openGarage(); };
+// Menu gọn: một nút mở, chạm ra ngoài là đóng
+function closeMenus() { document.querySelectorAll('.menu.on').forEach(m => m.classList.remove('on')); document.querySelectorAll('.ibtn.open').forEach(b => b.classList.remove('open')); }
+function toggleMenu(btn, menu) {
+  const open = !menu.classList.contains('on'); closeMenus();
+  if (open) { menu.classList.add('on'); btn.classList.add('open'); }
+  AU.sfx('tap');
+}
+stage.addEventListener('pointerdown', e => { if (!e.target.closest('.menu,#setBtn,#homeSet')) closeMenus(); }, true);
+$('#setBtn').onclick = () => toggleMenu($('#setBtn'), $('#playMenu'));
+$('#homeSet').onclick = () => { AU.init(); toggleMenu($('#homeSet'), $('#homeMenu')); };
+// Quay lại: đang học → danh sách bài; ở danh sách bài → màn hình chính
+$('#backBtn').onclick = () => { AU.sfx('tap'); closeMenus(); VOICE.stop(); if ($('#map').classList.contains('on')) showHome(); else showMap(); };
+$('#homeBtn').onclick = () => { AU.sfx('tap'); closeMenus(); VOICE.stop(); showHome(); };
+$('#editBtn').onclick = () => { AU.sfx('tap'); closeMenus(); VOICE.stop(); saveProg(); showCreate(G.p); };
+$('#chip').onclick = () => { AU.sfx('tap'); closeMenus(); VOICE.stop(); saveProg(); showCreate(G.p); };
+$('#garBtn').onclick = () => { AU.sfx('tap'); closeMenus(); openGarage(); };
 $('#musBtn').onclick = () => { AU.setMusic(!AU.music); DB.d.music = AU.music; DB.save(); $('#musBtn').classList.toggle('off', !AU.music); };
 $('#voiBtn').onclick = () => { AU.voice = !AU.voice; DB.d.voice = AU.voice; DB.save(); updateVoiceBtn(); if (!AU.voice) VOICE.stop(); else VOICE.say('Xin chào!'); };
 $('#musBtn').classList.toggle('off', !AU.music);
@@ -2745,7 +2794,7 @@ function showLBSet() {
     }).catch(e => { DB.d.lbc = old; DB.save(); msg('😿 Chưa kết nối được: ' + esc(e.message === 'Failed to fetch' ? 'không có mạng hoặc địa chỉ sai' : e.message) + '.'); });
   };
 }
-$('#rankBtn').onclick = () => { AU.sfx('tap'); showRank(); };
+$('#rankBtn').onclick = () => { AU.sfx('tap'); closeMenus(); showRank(); };
 $('#homeRank').onclick = () => { AU.init(); AU.sfx('tap'); showRank(); };
 
 /* ═════════════════ TÁC GIẢ & CẬP NHẬT ỨNG DỤNG ═════════════════
@@ -2866,7 +2915,7 @@ function showUpdate(auto) {
   if (!UPD.api && !UPD.web) { msg('⚠️ Hãy mở game bằng file <b>NhenNhiHocVui.exe</b> để kiểm tra cập nhật.'); $('#uBk').style.display = 'none'; return; }
   UPD.check().then(r => {
     if (!r.ok) return msg('📡 Chưa kiểm tra được: ' + esc(r.err || 'không kết nối được') + '. Hãy kiểm tra mạng rồi thử lại.');
-    if (!r.newer) { $('#updBtn').classList.remove('has'); return msg(`✅ Bạn đang dùng bản mới nhất (${esc(r.ver)}).`); }
+    if (!r.newer) { $('#updBtn').classList.remove('has'); $('#homeSet').classList.remove('has'); return msg(`✅ Bạn đang dùng bản mới nhất (${esc(r.ver)}).`); }
     msg(`🎁 Có bản mới <b>${esc(r.ver)}</b>!`);
     body(((r.notes || []).length ? `<ul class="updNotes">${r.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : '') +
       `<div class="updRow" style="margin-bottom:14px"><button class="btn" id="uGo">⬇️ Cập nhật ngay</button></div>`);
@@ -2916,8 +2965,8 @@ function showBackups() {
     });
   }).catch(() => { $('#bList').textContent = 'Không đọc được danh sách sao lưu.'; });
 }
-$('#infoBtn').onclick = () => { AU.init(); AU.sfx('tap'); showAuthor(); };
-$('#updBtn').onclick = () => { AU.init(); AU.sfx('tap'); showUpdate(); };
+$('#infoBtn').onclick = () => { AU.init(); AU.sfx('tap'); closeMenus(); showAuthor(); };
+$('#updBtn').onclick = () => { AU.init(); AU.sfx('tap'); closeMenus(); showUpdate(); };
 // Thông báo khi có bản mới: hiện bảng nhỏ kèm điểm mới, bấm "Cập nhật ngay" là tải luôn
 function showNewVer(r) {
   if ($('#ovInfo').classList.contains('on')) return; // đang mở bảng khác thì chỉ để chấm đỏ
@@ -2939,7 +2988,8 @@ const KL = {
     const b = $('#lockBtn'); if (!b) return;
     b.style.display = UPD.web ? 'flex' : 'none';
     b.classList.toggle('on', this.on);
-    b.innerHTML = this.on ? '🔒 Đang khóa' : '🔓 Khóa màn hình';
+    b.innerHTML = this.on ? '<span class="ic">🔒</span>Mở khóa màn hình' : '<span class="ic">🔓</span>Khóa màn hình';
+    $('#lockTag').classList.toggle('on', this.on && UPD.web);
   },
   set(v) { this.on = v; DB.d.kidLock = v; DB.save(); this.paint(); },
   trap() { try { history.pushState({ kl: 1 }, ''); } catch (e) { } },
@@ -2949,7 +2999,7 @@ function lockOn() {
   AU.sfx('tap'); KL.set(true); KL.trap(); goFull();
   $('#lockPanel').innerHTML = `<div class="wtitle" style="color:var(--coral)">🔒 Đã khóa màn hình</div>
     <div class="infoBox">Bé chơi thoải mái, bấm “quay lại” hay vuốt ra ngoài cũng không thoát được game.
-      <small>Muốn mở khóa: về màn hình chính của game, bấm “🔒 Đang khóa” rồi trả lời câu hỏi dành cho bố mẹ.</small></div>
+      <small>Muốn mở khóa: về màn hình chính của game, bấm “🔒 Đang khóa” (hoặc “Người lớn” → “Mở khóa màn hình”) rồi trả lời câu hỏi dành cho bố mẹ.</small></div>
     <button class="btn" id="lkOk">👍 Bắt đầu chơi</button>`;
   $('#ovLock').classList.add('on'); $('#lkOk').onclick = () => { AU.sfx('tap'); goFull(); lkHide(); };
 }
@@ -2978,7 +3028,7 @@ function showGate(why) {
       AU.sfx('tada'); KL.set(false);
       try { screen.orientation.unlock(); } catch (e) { }
       $('#lockPanel').innerHTML = `<div class="wtitle" style="color:var(--leaf)">🔓 Đã mở khóa</div>
-        <div class="infoBox">Bố mẹ có thể thoát game bình thường.<small>Muốn khóa lại: bấm “🔓 Khóa màn hình” ở màn hình chính của game.</small></div>
+        <div class="infoBox">Bố mẹ có thể thoát game bình thường.<small>Muốn khóa lại: ở màn hình chính của game, bấm “Người lớn” → “Khóa màn hình”.</small></div>
         <div class="updRow"><button class="btn grape" id="lkOk">👍 Đóng</button><button class="btn gray" id="lkFs">⤢ Thoát toàn màn hình</button></div>`;
       $('#lkOk').onclick = () => { AU.sfx('tap'); lkHide(); };
       $('#lkFs').onclick = () => { AU.sfx('tap'); lkHide(); try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) { } };
@@ -3000,7 +3050,8 @@ function showResume() {
 }
 if (UPD.web) {
   KL.on = !!DB.d.kidLock; KL.paint();
-  $('#lockBtn').onclick = () => { AU.init(); KL.on ? (AU.sfx('tap'), showGate('exit')) : lockOn(); };
+  $('#lockBtn').onclick = () => { AU.init(); closeMenus(); KL.on ? (AU.sfx('tap'), showGate('exit')) : lockOn(); };
+  $('#lockTag').onclick = () => { AU.init(); AU.sfx('tap'); showGate('exit'); };
   if (KL.on) { KL.trap(); setTimeout(showResume, 300); }
   addEventListener('popstate', () => { if (!KL.on) return; KL.trap(); showGate('exit'); });
   const fsOff = () => { if (KL.on && !(document.fullscreenElement || document.webkitFullscreenElement)) showResume(); };
@@ -3008,7 +3059,7 @@ if (UPD.web) {
   addEventListener('beforeunload', e => { if (KL.on && !window.LEAVE_OK) { /* cập nhật / khôi phục thì cho tải lại */ e.preventDefault(); e.returnValue = ''; } });
 }
 // Mỗi lần mở game: tự sao lưu dữ liệu và xem có bản mới không (có thì báo + nút 🔄 hiện chấm đỏ)
-if (UPD.api || UPD.web) setTimeout(() => { UPD.backup('mo-game'); UPD.check().then(r => { if (r.ok && r.newer) { $('#updBtn').classList.add('has'); showNewVer(r); } }).catch(() => { }); }, 1500);
+if (UPD.api || UPD.web) setTimeout(() => { UPD.backup('mo-game'); UPD.check().then(r => { if (r.ok && r.newer) { $('#updBtn').classList.add('has'); $('#homeSet').classList.add('has'); showNewVer(r); } }).catch(() => { }); }, 1500);
 
 /* ═════════════════ HÌNH VẼ PHỤ ═════════════════ */
 const rowsOf = n => Math.ceil(n / 5), hcap = n => 176 / Math.max(1, rowsOf(n)) / .78 - 6;
