@@ -1662,8 +1662,8 @@ function nextGift() { for (const t of [...myThemes(), ...THEME_KEYS]) { const u 
 
 // ---------- Tốc độ đọc ----------
 // ── PHIÊN BẢN: mỗi lần thêm nội dung mới thì TĂNG số này (vd 2.0.0 → 2.1.0) và ghi điều mới vào APP_NOTES ──
-const APP_VER = '2.16.0';
-const APP_NOTES = ["Giao diện mới gọn hơn: thanh trên chỉ còn nút quay lại, tên bé kèm số sao, tiến độ bài, Bộ sưu tập và nút menu ☰ (nhạc, giọng đọc, tốc độ, bảng xếp hạng, sửa hồ sơ, đổi bạn chơi)", "Màn hình chính: gộp Cập nhật – sao lưu, Khóa màn hình, Thông tin vào một nút \"Người lớn\" cho bố mẹ và thầy cô; điện thoại cầm dọc sẽ được nhắc xoay ngang", "Mỗi bé chỉ chọn 1 chủ đề yêu thích (hồ sơ cũ chọn nhiều thì giữ chủ đề số 1); đổi chủ đề không mất quà", "Câu \"Nghe và tìm âm\" với chữ ă, â: không viết cách đọc “á”, “ớ” lên màn hình nữa để bé khỏi nhầm, khi đúng mới nhắc chữ ă đọc là “á”, chữ â đọc là “ớ”","Toán 5 đủ cả sách: thêm Chủ đề 6–12 (ôn tập học kì 1, tỉ số, thể tích, hình khối, thời gian – vận tốc, thống kê – xác suất, ôn tập cuối năm), bài 30–75 và bài kiểm tra mỗi chủ đề", "Mầm non – Toán: bài 1–8 thêm câu và dạng khó hơn (nhận chữ số, màu nào nhiều nhất); thêm cụm Nâng cao – Chuẩn bị vào lớp 1 (bài 19–27): chữ số đến 10, số còn thiếu, lớn nhất – bé nhất, gộp tách và thêm bớt trong phạm vi 10, thứ nhất – thứ hai, tìm quy luật, dài ngắn – trái phải, bài kiểm tra", "Sửa lỗi: Mầm non – chữ ă, â đọc và hiện thành \"undefined\"", "Tiếng Việt 1: chữ y chỉ ghép sau qu (quy, quý) như sách bài 28", "Màn hình mở đầu đổi theo chủ đề bé chọn: Xe cộ, Đại dương, Khủng long, Hoa & côn trùng, Lâu đài cổ tích (bé Nhện vẫn giữ nguyên)", "Mầm non – ôn tập tháng 11 đến tháng 1: Toán bài 15–18 (gộp tách nhóm 5, rộng hơn – hẹp hơn, hình tròn – hình vuông), 5 tranh tô màu mới (đồ dùng nghề nông, máy cày, vườn cây ăn quả, lẵng hoa, hoa đào – hoa mai), truyện Thần Sắt, thêm bài thơ và bài hát theo tháng", "Sửa lỗi: đang đọc thơ, chạm hoặc kéo lời bài không làm dừng giọng đọc nữa", "Thơ, đồng dao, bài hát: bố mẹ ghi âm giọng đọc, chia sẻ cho các gia đình khác (chờ duyệt), bình chọn ❤️ – giọng nhiều tim phát trước; giọng máy đọc thơ chậm và ngắt nhịp mềm hơn", "Mầm non: đọc to câu hỏi và từng đáp án (đáp án sáng lên khi được đọc), đáp án có hình minh họa thay cho chữ", "Mầm non: môn Truyện, thơ, hát (truyện kể lại + câu hỏi, đồng dao đọc theo, bài hát/thơ bố mẹ tự nhập lời hoặc mở YouTube)", "Mầm non: Ôn tập tháng 9–10 (số 4, nhóm 4, thêm bớt, đặc điểm hình, các khối) và môn Tô màu mới (bóng bay, hướng dương, quà Trung thu, khuôn mặt, kính mắt)", "Máy tính bảng: màn hình không tự tắt khi bé đang học (bé để yên quá 10 phút thì máy mới được tắt)","Lời khen phong phú theo mức độ câu hỏi (Xuất sắc, Tuyệt vời, Con giỏi quá…), khen chuỗi đúng liên tiếp và khen sự kiên trì, có đọc to", "Bảng xếp hạng chung tự có trên mọi máy, không cần nhập mã (chỉ hiện tên gọi của bé)", "Bảng xếp hạng chung: ô ⚙️ Bảng chung nhận luôn link riêng (tiện cho iPhone / máy đã thêm ra màn hình chính)", "Bảng xếp hạng chung: các bé ở nhiều máy cùng xếp hạng (bố mẹ nhập mã gia đình một lần trên mỗi máy)", "Máy tính bảng: cập nhật xong, thoát ra mở lại vẫn giữ bản mới", "Câu hỏi mở khóa / thoát game là phép tính thường dưới 100 (vd 37 + 48, 85 − 29, 7 × 9)", "Máy tính bảng: bàn phím không tự bật lên ở ô nhập tên và tự đóng khi sang màn hình khác", "Giọng đọc qua mạng ổn định hơn (tải trước, tự thử lại, báo khi mạng yếu); bảng ℹ️ cho biết đang dùng giọng nào", "Sửa lỗi: đang khóa màn hình vẫn bấm Cập nhật ngay được", "Máy không có giọng tiếng Việt (vd máy tính bảng Huawei) thì tự đọc bằng giọng qua mạng","Máy tính bảng: nút 🔒 Khóa màn hình (toàn màn hình, nằm ngang), mở khóa bằng câu hỏi dành cho bố mẹ","Đổi phông chữ: chữ a, g viết kiểu chữ in như sách giáo khoa Việt Nam (dùng được cả khi không có mạng)","Có thêm bộ chạy trên máy tính bảng (mở bằng trình duyệt), sao lưu dữ liệu ra file","Tự báo khi có phiên bản mới, bấm một nút là cập nhật", "Có nút ⬅️ Trở về ngay trong lúc làm bài","Chọn lớp → chọn môn → bản đồ bài học, có nút Trở về", "Bài chưa học hiện mờ, phải học xong bài trước (và đạt bài kiểm tra từ 8 điểm) mới mở bài sau", "Bản đồ gom bài thành từng hàng theo cụm ôn tập / chủ đề", "Bộ sưu tập Thủy cung, Công viên khủng long, Khu vườn, Lâu đài: mỗi bộ 32 hình","Toán 5 – thêm Chủ đề 5: Một số hình phẳng, chu vi và diện tích (bài 25–29) và bài kiểm tra chủ đề 5","Toán 5 – thêm Chủ đề 4: Các phép tính với số thập phân (bài 19–24) và bài kiểm tra chủ đề 4","Toán 5 – thêm Chủ đề 3: Một số đơn vị đo diện tích (bài 15–18) và bài kiểm tra chủ đề 3","Lớp 5: hình vẽ mới dễ thương, chữ và ô nhập to hơn, không còn chữ bị hình che","Mở Lớp 5 – Toán 5: Chủ đề 1 (Ôn tập và bổ sung) và Chủ đề 2 (Số thập phân), bài 1–14", "Bàn phím số, ô phân số, hình minh họa và gợi ý cách làm", "Bài kiểm tra cuối mỗi chủ đề (10 câu, đạt từ 8 điểm)","Đổi tên thành Nhện Nhí Học Vui (Mầm non đến Lớp 5)", "3 mức tốc độ mới: Chậm, Vừa, Nhanh", "Thêm mục Thông tin tác giả và Cập nhật ứng dụng", "Tự sao lưu dữ liệu học của các bé"];
+const APP_VER = '2.17.0';
+const APP_NOTES = ["Lớp 5 nâng cao đủ 4 quyển (85 bài, 862 câu): thêm Quyển 3 (hình tam giác, hình thang, hình tròn, hình hộp, chuyển động) và Quyển 4 (giả thiết tạm, phương pháp khử, ôn tập tổng hợp, luyện đề thi vào lớp 6); mở khi bé đạt hết bài kiểm tra Toán 5", "Giao diện mới gọn hơn: thanh trên chỉ còn nút quay lại, tên bé kèm số sao, tiến độ bài, Bộ sưu tập và nút menu ☰ (nhạc, giọng đọc, tốc độ, bảng xếp hạng, sửa hồ sơ, đổi bạn chơi)", "Màn hình chính: gộp Cập nhật – sao lưu, Khóa màn hình, Thông tin vào một nút \"Người lớn\" cho bố mẹ và thầy cô; điện thoại cầm dọc sẽ được nhắc xoay ngang", "Mỗi bé chỉ chọn 1 chủ đề yêu thích (hồ sơ cũ chọn nhiều thì giữ chủ đề số 1); đổi chủ đề không mất quà", "Câu \"Nghe và tìm âm\" với chữ ă, â: không viết cách đọc “á”, “ớ” lên màn hình nữa để bé khỏi nhầm, khi đúng mới nhắc chữ ă đọc là “á”, chữ â đọc là “ớ”","Toán 5 đủ cả sách: thêm Chủ đề 6–12 (ôn tập học kì 1, tỉ số, thể tích, hình khối, thời gian – vận tốc, thống kê – xác suất, ôn tập cuối năm), bài 30–75 và bài kiểm tra mỗi chủ đề", "Mầm non – Toán: bài 1–8 thêm câu và dạng khó hơn (nhận chữ số, màu nào nhiều nhất); thêm cụm Nâng cao – Chuẩn bị vào lớp 1 (bài 19–27): chữ số đến 10, số còn thiếu, lớn nhất – bé nhất, gộp tách và thêm bớt trong phạm vi 10, thứ nhất – thứ hai, tìm quy luật, dài ngắn – trái phải, bài kiểm tra", "Sửa lỗi: Mầm non – chữ ă, â đọc và hiện thành \"undefined\"", "Tiếng Việt 1: chữ y chỉ ghép sau qu (quy, quý) như sách bài 28", "Màn hình mở đầu đổi theo chủ đề bé chọn: Xe cộ, Đại dương, Khủng long, Hoa & côn trùng, Lâu đài cổ tích (bé Nhện vẫn giữ nguyên)", "Mầm non – ôn tập tháng 11 đến tháng 1: Toán bài 15–18 (gộp tách nhóm 5, rộng hơn – hẹp hơn, hình tròn – hình vuông), 5 tranh tô màu mới (đồ dùng nghề nông, máy cày, vườn cây ăn quả, lẵng hoa, hoa đào – hoa mai), truyện Thần Sắt, thêm bài thơ và bài hát theo tháng", "Sửa lỗi: đang đọc thơ, chạm hoặc kéo lời bài không làm dừng giọng đọc nữa", "Thơ, đồng dao, bài hát: bố mẹ ghi âm giọng đọc, chia sẻ cho các gia đình khác (chờ duyệt), bình chọn ❤️ – giọng nhiều tim phát trước; giọng máy đọc thơ chậm và ngắt nhịp mềm hơn", "Mầm non: đọc to câu hỏi và từng đáp án (đáp án sáng lên khi được đọc), đáp án có hình minh họa thay cho chữ", "Mầm non: môn Truyện, thơ, hát (truyện kể lại + câu hỏi, đồng dao đọc theo, bài hát/thơ bố mẹ tự nhập lời hoặc mở YouTube)", "Mầm non: Ôn tập tháng 9–10 (số 4, nhóm 4, thêm bớt, đặc điểm hình, các khối) và môn Tô màu mới (bóng bay, hướng dương, quà Trung thu, khuôn mặt, kính mắt)", "Máy tính bảng: màn hình không tự tắt khi bé đang học (bé để yên quá 10 phút thì máy mới được tắt)","Lời khen phong phú theo mức độ câu hỏi (Xuất sắc, Tuyệt vời, Con giỏi quá…), khen chuỗi đúng liên tiếp và khen sự kiên trì, có đọc to", "Bảng xếp hạng chung tự có trên mọi máy, không cần nhập mã (chỉ hiện tên gọi của bé)", "Bảng xếp hạng chung: ô ⚙️ Bảng chung nhận luôn link riêng (tiện cho iPhone / máy đã thêm ra màn hình chính)", "Bảng xếp hạng chung: các bé ở nhiều máy cùng xếp hạng (bố mẹ nhập mã gia đình một lần trên mỗi máy)", "Máy tính bảng: cập nhật xong, thoát ra mở lại vẫn giữ bản mới", "Câu hỏi mở khóa / thoát game là phép tính thường dưới 100 (vd 37 + 48, 85 − 29, 7 × 9)", "Máy tính bảng: bàn phím không tự bật lên ở ô nhập tên và tự đóng khi sang màn hình khác", "Giọng đọc qua mạng ổn định hơn (tải trước, tự thử lại, báo khi mạng yếu); bảng ℹ️ cho biết đang dùng giọng nào", "Sửa lỗi: đang khóa màn hình vẫn bấm Cập nhật ngay được", "Máy không có giọng tiếng Việt (vd máy tính bảng Huawei) thì tự đọc bằng giọng qua mạng","Máy tính bảng: nút 🔒 Khóa màn hình (toàn màn hình, nằm ngang), mở khóa bằng câu hỏi dành cho bố mẹ","Đổi phông chữ: chữ a, g viết kiểu chữ in như sách giáo khoa Việt Nam (dùng được cả khi không có mạng)","Có thêm bộ chạy trên máy tính bảng (mở bằng trình duyệt), sao lưu dữ liệu ra file","Tự báo khi có phiên bản mới, bấm một nút là cập nhật", "Có nút ⬅️ Trở về ngay trong lúc làm bài","Chọn lớp → chọn môn → bản đồ bài học, có nút Trở về", "Bài chưa học hiện mờ, phải học xong bài trước (và đạt bài kiểm tra từ 8 điểm) mới mở bài sau", "Bản đồ gom bài thành từng hàng theo cụm ôn tập / chủ đề", "Bộ sưu tập Thủy cung, Công viên khủng long, Khu vườn, Lâu đài: mỗi bộ 32 hình","Toán 5 – thêm Chủ đề 5: Một số hình phẳng, chu vi và diện tích (bài 25–29) và bài kiểm tra chủ đề 5","Toán 5 – thêm Chủ đề 4: Các phép tính với số thập phân (bài 19–24) và bài kiểm tra chủ đề 4","Toán 5 – thêm Chủ đề 3: Một số đơn vị đo diện tích (bài 15–18) và bài kiểm tra chủ đề 3","Lớp 5: hình vẽ mới dễ thương, chữ và ô nhập to hơn, không còn chữ bị hình che","Mở Lớp 5 – Toán 5: Chủ đề 1 (Ôn tập và bổ sung) và Chủ đề 2 (Số thập phân), bài 1–14", "Bàn phím số, ô phân số, hình minh họa và gợi ý cách làm", "Bài kiểm tra cuối mỗi chủ đề (10 câu, đạt từ 8 điểm)","Đổi tên thành Nhện Nhí Học Vui (Mầm non đến Lớp 5)", "3 mức tốc độ mới: Chậm, Vừa, Nhanh", "Thêm mục Thông tin tác giả và Cập nhật ứng dụng", "Tự sao lưu dữ liệu học của các bé"];
 const SPEEDS = { cham: { ic: '🐢', n: 'Chậm', rate: 1.1, k: 1 }, vua: { ic: '🚶', n: 'Vừa', rate: 1.35, k: .7 }, nhanh: { ic: '🐇', n: 'Nhanh', rate: 1.6, k: .5 } };
 const SPD = () => SPEEDS[(G.p && G.p.speed) || 'vua'] || SPEEDS.vua;
 const D = ms => Math.round(ms * SPD().k);
@@ -2544,9 +2544,9 @@ function showWin(stars = 3) {
 
 /* ═════════════════ BẢN ĐỒ BÀI HỌC ═════════════════ */
 // Môn học theo từng lớp
-const SUBJ = { tv: ['📖', 'Tiếng Việt 1'], toan: ['🔢', 'Toán 1'], mau: ['🎨', 'Màu sắc'], mn_chu: ['📖', 'Tiếng Việt'], mn_dem: ['🔢', 'Toán'], toan5: ['🔢', 'Toán 5'], tv5: ['📖', 'Tiếng Việt 5'] };
-const SUBJ_COL = { tv: '#ff6b6b', mn_chu: '#ff6b6b', tv5: '#ff6b6b', toan: '#4d96ff', mn_dem: '#4d96ff', toan5: '#4d96ff', mau: '#a06cd5' };
-const GRADE_TABS = { mn: ['mn_chu', 'mn_dem', 'mau'], l1: ['tv', 'toan', 'mau'], l5: ['toan5', 'tv5'] };
+const SUBJ = { tv: ['📖', 'Tiếng Việt 1'], toan: ['🔢', 'Toán 1'], mau: ['🎨', 'Màu sắc'], mn_chu: ['📖', 'Tiếng Việt'], mn_dem: ['🔢', 'Toán'], toan5: ['🔢', 'Toán 5'], toan5nc: ['🏅', 'Toán 5 nâng cao'], tv5: ['📖', 'Tiếng Việt 5'] };
+const SUBJ_COL = { tv: '#ff6b6b', mn_chu: '#ff6b6b', tv5: '#ff6b6b', toan: '#4d96ff', mn_dem: '#4d96ff', toan5: '#4d96ff', toan5nc: '#f59e0b', mau: '#a06cd5' };
+const GRADE_TABS = { mn: ['mn_chu', 'mn_dem', 'mau'], l1: ['tv', 'toan', 'mau'], l5: ['toan5', 'toan5nc', 'tv5'] };
 const subjReady = s => !!(CUR[s] && CUR[s].length);
 // ── Khóa theo thứ tự: học xong bài trước (từ 1 sao) mới mở bài sau; sau bài kiểm tra phải đạt từ 8 điểm ──
 const lesPassed = l => { const d = (G.p.done || {})[l.id]; return !!d && (!l.test || ((G.p.tests || {})[l.id] || 0) >= 8); };
@@ -2574,12 +2574,13 @@ function showSubjects(grade) {
   mapNav(showGrades, `${GRADES[grade].n} – con muốn học môn gì?`);
   const done = G.p.done || {};
   $('#mpanel').innerHTML = `<div class="pick5 subj">${(GRADE_TABS[grade] || []).map(s => {
-    const ok = subjReady(s), n = ok ? CUR[s].filter(l => done[l.id]).length : 0;
-    return `<div class="pk ${ok ? '' : 'soon'}" data-s="${s}" style="--c:${SUBJ_COL[s] || '#4d96ff'}"><b>${SUBJ[s][0]}</b><span>${SUBJ[s][1]}</span><small>${ok ? `Đã học ${n}/${CUR[s].length} bài` : 'Sắp có 🔜'}</small></div>`;
+    const ok = subjReady(s), lk = ok && subjLocked(s), n = ok ? CUR[s].filter(l => done[l.id]).length : 0;
+    return `<div class="pk ${ok && !lk ? '' : 'soon'}" data-s="${s}" style="--c:${SUBJ_COL[s] || '#4d96ff'}"><b>${SUBJ[s][0]}</b><span>${SUBJ[s][1]}</span><small>${!ok ? 'Sắp có 🔜' : lk ? `🔒 Qua ${ncPassed()}/${NC_NEED.length} bài kiểm tra` : `Đã học ${n}/${CUR[s].length} bài`}</small></div>`;
   }).join('')}</div>`;
   document.querySelectorAll('#mpanel .pk').forEach(c => c.onclick = () => {
     AU.sfx('tap');
     if (!subjReady(c.dataset.s)) { talk('Môn này đang được chuẩn bị, con học môn khác nhé!', 2600); shakeEl(c); return; }
+    if (subjLocked(c.dataset.s)) { talk(`Con đạt từ 8 điểm ở cả ${NC_NEED.length} bài kiểm tra Toán 5 thì phần nâng cao sẽ mở nhé! Con đã qua ${ncPassed()} bài rồi.`, 4200); shakeEl(c); return; }
     showMap(c.dataset.s);
   });
 }
@@ -2590,7 +2591,7 @@ function showMap(subj) {
   if (subj && !(GRADE_TABS[grade] || []).includes(subj)) grade = Object.keys(GRADE_TABS).find(g => GRADE_TABS[g].includes(subj)) || grade;
   G.p.tabs = G.p.tabs || {};
   if (!subj) subj = G.p.tabs[grade];
-  if (!subj || !subjReady(subj)) return showSubjects(grade);
+  if (!subj || !subjReady(subj) || subjLocked(subj)) return showSubjects(grade);
   G.viewGrade = grade; G.p.tabs[grade] = subj; DB.save();
   show('map'); updateTop();
   mapNav(() => showSubjects(grade), `${GRADES[grade].n} › ${SUBJ[subj].join(' ')}`);
@@ -6111,6 +6112,1282 @@ CUR.toan5 = [];
   CUR.toan5.push({ id: 't5_kt' + cd, bai: 'KT', lab: '📝 Kiểm tra', name: `Bài kiểm tra chủ đề ${cd}`, short: `Chủ đề ${cd}`, sub: '10 câu • đạt từ 8 điểm', head: T5H[cd], test: 1, rev: 1,
     make: () => [{ t: 'q5', qs: t5Test(cd), test: 1 }] });
 });
+
+/* ═════════════════ LỚP 5 NÂNG CAO (bộ sách Toán 5 ARC, 4 quyển) ═════════════════
+   Mở khi bé đạt từ 8 điểm ở cả 12 bài kiểm tra chủ đề của Toán 5.
+   Dữ liệu ở tools\arc5_q1.js …, chèn bằng: python -I tools\chen_arc5.py 1
+   Mỗi mục: { id, tuan, name, kp?, qs }  hoặc phiếu cuối tuần { id, tuan, test: 1, name, short, qs } */
+const A5 = [], A5H = {};
+const A5F = (t, h) => ({ t, h: `<div class="note5">${h}</div>` });   // thẻ kiến thức chỉ có chữ
+/*<ARC5_Q1>*/
+/* ───── LỚP 5 NÂNG CAO – QUYỂN 1 (sách Toán 5 ARC) ─────
+   Đề viết lại bằng lời mình, giữ dạng bài và số liệu. sol: cách giải hiện sau khi trả lời / sau 2 lần sai. */
+Object.assign(A5H, {
+  q1t1: 'Quyển 1 – Tuần 1. Ôn tập phép tính về phân số',
+  q1t2: 'Quyển 1 – Tuần 2. Hỗn số',
+  q1t3: 'Quyển 1 – Tuần 3. Ôn tập các bài toán về phân số',
+  q1t4: 'Quyển 1 – Tuần 4. Luyện tập',
+  q1t5: 'Quyển 1 – Tuần 5, 6. Tỉ lệ thuận – tỉ lệ nghịch',
+  q1t7: 'Quyển 1 – Tuần 7. Hai hiệu số',
+  q1t8: 'Quyển 1 – Tuần 8. Hai tỉ số',
+  q1t9: 'Quyển 1 – Tuần 9. Đại số hóa toán có lời văn',
+});
+A5.push(
+  /* ── TUẦN 1 ── */
+  { id: 'q1t1a', tuan: 'q1t1', name: 'Tính nhanh với phân số', kp: [
+    { t: 'Các tính chất giúp tính nhanh với phân số A, B, C', h: `<div class="tag5">A + B = B + A<span class="gap5"></span>A × B = B × A</div><div class="tag5">A + B + C = A + (B + C)<span class="gap5"></span>A × B × C = A × (B × C)</div><div class="tag5">A − (B + C) = A − B − C<span class="gap5"></span>A − (B − C) = A − B + C</div><div class="tag5">A × (B + C) = A × B + A × C</div>` },
+    A5F('Mẹo: gom các phân số có tổng tròn', 'Ví dụ: {3/4} + {2/5} + {1/4} + {3/5}<br>= ({3/4} + {1/4}) + ({2/5} + {3/5}) = 1 + 1 = 2'),
+  ], qs: () => [
+    QN('Tính nhanh bằng cách gom các phân số cùng mẫu số:', '{3/4} + {2/5} + {1/4} + {3/5} = [2]', { sol: '({3/4} + {1/4}) + ({2/5} + {3/5}) = 1 + 1 = 2' }),
+    QN('Tính:', '{11/9} − {4/3} + {7/9} = [[2/3]]', { sol: '({11/9} + {7/9}) − {4/3} = 2 − {4/3} = {2/3}' }),
+    QN('Tính:', '{4/5} − {2/3} + {1/5} − {1/3} = [0]', { sol: '({4/5} + {1/5}) − ({2/3} + {1/3}) = 1 − 1 = 0' }),
+    QN('Tính nhanh:', '{75/100} + {19/25} + {21/34} + {1/4} + {6/25} + {13/34} = [3]', { hint: '{75/100} = {3/4}', sol: '({3/4} + {1/4}) + ({19/25} + {6/25}) + ({21/34} + {13/34}) = 1 + 1 + 1 = 3' }),
+    QN('Tính:', '{23/21} − ({5/6} + {2/21}) = [[1/6]]', { sol: '{23/21} − {2/21} − {5/6} = 1 − {5/6} = {1/6}' }),
+    QN('Tính:', '{16/9} − ({7/9} − {4/15}) = [[19/15]]', { sol: '{16/9} − {7/9} + {4/15} = 1 + {4/15} = {19/15}' }),
+    QN('Tính nhanh:', '{4/7} × {5/6} + {4/7} × {1/6} = [[4/7]]', { sol: '{4/7} × ({5/6} + {1/6}) = {4/7} × 1 = {4/7}' }),
+    QN('Tính nhanh:', '{8/5} × {12/17} + {12/17} × {2/5} − {12/17} = [[12/17]]', { sol: '{12/17} × ({8/5} + {2/5} − 1) = {12/17} × 1 = {12/17}' }),
+    QN('Tính nhanh:', '{15/4} × {2/7} × {4/15} × {7/2} = [1]', { sol: '({15/4} × {4/15}) × ({2/7} × {7/2}) = 1 × 1 = 1' }),
+    QN('Tính:', '{32/21} × {49/45} : {16/22} × {15/33} = [[28/27]]', { hint: 'Chia cho {16/22} là nhân với {22/16}.', sol: '{32/21} × {49/45} × {22/16} × {15/33} = 2 × {7/3} × {2/3} × {1/3} = {28/27}' }),
+  ] },
+  { id: 'q1t1b', tuan: 'q1t1', name: 'Tìm y. So sánh phân số', kp: [
+    A5F('Các cách so sánh hai phân số', '• Cùng mẫu số hoặc cùng tử số<br>• So với 1: {61/62} < 1 < {64/63}<br>• Phần bù tới 1: {19/24} thiếu {5/24}, {34/39} thiếu {5/39}. Thiếu ít hơn thì lớn hơn: {19/24} < {34/39}<br>• Phần hơn 1: {12/11} hơn {1/11}, {13/12} hơn {1/12}, nên {12/11} > {13/12}<br>• Nhân chéo: {3/5} và {4/7} có 3 × 7 = 21 > 4 × 5 = 20, nên {3/5} > {4/7}'),
+  ], qs: () => [
+    QN('Tìm y:', '({1/4} + y) × {1/2} = {2/5}    y = [[11/20]]', { sol: '{1/4} + y = {2/5} : {1/2} = {4/5}, nên y = {4/5} − {1/4} = {11/20}' }),
+    QN('Tìm y:', 'y × {2/3} − {2/3} = {9/12}    y = [[17/8]]', { sol: 'y × {2/3} = {9/12} + {2/3} = {17/12}, nên y = {17/12} : {2/3} = {17/8}' }),
+    QN('Tìm y:', 'y × {6/11} + y × {5/11} = 2025    y = [2025]', { sol: 'y × ({6/11} + {5/11}) = y × 1 = 2025' }),
+    QN('Tìm y:', 'y × {14/9} − y × {7/9} + y × {5/9} = 2    y = [[3/2]]', { sol: 'y × ({14/9} − {7/9} + {5/9}) = y × {4/3} = 2, nên y = 2 : {4/3} = {3/2}' }),
+    QN('Tìm các số tự nhiên y, biết {5/6} < {y/8} < {5/4}. Viết từ bé đến lớn:', 'y = [7];  [8];  [9]', { hint: 'Quy đồng mẫu số 24.', sol: '{20/24} < {3 × y/24} < {30/24}, nên 20 < 3 × y < 30. Vậy y là 7, 8, 9.' }),
+    QN('Tìm các số tự nhiên y, biết {2/13} < {1/y} < {3/4}. Viết từ bé đến lớn:', 'y = [2];  [3];  [4];  [5];  [6]', { sol: '{1/y} > {2/13} = {1/6,5} nên y < 6,5. Nếu y = 1 thì {1/y} = 1 > {3/4}. Vậy y là 2, 3, 4, 5, 6.' }),
+    QS('So sánh hai phân số:', ['{18/45} [=] {2/5}', '{6/19} [<] {8/23}', '{15/12} [>] {20/28}'], ['>', '<', '='], { sol: '{18/45} = {2/5}.  6 × 23 = 138 < 8 × 19 = 152.  {15/12} > 1 > {20/28}.' }),
+    QS('So sánh hai phân số:', ['{19/43} [<] {23/39}', '{2019/2020} [<] {2020/2021}', '{19/14} [<] {17/12}'], ['>', '<', '='], { sol: '{19/43} < {1/2} < {23/39}.  Phần bù: {1/2020} > {1/2021}.  Phần hơn: {5/14} < {5/12}.' }),
+    QS('So sánh A và B:', ['A = {1 + 3 + 5 + … + 99/50}     B = {2 + 4 + … + 98/49}', 'A [=] B'], ['>', '<', '='], { sol: 'Tử số của A là tổng 50 số lẻ, bằng 2 500, nên A = 50. Tử số của B là tổng 49 số chẵn, bằng 2 450, nên B = 50.' }),
+    QS('So sánh C và D:', ['C = {54 × 107 − 53/53 × 107 + 54}     D = {135 × 269 − 133/134 × 269 + 135}', 'C [<] D'], ['>', '<', '='], { sol: '54 × 107 − 53 = 53 × 107 + 54, nên C = 1. 135 × 269 − 133 = 134 × 269 + 136 lớn hơn mẫu số, nên D > 1.' }),
+  ] },
+  { id: 'q1t1c', tuan: 'q1t1', name: 'Tính thuận tiện. Toán có lời văn', qs: () => [
+    QN('Tính bằng cách thuận tiện:', '{2020 × 2018 + 9/2019 × 2020 − 2011} = [1]', { sol: '2019 × 2020 − 2011 = 2018 × 2020 + 2020 − 2011 = 2020 × 2018 + 9. Tử số bằng mẫu số.' }),
+    QN('Tính:', '(1 + {1/2}) × (1 + {1/3}) × (1 + {1/4}) × … × (1 + {1/2020}) = [[2021/2]]', { sol: '= {3/2} × {4/3} × {5/4} × … × {2021/2020}. Rút gọn liên tiếp, còn lại {2021/2}.' }),
+    QN('Tính:', '{1×3×5 + 2×6×10 + 3×9×15/3×5×12 + 6×10×24 + 9×15×36} = [[1/12]]', { sol: 'Tử số = 1×3×5 × (1 + 8 + 27). Mẫu số = 3×5×12 × (1 + 8 + 27). Kết quả là {1×3×5/3×5×12} = {1/12}.' }),
+    QN('Ngày thứ nhất cửa hàng bán {1/5} số gạo. Ngày thứ hai bán nhiều hơn ngày đầu {1/8} số gạo. Cả hai ngày bán được mấy phần số gạo?', 'Cả hai ngày: [[21/40]] số gạo', { vis: EM('🍚', 90), sol: 'Ngày thứ hai: {1/5} + {1/8} = {13/40}. Cả hai ngày: {1/5} + {13/40} = {21/40}.' }),
+    QN('Chiếc khăn hình chữ nhật dài {15/12} m, chiều rộng kém chiều dài {7/12} m. Tính chu vi và diện tích chiếc khăn.', ['Chu vi: [[23/6]] m', 'Diện tích: [[5/6]] m²'], { sol: 'Chiều rộng: {15/12} − {7/12} = {2/3} m. Chu vi: ({15/12} + {8/12}) × 2 = {23/6} m. Diện tích: {15/12} × {2/3} = {5/6} m².' }),
+    QN('Một phân số cộng với {1/2} rồi cộng tiếp {3/8} thì được {17/16}. Tìm phân số đó.', 'Phân số đó là [[3/16]]', { sol: '{17/16} − {3/8} − {1/2} = {17/16} − {6/16} − {8/16} = {3/16}' }),
+    QN('Ba mảnh vải dài tất cả {65/12} m. Mảnh 1 và mảnh 2 dài {25/6} m. Mảnh 2 và mảnh 3 dài {15/4} m. Mỗi mảnh dài bao nhiêu mét?', ['Mảnh 1: [[5/3]] m   Mảnh 2: [[5/2]] m', 'Mảnh 3: [[5/4]] m'], { sol: 'Mảnh 3: {65/12} − {25/6} = {5/4} m. Mảnh 1: {65/12} − {15/4} = {5/3} m. Mảnh 2: {25/6} − {5/3} = {5/2} m.' }),
+    QN('Tính:', 'A = ({1/2} − {1/2} : {4/3}) × ({3/4} − {5/8}) = [[1/64]]', { sol: '{1/2} : {4/3} = {3/8}. A = ({1/2} − {3/8}) × {1/8} = {1/8} × {1/8} = {1/64}' }),
+    QN('Tính:', 'B = {3/7} × {5/9} + {4/7} : {9/5} − {2/9} = [[1/3]]', { sol: '{4/7} : {9/5} = {4/7} × {5/9}. B = {5/9} × ({3/7} + {4/7}) − {2/9} = {5/9} − {2/9} = {1/3}' }),
+    QN('Tuổi bố bằng {7/6} tuổi mẹ, tuổi mẹ gấp 6 lần tuổi anh Việt, tuổi anh Việt bằng {3/2} tuổi em Nam. Cả nhà bốn người 88 tuổi. Tuổi mỗi người là:', ['Bố [42]   Mẹ [36]', 'Việt [6]   Nam [4]'], { vis: SEG([['Nam', 2], ['Việt', 3], ['Mẹ', 18], ['Bố', 21]], { sum: '88 tuổi' }), sol: 'Coi tuổi Nam là 2 phần thì Việt 3 phần, mẹ 18 phần, bố 21 phần. Tổng 44 phần là 88 tuổi, nên 1 phần là 2 tuổi.' }),
+  ] },
+  { id: 'q1t1d', tuan: 'q1t1', name: 'Tổng các phân số đặc biệt', kp: [
+    A5F('Tách một phân số thành hiệu hai phân số', '{1/2 × 3} = {1/2} − {1/3}<span class="gap5"></span>{1/3 × 4} = {1/3} − {1/4}<br>{2/1 × 3} = 1 − {1/3}<span class="gap5"></span>{2/3 × 5} = {1/3} − {1/5}<br>Cộng lại thì các số ở giữa triệt tiêu nhau, chỉ còn số đầu và số cuối.'),
+    A5F('Tổng các phân số giảm đi một nửa', '{1/2} + {1/4} + {1/8} = 1 − {1/8} = {7/8}<br>Mỗi lần cộng thêm, phần còn thiếu tới 1 lại giảm đi một nửa.'),
+  ], qs: () => [
+    QN('Tính:', 'A = {1/2} + {1/6} + {1/12} + {1/20} + {1/30} = [[5/6]]', { hint: '{1/6} = {1/2 × 3} = {1/2} − {1/3}', sol: 'A = (1 − {1/2}) + ({1/2} − {1/3}) + … + ({1/5} − {1/6}) = 1 − {1/6} = {5/6}' }),
+    QN('Tính:', ['B = {2/1×3} + {2/3×5} + {2/5×7} + … + {2/19×21}', '= [[20/21]]'], { sol: 'B = (1 − {1/3}) + ({1/3} − {1/5}) + … + ({1/19} − {1/21}) = 1 − {1/21} = {20/21}' }),
+    QN('Tính:', ['E = {1/1×3} + {1/3×5} + {1/5×7} + … + {1/19×21}', '= [[10/21]]'], { hint: 'E bằng một nửa của B = {20/21}.', sol: 'E = {1/2} × (1 − {1/21}) = {1/2} × {20/21} = {10/21}' }),
+    QN('Tính:', ['C = {3/2×5} + {4/5×9} + {5/9×14} + {6/14×20} + {7/20×27}', '= [[25/54]]'], { hint: 'Mỗi tử số bằng hiệu hai thừa số ở mẫu: 5 − 2 = 3.', sol: 'C = ({1/2} − {1/5}) + ({1/5} − {1/9}) + … + ({1/20} − {1/27}) = {1/2} − {1/27} = {25/54}' }),
+    QN('Tính:', ['D = {4/1×3} − {8/3×5} + {12/5×7} − {16/7×9} + {20/9×11}', '= [[12/11]]'], { hint: '{4/1 × 3} = 1 + {1/3},  {8/3 × 5} = {1/3} + {1/5}', sol: 'D = (1 + {1/3}) − ({1/3} + {1/5}) + ({1/5} + {1/7}) − ({1/7} + {1/9}) + ({1/9} + {1/11}) = 1 + {1/11} = {12/11}' }),
+    QN('Tính:', ['F = {1/2} + {1/4} + {1/8} + {1/16} + {1/32} + {1/64} + {1/128}', '= [[127/128]]'], { vis: VZ.bar(127, 128, '#f59e0b', 380, 30), sol: 'Phần còn thiếu tới 1 là {1/128}, nên F = 1 − {1/128} = {127/128}' }),
+    QN('Tính:', 'G = {1/3} + {1/9} + {1/27} + {1/81} + {1/243} = [[121/243]]', { sol: 'G × 3 = 1 + {1/3} + {1/9} + {1/27} + {1/81}. Lấy G × 3 trừ G: G × 2 = 1 − {1/243} = {242/243}, nên G = {121/243}' }),
+  ] },
+  { id: 'q1t1kt', tuan: 'q1t1', test: 1, name: 'Phiếu cuối tuần 1', short: 'Phiếu tuần 1', qs: () => [
+    QN('Rút gọn phân số:', '{45/105} = [[3/7!]]', { sol: 'Chia cả tử số và mẫu số cho 15.' }),
+    QN('Điền số thích hợp:', '{1/2} kg = [500] g'),
+    QN('Trong các phân số {2/5};  {13/8};  {2020/2021};  {0/12};  {9/8};  {77/77} có bao nhiêu phân số nhỏ hơn 1?', 'Có [3] phân số', { sol: '{2/5}, {2020/2021} và {0/12} nhỏ hơn 1. {77/77} = 1.' }),
+    QC('Phân số nào bằng {3/8}?', ['{6/15}', '{45/100}', '{85/153}', '{75/200}'], 3, { sol: '{75/200}: chia cả tử và mẫu cho 25 được {3/8}.' }),
+    QO('Sắp xếp các phân số theo thứ tự từ bé đến lớn:', ['{3/10}', '{1/2}', '{18/19}', '{19/20}']),
+    QN('Tìm y:', '{3/4} + (2 × y − 1) = {5/6}    y = [[13/24]]', { sol: '2 × y − 1 = {5/6} − {3/4} = {1/12}, 2 × y = {13/12}, y = {13/24}' }),
+    QN('Phân số lớn nhất có tử số và mẫu số đều là số có hai chữ số là:', '[[99/10]]', { sol: 'Tử số lớn nhất là 99, mẫu số bé nhất là 10.' }),
+    QN('Mẹ 30 tuổi, con 6 tuổi. Sau bao nhiêu năm nữa thì tuổi mẹ gấp 3 lần tuổi con?', 'Sau [6] năm', { sol: 'Mẹ luôn hơn con 24 tuổi. Khi tuổi mẹ gấp 3 thì hiệu là 2 phần, con 12 tuổi: sau 12 − 6 = 6 năm.' }),
+    QN('Có bao nhiêu phân số tối giản khác 0 có tổng của tử số và mẫu số bằng 9?', 'Có [6] phân số', { sol: '{1/8}, {2/7}, {4/5}, {5/4}, {7/2}, {8/1}. ({3/6} và {6/3} không tối giản.)' }),
+    QN('Tính:', 'M = {1/2} + {1/6} + {1/12} + {1/20} + {1/30} + {1/42} = [[6/7]]', { sol: 'M = 1 − {1/7} = {6/7}' }),
+  ] },
+
+  /* ── TUẦN 2 ── */
+  { id: 'q1t2a', tuan: 'q1t2', name: 'Hỗn số. Cộng, trừ hỗn số', kp: [
+    A5F('Hỗn số gồm phần nguyên và phần phân số nhỏ hơn 1', 'a{b/c} đọc là "a và b phần c" (b < c).<br>Phân số → hỗn số: {7/4} có 7 : 4 = 1 dư 3, nên {7/4} = 1{3/4}<br>Hỗn số → phân số: 1{3/4} = {4 × 1 + 3/4} = {7/4}'),
+    A5F('Cộng, trừ hỗn số: hai cách', 'Cách 1: đổi ra phân số rồi tính.<br>Cách 2: cộng (trừ) phần nguyên với nhau, phần phân số với nhau:<br>2{3/5} + 4{1/3} = (2 + 4) + ({3/5} + {1/3}) = 6{14/15}<br>Phần phân số của số bị trừ nhỏ hơn thì mượn 1 ở phần nguyên:<br>8{1/5} − 3{1/2} = 7{12/10} − 3{5/10} = 4{7/10}'),
+  ], qs: () => [
+    QN('Viết phân số dưới dạng hỗn số:', '{7/4} = [1][[3/4]]     {23/5} = [4][[3/5]]', { sol: '7 : 4 = 1 dư 3.  23 : 5 = 4 dư 3.' }),
+    QN('Viết hỗn số dưới dạng phân số:', '1{3/4} = [[7/4]]     3{2/5} = [[17/5]]', { sol: '1{3/4} = {4 × 1 + 3/4} = {7/4}.  3{2/5} = {5 × 3 + 2/5} = {17/5}' }),
+    QN('Tính (viết kết quả dạng hỗn số):', '3{4/9} + 1{1/6} = [4][[11/18]]', { sol: '(3 + 1) + ({8/18} + {3/18}) = 4{11/18}' }),
+    QN('Tính (viết kết quả dạng hỗn số):', '7{1/8} − 5{3/4} = [1][[3/8]]', { sol: '7{1/8} = 6{9/8}.  6{9/8} − 5{6/8} = 1{3/8}' }),
+    QN('Tính (viết kết quả dạng hỗn số):', '5 − 2{6/7} = [2][[1/7]]', { sol: '5 = 4{7/7}.  4{7/7} − 2{6/7} = 2{1/7}' }),
+    QN('Tính (viết kết quả dạng hỗn số):', '2{2/3} − 1{1/7} = [1][[11/21]]', { sol: '(2 − 1) + ({2/3} − {1/7}) = 1 + {11/21} = 1{11/21}' }),
+    QN('Tính (viết kết quả dạng hỗn số):', '3{2/5} + 4{3/7} = [7][[29/35]]', { sol: '(3 + 4) + ({14/35} + {15/35}) = 7{29/35}' }),
+    QN('Tính (viết kết quả dạng hỗn số):', '7{3/8} − 5{1/4} = [2][[1/8]]', { sol: '(7 − 5) + ({3/8} − {2/8}) = 2{1/8}' }),
+    QN('Tính nhanh (viết kết quả dạng hỗn số):', '10{2/9} + 2{3/5} − 6{2/9} = [6][[3/5]]', { sol: '(10{2/9} − 6{2/9}) + 2{3/5} = 4 + 2{3/5} = 6{3/5}' }),
+    QN('Tính nhanh:', '8{2/7} − (3{4/9} + 4{2/7}) = [[5/9]]', { sol: '(8{2/7} − 4{2/7}) − 3{4/9} = 4 − 3{4/9} = {5/9}' }),
+  ] },
+  { id: 'q1t2b', tuan: 'q1t2', name: 'Nhân, chia hỗn số', kp: [
+    A5F('Nhân, chia hỗn số: đổi ra phân số rồi tính', '5{1/2} × 3{3/4} = {11/2} × {15/4} = {165/8}<br>6{1/3} : 4{2/9} = {19/3} : {38/9} = {19/3} × {9/38} = {3/2}'),
+  ], qs: () => [
+    QN('Tính:', '3{5/9} × 1{1/8} = [4]', { sol: '{32/9} × {9/8} = 4' }),
+    QN('Tính (viết kết quả dạng hỗn số):', '2 × 4{1/3} = [8][[2/3]]', { sol: '2 × {13/3} = {26/3} = 8{2/3}' }),
+    QN('Tính:', '2{3/4} : 5{2/3} = [[33/68]]', { sol: '{11/4} : {17/3} = {11/4} × {3/17} = {33/68}' }),
+    QN('Tính (viết kết quả dạng hỗn số):', '3{4/9} × 2{4/5} = [9][[29/45]]', { sol: '{31/9} × {14/5} = {434/45} = 9{29/45}' }),
+    QN('Tính (viết kết quả dạng hỗn số):', '7{2/3} : 2{1/4} = [3][[11/27]]', { sol: '{23/3} × {4/9} = {92/27} = 3{11/27}' }),
+    QN('Tính (viết kết quả dạng hỗn số):', '4{2/3} + 2{3/4} × 7{8/11} = [25][[11/12]]', { hint: 'Làm phép nhân trước.', sol: '{11/4} × {85/11} = {85/4}.  {14/3} + {85/4} = {311/12} = 25{11/12}' }),
+    QN('Tính (viết kết quả dạng hỗn số):', '5{1/8} − 1{3/4} : 2{1/5} = [4][[29/88]]', { hint: 'Làm phép chia trước.', sol: '{7/4} : {11/5} = {35/44}.  {41/8} − {35/44} = {451/88} − {70/88} = {381/88} = 4{29/88}' }),
+    QN('Tính nhanh:', '3{2/5} × 6{1/4} + 3{2/5} × 3{3/4} = [34]', { sol: '3{2/5} × (6{1/4} + 3{3/4}) = 3{2/5} × 10 = 34' }),
+    QN('Tính nhanh (viết kết quả dạng hỗn số):', '3{1/9} × 12{5/7} − 9{5/7} × 3{1/9} = [9][[1/3]]', { sol: '3{1/9} × (12{5/7} − 9{5/7}) = {28/9} × 3 = {28/3} = 9{1/3}' }),
+  ] },
+  { id: 'q1t2c', tuan: 'q1t2', name: 'Tìm x. Toán có lời văn với hỗn số', qs: () => [
+    QN('Tìm x (viết dạng hỗn số):', 'x + {2/3} = 2{1/2}    x = [1][[5/6]]', { sol: 'x = {5/2} − {2/3} = {11/6} = 1{5/6}' }),
+    QN('Tìm x:', '3{4/5} − x = {18/5}    x = [[1/5]]', { sol: 'x = {19/5} − {18/5} = {1/5}' }),
+    QN('Tìm x (viết dạng hỗn số):', 'x : 3{1/15} − {3/4} = 2{1/4}    x = [9][[1/5]]', { sol: 'x : 3{1/15} = 2{1/4} + {3/4} = 3.  x = 3 × {46/15} = {46/5} = 9{1/5}' }),
+    QN('Tìm x (viết dạng hỗn số):', 'x × 3{2/3} − 1{2/3} = 2{1/3}    x = [1][[1/11]]', { sol: 'x × {11/3} = 2{1/3} + 1{2/3} = 4.  x = 4 : {11/3} = {12/11} = 1{1/11}' }),
+    QN('Pha 3{1/2} lít si-rô nho với 6{3/4} lít nước lọc, rồi rót đều vào các cốc, mỗi cốc {1/4} lít. Rót được bao nhiêu cốc?', 'Rót được [41] cốc', { vis: EM('🥤', 90), sol: 'Nước nho: 3{1/2} + 6{3/4} = 10{1/4} = {41/4} lít.  {41/4} : {1/4} = 41 cốc.' }),
+    QN('Sợi dây dài 16 m. Cắt ra 8 đoạn bằng nhau, mỗi đoạn 1{1/5} m. Phần còn lại cắt thành 4 đoạn bằng nhau. Mỗi đoạn cắt lần sau dài bao nhiêu mét?', 'Mỗi đoạn dài [1][[3/5]] m', { sol: '8 đoạn đầu: 8 × {6/5} = {48/5} m. Còn lại: 16 − {48/5} = {32/5} m. Mỗi đoạn: {32/5} : 4 = {8/5} = 1{3/5} m.' }),
+    QN('Tính:', 'A = 1{1/2} × 1{1/3} × 1{1/4} × … × 1{1/2020} × 1{1/2021} = [1011]', { sol: 'A = {3/2} × {4/3} × {5/4} × … × {2022/2021} = {2022/2} = 1011' }),
+    QN('Tính (viết dạng hỗn số):', ['B = 1{1/2} + 1{1/6} + 1{1/12} + 1{1/20} + … + 1{1/380} + 1{1/420}', '= [20][[20/21]]'], { hint: '{1/420} = {1/20 × 21}: có 20 hỗn số.', sol: 'Phần nguyên: 20 × 1 = 20. Phần phân số: {1/1×2} + {1/2×3} + … + {1/20×21} = 1 − {1/21} = {20/21}. B = 20{20/21}' }),
+    QN('Tính (viết dạng hỗn số):', ['C = 1{6/8} × 1{6/18} × 1{6/30} × 1{6/44} × … × 1{6/10700}', '= [6][[65/107]]'], { hint: '8 = 1 × 8,  18 = 2 × 9,  30 = 3 × 10, …, 10700 = 100 × 107', sol: '1 + {6/k × (k + 7)} = {(k + 1) × (k + 6)/k × (k + 7)}. Nhân từ k = 1 đến 100, rút gọn còn {101/1} × {7/107} = {707/107} = 6{65/107}' }),
+    QN('Tính:', 'B = (2 + 4 + 6 + … + 2020) − (1 + 3 + 5 + … + 2019) = [1010]', { sol: 'Mỗi nhóm có 1010 số. Ghép (2 − 1) + (4 − 3) + … + (2020 − 2019), mỗi cặp bằng 1, nên B = 1010.' }),
+    QN('Hội chợ sách 3 ngày. Ngày 1 bán {1/5} số sách và 16 quyển. Ngày 2 bán {3/10} số sách còn lại và 20 quyển. Ngày 3 bán {3/4} số sách còn lại và 30 quyển cuối cùng. Cả ba ngày bán bao nhiêu quyển?', 'Bán được [270] quyển', { vis: EM('📚', 90), hint: 'Tính ngược từ ngày thứ ba.', sol: 'Ngày 3: 30 quyển là {1/4} số còn lại, nên trước ngày 3 còn 120 quyển. Ngày 2: {7/10} số còn lại là 120 + 20 = 140, nên trước ngày 2 còn 200 quyển. Ngày 1: {4/5} số sách là 200 + 16 = 216, nên có 270 quyển.' }),
+  ] },
+  { id: 'q1t2kt', tuan: 'q1t2', test: 1, name: 'Phiếu cuối tuần 2', short: 'Phiếu tuần 2', qs: () => [
+    QN('Chuyển hỗn số thành phân số:', '6{6/7} = [[48/7]]'),
+    QN('Tính:', '3{4/7} + 2{3/7} = [6]'),
+    QN('Tìm y:', 'y − {1/2} = 2{1/4} × 1{1/9}    y = [3]', { sol: '2{1/4} × 1{1/9} = {9/4} × {10/9} = {5/2}. y = {5/2} + {1/2} = 3' }),
+    QS('So sánh:', ['A = 5{1/2} − 4{3/4}     B = 5{1/2} : 5{3/4}', 'A [<] B'], ['>', '<', '='], { sol: 'A = {3/4}, B = {11/2} × {4/23} = {22/23}. {3/4} < {22/23}' }),
+    QC('Số lớn nhất trong các số {5/3};  1{3/4};  2{6/7};  {19/2} là:', ['{5/3}', '1{3/4}', '2{6/7}', '{19/2}'], 3, { sol: '{19/2} = 9{1/2} là lớn nhất.' }),
+    QN('Tìm y:', '{y − 1/12} = {3/4}    y = [10]', { sol: '{3/4} = {9/12}, nên y − 1 = 9, y = 10' }),
+    QN('Hùng có 120 viên bi đỏ, xanh và vàng. Bi đỏ chiếm {3/10} tổng số bi, bi xanh gấp đôi bi đỏ. Có bao nhiêu viên bi vàng?', 'Bi vàng: [12] viên', { sol: 'Bi đỏ: 36 viên. Bi xanh: 72 viên. Bi vàng: 120 − 36 − 72 = 12 viên.' }),
+    QN('Tính:', 'A = 1{2/3} × 1{2/5} × 1{2/7} × 1{2/9} × … × 1{2/2017} = [673]', { sol: '{5/3} × {7/5} × {9/7} × … × {2019/2017} = {2019/3} = 673' }),
+    QN('Hai phân số có hiệu là 1{1/6}. Biết {2/3} phân số bé bằng {1/2} phân số lớn. Tìm hai phân số đó.', 'Phân số bé: [[7/2]]     Phân số lớn: [[14/3]]', { sol: 'Phân số lớn bằng {4/3} phân số bé, hiệu là {1/3} phân số bé = {7/6}. Phân số bé: {7/2}, phân số lớn: {14/3}.' }),
+    QN('Tìm x:', ['{x/2×5} + {x/5×8} + {x/8×11} + {x/11×14} + … + {x/32×35} = {33/70}', 'x = [3]'], { sol: 'Tổng = x × {1/3} × ({1/2} − {1/35}) = x × {1/3} × {33/70}. Nên x × {1/3} = 1, x = 3.' }),
+  ] },
+
+  /* ── TUẦN 3 ── */
+  { id: 'q1t3a', tuan: 'q1t3', name: 'Tìm giá trị phân số của một số', kp: [
+    A5F('Muốn tìm {m/n} của số a, ta tính a × {m/n}', 'Vườn rộng 1 200 m², trồng bưởi {1/4} diện tích, trồng ổi {1/6} diện tích, còn lại trồng rau.<br>Cách 1: bưởi 1 200 × {1/4} = 300 m², ổi 1 200 × {1/6} = 200 m², rau 1 200 − 300 − 200 = 700 m².<br>Cách 2: rau chiếm 1 − {1/4} − {1/6} = {7/12} vườn, rau là 1 200 × {7/12} = 700 m².'),
+  ], qs: () => [
+    QN('Mẹ mua 30 quyển vở cho hai chị em. Chị dùng hết {1/3} số vở, em dùng hết {1/5} số vở. Còn lại bao nhiêu quyển?', 'Còn lại [14] quyển', { vis: EM('📒', 90), sol: 'Chị dùng 30 × {1/3} = 10 quyển, em dùng 30 × {1/5} = 6 quyển. Còn 30 − 10 − 6 = 14 quyển.' }),
+    QN('Ô tô đi 160 km trong 3 giờ. Giờ đầu đi {1/4} quãng đường. Giờ thứ hai đi {1/3} quãng đường còn lại. Giờ thứ ba đi bao nhiêu ki-lô-mét?', 'Giờ thứ ba: [80] km', { vis: EM('🚗', 90), sol: 'Giờ đầu: 160 × {1/4} = 40 km, còn 120 km. Giờ hai: 120 × {1/3} = 40 km. Giờ ba: 120 − 40 = 80 km.' }),
+    QN('Hình chữ nhật dài {3/5} m, chiều rộng bằng {3/4} chiều dài. Tính chu vi và diện tích.', ['Chu vi: [[21/10]] m', 'Diện tích: [[27/100]] m²'], { sol: 'Chiều rộng: {3/5} × {3/4} = {9/20} m. Chu vi: ({3/5} + {9/20}) × 2 = {21/10} m. Diện tích: {3/5} × {9/20} = {27/100} m².' }),
+    QN('Một số lớn hơn {3/5} của 2020 là 105 đơn vị. Hỏi {4/3} số đó nhỏ hơn 2021 bao nhiêu đơn vị?', ['Số đó là [1317]', '{4/3} số đó nhỏ hơn 2021 là [265] đơn vị'], { sol: '2020 × {3/5} = 1212. Số đó: 1212 + 105 = 1317. 1317 × {4/3} = 1756. 2021 − 1756 = 265.' }),
+    QN('Trường có 1 612 học sinh. Khối 5 bằng {2/13} số học sinh cả trường, trong đó học sinh nữ chiếm {3/8} cả khối. Khối 5 có:', 'Nữ: [93] bạn     Nam: [155] bạn', { vis: EM('🏫', 90), sol: 'Khối 5: 1 612 × {2/13} = 248 bạn. Nữ: 248 × {3/8} = 93 bạn. Nam: 248 − 93 = 155 bạn.' }),
+    QN('Tháng 3 một công nhân làm được 260 sản phẩm. Tháng 4 làm tăng thêm {1/4} số sản phẩm của tháng 3. Tháng 5 tăng thêm {1/5} số sản phẩm của tháng 4. Cả ba tháng làm được:', '[975] sản phẩm', { sol: 'Tháng 4: 260 + 260 × {1/4} = 325. Tháng 5: 325 + 325 × {1/5} = 390. Cả ba tháng: 260 + 325 + 390 = 975.' }),
+    QN('Lô đất rộng 540 m². Xây nhà {1/2} diện tích, làm vườn {1/3} diện tích, còn lại làm sân. Diện tích sân là:', '[90] m²', { sol: 'Sân chiếm 1 − {1/2} − {1/3} = {1/6} lô đất: 540 × {1/6} = 90 m².' }),  ] },
+  { id: 'q1t3b', tuan: 'q1t3', name: 'Tìm một số khi biết giá trị phân số của số đó', kp: [
+    A5F('Biết {m/n} của một số bằng a, số đó là a : {m/n}', 'Vườn trồng bưởi {1/4} diện tích, ổi {1/6} diện tích, còn lại 700 m² trồng rau.<br>Rau chiếm 1 − {1/4} − {1/6} = {7/12} vườn.<br>Diện tích vườn: 700 : {7/12} = 1 200 m².'),
+  ], qs: () => [
+    QN('Biết {3/5} quả dưa nặng 2{2/5} kg. Cả quả dưa nặng bao nhiêu ki-lô-gam?', 'Quả dưa nặng [4] kg', { vis: EM('🍉', 90), sol: '2{2/5} : {3/5} = {12/5} × {5/3} = 4 kg' }),
+    QN('Thùng dầu lấy đi 24 lít thì số dầu còn lại bằng {3/5} số dầu ban đầu. Lúc đầu thùng có bao nhiêu lít?', 'Lúc đầu: [60] lít', { sol: '24 lít ứng với 1 − {3/5} = {2/5} thùng. Lúc đầu: 24 : {2/5} = 60 lít.' }),
+    QN('Hộp kẹo có {1/2} số kẹo là sô-cô-la, {1/3} số kẹo là kẹo sữa, còn lại 24 cái kẹo dẻo. Cả hộp có bao nhiêu cái kẹo?', 'Cả hộp: [144] cái', { vis: EM('🍬', 90), sol: 'Kẹo dẻo chiếm 1 − {1/2} − {1/3} = {1/6} hộp. Cả hộp: 24 : {1/6} = 144 cái.' }),
+    QN('Tiệm may dùng {2/5} tấm vải vào buổi sáng, {3/8} tấm vải vào buổi chiều, còn lại 18 m. Tấm vải dài bao nhiêu mét?', 'Tấm vải dài [80] m', { sol: 'Còn lại 1 − {2/5} − {3/8} = {9/40} tấm vải, ứng với 18 m. Tấm vải: 18 : {9/40} = 80 m.' }),
+    QN('Vườn có cam, quýt và bưởi. Cam chiếm {3/5} số cây, quýt bằng {1/2} số cây cam, còn lại 3 cây bưởi. Cả vườn có bao nhiêu cây?', 'Cả vườn: [30] cây', { vis: EM('🍊', 90), sol: 'Quýt: {3/5} × {1/2} = {3/10} số cây. Bưởi: 1 − {3/5} − {3/10} = {1/10} số cây = 3 cây. Cả vườn: 30 cây.' }),
+  ] },
+  { id: 'q1t3c', tuan: 'q1t3', name: 'Tỉ số của hai số', kp: [
+    A5F('Bài toán tổng – tỉ, hiệu – tỉ', 'Vẽ sơ đồ: số bé 3 phần, số lớn 5 phần.<br>Biết tổng: một phần = tổng : (3 + 5).<br>Biết hiệu: một phần = hiệu : (5 − 3).'),
+  ], qs: () => [
+    QN('Hai số có trung bình cộng là 64, số bé bằng {3/5} số lớn. Tìm hai số.', 'Số bé: [48]     Số lớn: [80]', { vis: SEG([['Số bé', 3], ['Số lớn', 5]], { sum: '128' }), sol: 'Tổng hai số: 64 × 2 = 128. Một phần: 128 : 8 = 16.' }),
+    QN('Tìm phân số bằng {11/14}, biết mẫu số hơn tử số 2019.', 'Phân số đó là [[7403/9422]]', { sol: 'Mẫu số hơn tử số 14 − 11 = 3 phần = 2019, một phần là 673. Tử số: 11 × 673 = 7403. Mẫu số: 14 × 673 = 9422.' }),
+    QN('Hai tổ có 48 công nhân. Chuyển {1/4} số người tổ một sang tổ hai thì hai tổ bằng nhau. Mỗi tổ có bao nhiêu người?', 'Tổ một: [32] người     Tổ hai: [16] người', { sol: 'Sau khi chuyển, tổ một còn {3/4} số người, bằng tổ hai cộng {1/4}. Nên tổ hai bằng {2/4} = {1/2} tổ một. Tổ một: 48 : 3 × 2 = 32 người.' }),
+    QN('Ba ngày bán 1 435 lít dầu. Ngày thứ nhất bán gấp đôi ngày thứ hai, ngày thứ hai bằng {1/4} ngày thứ ba. Mỗi ngày bán:', 'Ngày 1: [410] l     Ngày 2: [205] l     Ngày 3: [820] l', { vis: SEG([['Ngày 1', 2], ['Ngày 2', 1], ['Ngày 3', 4]], { sum: '1 435 l' }), sol: 'Coi ngày 2 là 1 phần: ngày 1 là 2 phần, ngày 3 là 4 phần. Một phần: 1 435 : 7 = 205 lít.' }),
+    QN('Hiệu hai số bằng 705, tổng hai số bằng 5 lần số bé. Tìm hai số.', 'Số bé: [235]     Số lớn: [940]', { vis: SEG([['Số bé', 1], ['Số lớn', 4]], { diff: '705' }), sol: 'Tổng bằng 5 lần số bé nên số lớn bằng 4 lần số bé. Hiệu là 4 − 1 = 3 phần = 705, một phần là 235. Số lớn: 235 × 4 = 940.' }),
+    QN('Dũng có số bi bằng {1/2} tổng số bi của ba bạn còn lại. Hùng có số bi bằng {1/5} tổng số bi của ba bạn còn lại. Văn có số bi gấp 3 Nam. Dũng hơn Hùng 20 viên. Mỗi bạn có:', ['Dũng [40]   Hùng [20]', 'Nam [15]   Văn [45]'], { hint: 'Dũng có {1/3} tổng số bi, Hùng có {1/6} tổng số bi.', sol: 'Dũng hơn Hùng {1/3} − {1/6} = {1/6} tổng số bi = 20 viên, nên tổng là 120 viên. Dũng 40, Hùng 20, Nam và Văn có 60 viên: Nam 15, Văn 45.' }),
+    QN('Ngăn trên hơn ngăn dưới 4 quyển sách. Chuyển 8 quyển từ ngăn trên xuống ngăn dưới thì ngăn trên bằng {7/11} ngăn dưới. Lúc đầu mỗi ngăn có:', 'Ngăn trên: [29] quyển     Ngăn dưới: [25] quyển', { vis: EM('📚', 90), sol: 'Sau khi chuyển, ngăn dưới hơn ngăn trên 16 − 4 = 12 quyển = 11 − 7 = 4 phần, một phần 3 quyển. Lúc đó ngăn trên 21, ngăn dưới 33. Lúc đầu: trên 29, dưới 25.' }),
+  ] },
+  { id: 'q1t3kt', tuan: 'q1t3', test: 1, name: 'Phiếu cuối tuần 3', short: 'Phiếu tuần 3', qs: () => [
+    QN('{5/8} của 4 800 là:', '[3 000]'),
+    QN('Điền số thích hợp:', '4{3/4} km = [4 750] m'),
+    QN('Tính (viết kết quả dạng hỗn số):', '3{1/2} + 2{2/5} : 1{1/3} = [5][[3/10]]', { sol: '2{2/5} : 1{1/3} = {12/5} × {3/4} = {9/5}. {7/2} + {9/5} = {53/10} = 5{3/10}' }),
+    QN('Mua 5 kg gạo hết 60 000 đồng. Mua 8 kg gạo cùng loại hết bao nhiêu tiền?', '[96 000] đồng', { sol: '1 kg: 12 000 đồng. 8 kg: 96 000 đồng.' }),
+    QN('Sợi dây dài 4{1/5} m, cắt đi {2/3} chiều dài. Sợi dây còn lại dài (viết dạng hỗn số):', '[1][[2/5]] m', { sol: 'Còn {1/3} sợi dây: {21/5} × {1/3} = {7/5} = 1{2/5} m' }),
+    QN('Hình bình hành có cạnh đáy 35 cm, chiều cao bằng {3/5} cạnh đáy. Diện tích hình bình hành là:', '[735] cm²', { sol: 'Chiều cao: 35 × {3/5} = 21 cm. Diện tích: 35 × 21 = 735 cm².' }),
+    QN('Buổi sáng bán {3/5} số cam, buổi chiều bán {3/4} số cam còn lại, còn 12 kg chưa bán. Lúc đầu có:', '[120] kg cam', { sol: 'Sau buổi sáng còn {2/5} số cam. Sau buổi chiều còn {1/4} × {2/5} = {1/10} số cam = 12 kg. Lúc đầu: 120 kg.' }),
+    QN('Tính:', '1 + 2 − 3 + 4 − 5 + … + 100 − 101 + 102 = [53]', { sol: '1 + (2 − 3) + (4 − 5) + … + (100 − 101) + 102 = 1 − 50 + 102 = 53' }),
+    QN('Số tự nhiên nhỏ nhất có tổng các chữ số bằng 35 là:', '[8999]', { sol: 'Cần ít chữ số nhất: 35 = 8 + 9 + 9 + 9. Chữ số nhỏ đứng đầu: 8999.' }),
+    QN('Rút gọn phân số:', '{2019 × 2021 − 1/2018 × 2021 + 2020} = [1]', { sol: '2019 × 2021 − 1 = 2018 × 2021 + 2021 − 1 = 2018 × 2021 + 2020' }),
+  ] },
+
+  /* ── TUẦN 4 ── */
+  { id: 'q1t4a', tuan: 'q1t4', name: 'Tỉ lệ bản đồ. Phân số của một số', qs: () => [
+    QN('Trên bản đồ tỉ lệ 1 : 500, mảnh đất hình vuông có chu vi 36 cm. Diện tích thật của mảnh đất là:', ['Cạnh thật: [45] m', 'Diện tích: [2025] m²'], { vis: EM('🗺️', 90), sol: 'Cạnh trên bản đồ: 36 : 4 = 9 cm. Cạnh thật: 9 × 500 = 4 500 cm = 45 m. Diện tích: 45 × 45 = 2 025 m².' }),
+    QN('Khu công nghiệp hình chữ nhật có chu vi 64 km, chiều dài gấp 3 lần chiều rộng. Trên bản đồ tỉ lệ 1 : 50 000, khu đó có diện tích là:', ['Trên bản đồ: dài [48] cm, rộng [16] cm', 'Diện tích: [768] cm²'], { hint: '1 km = 100 000 cm', sol: 'Nửa chu vi 32 km: rộng 8 km, dài 24 km. Trên bản đồ: 800 000 : 50 000 = 16 cm, 2 400 000 : 50 000 = 48 cm. Diện tích: 48 × 16 = 768 cm².' }),
+    QN('Trường có 1 200 học sinh: giỏi chiếm {5/8}, khá chiếm {1/3}, còn lại là trung bình. Số học sinh trung bình là:', '[50] học sinh', { sol: 'Giỏi: 750. Khá: 400. Trung bình: 1 200 − 750 − 400 = 50.' }),
+    QN('Khối 5 có 240 học sinh đi lao động: {1/4} quét sân, {1/3} trồng cây, {1/5} xếp bàn ghế, còn lại tưới cây. Số bạn tưới cây là:', '[52] bạn', { vis: EM('🌱', 90), sol: 'Tưới cây chiếm 1 − {1/4} − {1/3} − {1/5} = {13/60} khối: 240 × {13/60} = 52 bạn.' }),
+    QN('Huy có 45 viên bi xanh, đỏ, vàng. Bi xanh chiếm {1/3} tổng số bi, bi đỏ bằng {2/3} số bi xanh. Số bi vàng là:', '[20] viên', { sol: 'Xanh: 15. Đỏ: 15 × {2/3} = 10. Vàng: 45 − 15 − 10 = 20.' }),
+    QN('An góp {1/4} tiền mua sách, Bình góp {1/8}, Chi góp nhiều hơn Bình 60 000 đồng thì vừa đủ. Cuốn sách giá:', '[120 000] đồng', { vis: EM('📕', 90), sol: 'Chi góp 1 − {1/4} − {1/8} = {5/8} số tiền. Chi hơn Bình {5/8} − {1/8} = {1/2} số tiền = 60 000 đồng. Cuốn sách: 120 000 đồng.' }),
+    QN('Kho A có số gạo bằng {1/2} tổng hai kho B và C. Kho B bằng {1/3} tổng hai kho C và A. Kho C có 500 tấn. Cả ba kho có:', '[1200] tấn gạo', { hint: 'Kho A bằng {1/3} tổng ba kho, kho B bằng {1/4} tổng ba kho.', sol: 'Kho C chiếm 1 − {1/3} − {1/4} = {5/12} tổng = 500 tấn. Tổng: 500 : {5/12} = 1 200 tấn.' }),
+    QN('Bình chứa {1/3} lượng nước thì nặng 400 g, chứa {1/2} lượng nước thì nặng 500 g. Vỏ bình nặng:', '[200] g', { vis: EM('🫙', 90), sol: '{1/2} − {1/3} = {1/6} lượng nước nặng 100 g, nên {1/3} lượng nước nặng 200 g. Vỏ bình: 400 − 200 = 200 g.' }),  ] },
+  { id: 'q1t4b', tuan: 'q1t4', name: 'Tính ngược từ cuối', kp: [
+    A5F('Biết phần còn lại cuối cùng, ta tính ngược lên', 'Bán {1/2} số dừa rồi còn 30 quả, nên trước đó có 30 : {1/2} = 60 quả.<br>Bán {1/2} số gạo và thêm {1/2} kg, còn 7 kg: trước đó có (7 + {1/2}) × 2 = 15 kg.'),
+  ], qs: () => [
+    QN('Bán 63 kg gạo trong 4 lần. Lần 1 bán {1/2} số gạo và {1/2} kg. Lần 2 bán {1/2} số còn lại và {1/2} kg. Lần 3 bán {1/2} số còn lại và {1/2} kg. Lần 4 bán bao nhiêu ki-lô-gam?', 'Lần 4: [7] kg', { sol: 'Sau lần 1 còn 63 : 2 − {1/2} = 31 kg. Sau lần 2 còn 15 kg. Sau lần 3 còn 7 kg, lần 4 bán nốt 7 kg.' }),
+    QN('Lần đầu bán {1/4} số dừa, lần hai bán {1/2} số dừa còn lại thì còn 150 quả. Ban đầu có bao nhiêu quả?', 'Ban đầu: [400] quả', { vis: EM('🥥', 90), sol: 'Sau lần đầu còn {3/4}. Sau lần hai còn {1/2} × {3/4} = {3/8} số dừa = 150 quả. Ban đầu: 400 quả.' }),
+    QN('Ngày 1 bán {2/5} số gạo, ngày 2 bán {1/3} số gạo và 16 kg, ngày 3 bán 40 kg thì hết. Lúc đầu có:', '[210] kg gạo', { sol: 'Hai ngày đầu bán {2/5} + {1/3} = {11/15} số gạo và 16 kg. Còn {4/15} số gạo = 16 + 40 = 56 kg. Lúc đầu: 56 : {4/15} = 210 kg.' }),
+    QN('Ngày 1 bán {3/5} số xe đạp, ngày 2 bán {2/7} số xe còn lại, ngày 3 bán nốt 40 chiếc. Cửa hàng đã bán:', '[140] chiếc xe', { vis: EM('🚲', 90), sol: 'Sau ngày 1 còn {2/5}. Ngày 3 bán {5/7} × {2/5} = {2/7} số xe = 40 chiếc. Tổng: 140 chiếc.' }),
+    QN('Hai kho thóc bằng nhau. Lấy ở kho một {2/5} số thóc, kho hai {3/7} số thóc thì kho hai còn ít hơn kho một 12 tấn. Mỗi kho lúc đầu có:', '[420] tấn', { sol: 'Kho một còn {3/5}, kho hai còn {4/7}. {3/5} − {4/7} = {1/35} số thóc mỗi kho = 12 tấn. Mỗi kho: 12 × 35 = 420 tấn.' }),
+    QN('An lấy {1/3} gói kẹo và 5 cái. Bình lấy {2/5} số kẹo còn lại và 2 cái. Chi lấy 7 cái thì hết. An lấy bao nhiêu cái kẹo?', 'An lấy [15] cái', { vis: EM('🍬', 90), sol: 'Sau An còn R: {3/5} R − 2 = 7, nên R = 15. Gói kẹo N: {2/3} N − 5 = 15, nên N = 30. An lấy 10 + 5 = 15 cái.' }),
+    QN('Hai bao đường. Chuyển {1/3} bao một sang bao hai, rồi chuyển {1/5} số đường bao hai đang có sang bao một thì mỗi bao có 24 kg. Lúc đầu:', 'Bao một: [27] kg     Bao hai: [21] kg', { sol: 'Trước lần chuyển thứ hai, bao hai có 24 : {4/5} = 30 kg, bao một có 18 kg. Lúc đầu bao một: 18 : {2/3} = 27 kg, bao hai: 48 − 27 = 21 kg.' }),
+    QN('Tìm y:', 'y + {1/2} + {1/4} + {1/8} + {1/16} + {1/32} + {1/64} = 1    y = [[1/64]]', { sol: '{1/2} + {1/4} + … + {1/64} = 1 − {1/64}, nên y = {1/64}' }),
+    QN('Tìm một phân số, biết nếu chia mẫu số cho 4 và giữ nguyên tử số thì được phân số mới lớn hơn phân số ban đầu {9/8}.', 'Phân số đó là [[3/8]]', { sol: 'Chia mẫu số cho 4 thì phân số gấp 4 lần. Phân số mới hơn phân số cũ 3 lần phân số cũ = {9/8}, nên phân số cũ là {3/8}.' }),
+  ] },
+  { id: 'q1t4kt', tuan: 'q1t4', test: 1, name: 'Phiếu cuối tuần 4', short: 'Phiếu tuần 4', qs: () => [
+    QN('Chuyển hỗn số thành phân số:', '2{5/8} = [[21/8]]'),
+    QN('Tính:', 'A = {3/5} × {4/7} × 1{1/2} = [[18/35]]'),
+    QN('Tìm y:', 'y × 1{3/7} = 2{1/4} : 3{3/5}    y = [[7/16]]', { sol: '2{1/4} : 3{3/5} = {9/4} × {5/18} = {5/8}. y = {5/8} : {10/7} = {7/16}' }),
+    QN('Tìm y:', '(3 × y − 1) × ({1/2} + {1/4} + {1/8} + {1/16}) = {15/13}    y = [[29/39]]', { sol: 'Tổng trong ngoặc là {15/16}. 3 × y − 1 = {16/13}, 3 × y = {29/13}, y = {29/39}' }),
+    QN('Mẹ hơn con 24 tuổi. 5 năm sau tổng tuổi hai mẹ con là 52. Hiện nay:', 'Mẹ [33] tuổi     Con [9] tuổi', { sol: 'Tổng hiện nay: 52 − 10 = 42. Con: (42 − 24) : 2 = 9. Mẹ: 33.' }),
+    QN('Vườn hoa chữ nhật chu vi 160 m, chiều rộng bằng {2/3} chiều dài, {1/24} diện tích làm lối đi. Diện tích trồng hoa là:', '[1472] m²', { vis: EM('🌷', 90), sol: 'Nửa chu vi 80 m: rộng 32 m, dài 48 m. Diện tích: 1 536 m². Lối đi: 64 m². Trồng hoa: 1 472 m².' }),
+    QN('Ngày 1 Linh đọc {1/3} số trang, ngày 2 đọc {3/5} số trang còn lại, ngày 3 đọc 24 trang thì hết. Cuốn sách có:', '[90] trang', { sol: 'Ngày 3 đọc {2/5} × {2/3} = {4/15} cuốn sách = 24 trang. Cả cuốn: 90 trang.' }),
+    QN('Tổng số thứ nhất và thứ hai là {11/15}, tổng số thứ hai và thứ ba là {13/12}, tổng số thứ nhất và thứ ba là {23/20}. Ba số đó là:', 'Số thứ nhất [[2/5]]   Số thứ hai [[1/3]]   Số thứ ba [[3/4]]', { sol: 'Tổng ba số: ({11/15} + {13/12} + {23/20}) : 2 = {89/60}. Trừ từng tổng hai số để tìm số còn lại.' }),
+    QN('Hai thùng có 357 lít dầu. Rót 25 lít từ thùng lớn sang thùng bé thì thùng bé bằng {3/4} thùng lớn. Lúc đầu thùng bé có:', '[128] lít', { sol: 'Sau khi rót: thùng bé 357 : 7 × 3 = 153 lít. Lúc đầu: 153 − 25 = 128 lít.' }),
+    QN('Tính:', 'B = (1 − {1/2}) × (1 − {1/3}) × (1 − {1/4}) × … × (1 − {1/100}) = [[1/100]]', { sol: '{1/2} × {2/3} × {3/4} × … × {99/100} = {1/100}' }),
+  ] },
+
+  /* ── TUẦN 5, 6 ── */
+  { id: 'q1t5a', tuan: 'q1t5', name: 'Bài toán tỉ lệ thuận', kp: [
+    A5F('Tỉ lệ thuận: đại lượng này gấp lên bao nhiêu lần thì đại lượng kia cũng gấp lên bấy nhiêu lần', 'Cứ 5 bạn trồng được 20 cây. 45 bạn trồng được bao nhiêu cây?<br>Rút về đơn vị: 1 bạn trồng 20 : 5 = 4 cây, 45 bạn trồng 4 × 45 = 180 cây.<br>Tìm tỉ số: 45 bạn gấp 5 bạn 45 : 5 = 9 lần, nên trồng 20 × 9 = 180 cây.'),
+  ], qs: () => [
+    QN('Xe máy đi 2 giờ được 110 km. Đi 4 giờ được bao nhiêu ki-lô-mét? (mỗi giờ đi như nhau)', '[220] km', { vis: EM('🛵', 90), sol: '4 giờ gấp 2 giờ 2 lần: 110 × 2 = 220 km' }),
+    QN('May 24 bộ quần áo hết 48 m vải. Có 70 m vải thì may được bao nhiêu bộ như thế?', '[35] bộ', { vis: EM('👕', 90), sol: 'Mỗi bộ: 48 : 24 = 2 m. 70 : 2 = 35 bộ.' }),
+    QN('Biết {2/5} số tiền của Nam là 60 000 đồng. Tính {1/3} số tiền của Nam.', '[50 000] đồng', { sol: 'Số tiền của Nam: 60 000 : {2/5} = 150 000 đồng. {1/3} số đó: 50 000 đồng.' }),
+    QN('Biết {3/7} sợi dây dài 24 m. Hỏi {1/4} sợi dây dài bao nhiêu mét?', '[14] m', { sol: 'Sợi dây: 24 : {3/7} = 56 m. {1/4} sợi dây: 14 m.' }),
+    QN('Cứ 6 người đóng được 42 cái ghế trong một giờ. 8 người đóng được bao nhiêu cái ghế trong một giờ?', '[56] cái ghế', { vis: EM('🪑', 90), sol: 'Mỗi người: 42 : 6 = 7 cái. 8 người: 56 cái.' }),
+    QN('Ô tô chạy 90 km hết 12 lít xăng. Chạy 120 km hết bao nhiêu lít?', '[16] lít', { vis: EM('⛽', 90), sol: '1 km hết {12/90} = {2/15} lít. 120 km: 120 × {2/15} = 16 lít.' }),
+    QN('Trong 100 g nước biển có 3 g muối. Trong 1 tấn nước biển có bao nhiêu ki-lô-gam muối?', '[30] kg', { vis: EM('🌊', 90), sol: '1 tấn = 1 000 kg = 10 000 lần 100 g. Muối: 3 g × 10 000 = 30 000 g = 30 kg.' }),
+    QN('Cột cờ cao 6 m có bóng dài 2 m. Cùng lúc đó, bóng của trụ điện dài 3 m. Trụ điện cao bao nhiêu mét?', '[9] m', { sol: 'Vật cao gấp 3 lần bóng của nó: 3 × 3 = 9 m.' }),
+    QN('Cứ 12 bạn thu gom được 48 kg giấy vụn. Nếu mỗi bạn lớp 5A gom thêm 2 kg thì cả lớp gom được 240 kg. Lớp 5A thực tế gom được bao nhiêu ki-lô-gam?', '[160] kg', { vis: EM('📰', 90), sol: 'Mỗi bạn gom 48 : 12 = 4 kg. Thêm 2 kg là 6 kg, nên lớp có 240 : 6 = 40 bạn. Thực tế: 40 × 4 = 160 kg.' }),
+  ] },
+  { id: 'q1t5b', tuan: 'q1t5', name: 'Bài toán tỉ lệ nghịch', kp: [
+    A5F('Tỉ lệ nghịch: đại lượng này gấp lên bao nhiêu lần thì đại lượng kia giảm đi bấy nhiêu lần', '10 người làm xong việc trong 8 ngày. Muốn xong trong 4 ngày cần bao nhiêu người?<br>Rút về đơn vị: 1 người làm hết 10 × 8 = 80 ngày. Xong trong 4 ngày cần 80 : 4 = 20 người.<br>Tìm tỉ số: 8 ngày gấp 4 ngày 2 lần, nên cần 10 × 2 = 20 người.'),
+  ], qs: () => [
+    QN('Chia kẹo vào các túi: mỗi túi 20 cái thì được 6 túi. Mỗi túi 24 cái thì được bao nhiêu túi?', '[5] túi', { vis: EM('🍬', 90), sol: 'Số kẹo: 20 × 6 = 120 cái. 120 : 24 = 5 túi.' }),
+    QN('Người thợ làm mỗi ngày 8 giờ thì xong việc trong 12 ngày. Làm mỗi ngày 6 giờ thì xong trong bao lâu?', '[16] ngày', { sol: 'Cả công việc: 8 × 12 = 96 giờ. 96 : 6 = 16 ngày.' }),
+    QN('Bếp có gạo đủ cho 120 người ăn 25 ngày. Thực tế có 150 người ăn. Số gạo đủ ăn bao nhiêu ngày?', '[20] ngày', { vis: EM('🍚', 90), sol: '120 × 25 = 3 000 suất. 3 000 : 150 = 20 ngày.' }),
+    QN('Lương thực đủ cho 805 người ăn 32 ngày. Có thêm người đến nên chỉ đủ 28 ngày. Số người mới đến là:', '[115] người', { sol: '805 × 32 : 28 = 920 người. Thêm: 920 − 805 = 115 người.' }),
+    QN('Gạo đủ cho 540 người ăn 30 ngày. Có người bị điều đi nên số ngày ăn tăng thêm 6 ngày. Số người bị điều đi là:', '[90] người', { sol: '540 × 30 : 36 = 450 người. Điều đi: 540 − 450 = 90 người.' }),
+    QN('5 máy bơm bơm liên tục 6 giờ thì cạn ao. Muốn cạn ao trong 3 giờ thì cần thêm bao nhiêu máy bơm?', 'Thêm [5] máy', { sol: '5 × 6 : 3 = 10 máy. Thêm: 10 − 5 = 5 máy.' }),
+    QN('Đội 54 người dự kiến làm xong đường trong 10 ngày. Làm được 3 ngày thì một số người bị điều đi, phần còn lại làm xong trong 9 ngày nữa. Số người bị điều đi là:', '[12] người', { sol: 'Phần còn lại: 54 người làm 7 ngày = 378 ngày công. 378 : 9 = 42 người. Điều đi: 12 người.' }),
+    QN('Dự định 50 thợ xây bể bơi trong 42 ngày. Sau 15 ngày có thêm thợ đến nên xong sớm hơn dự kiến 12 ngày. Số thợ đến thêm là:', '[40] thợ', { sol: 'Còn lại 50 thợ × 27 ngày = 1 350 ngày công, phải làm trong 27 − 12 = 15 ngày: cần 90 thợ. Thêm 40 thợ.' }),
+    QN('Số thùng dầu loại 60 lít ít hơn loại 40 lít là 8 thùng. Tổng số dầu hai loại bằng nhau. Mỗi loại có:', 'Loại 60 l: [16] thùng     Loại 40 l: [24] thùng', { sol: 'Cùng lượng dầu thì số thùng tỉ lệ nghịch với cỡ thùng: 60 l : 40 l = 3 : 2, nên số thùng là 2 : 3. Hiệu 1 phần = 8 thùng.' }),
+    QN('Đoàn 48 xe tải chia thành hai tổ, mỗi tổ chở số hàng bằng nhau và chở một lượt. Tổ một gồm xe 7 tấn, tổ hai gồm xe 5 tấn. Mỗi tổ có:', 'Tổ một: [20] xe     Tổ hai: [28] xe', { vis: EM('🚚', 90), sol: 'Cùng số hàng nên số xe tỉ lệ nghịch với trọng tải: tổ một : tổ hai = 5 : 7. Một phần: 48 : 12 = 4 xe.' }),
+    QN('Tổ 15 người định làm xong đoạn đường trong 8 ngày. Làm được 4 ngày thì có thêm 5 người. Tổ xong sớm hơn dự định mấy ngày?', 'Sớm [1] ngày', { sol: 'Còn lại 15 × 4 = 60 ngày công, 20 người làm trong 3 ngày. Tổng 7 ngày, sớm 1 ngày.' }),
+  ] },
+  { id: 'q1t5c', tuan: 'q1t5', name: 'Bài toán tỉ lệ kép', kp: [
+    A5F('Ba đại lượng: cố định từng đại lượng một', '5 người làm 6 giờ được 150 000 đồng. 15 người làm 3 giờ được bao nhiêu?<br>5 người làm 3 giờ: 150 000 : 6 × 3 = 75 000 đồng.<br>15 người làm 3 giờ: 75 000 : 5 × 15 = 225 000 đồng.<br>Hoặc: 150 000 × {15/5} × {3/6} = 225 000 đồng.'),
+  ], qs: () => [
+    QN('5 xe, mỗi xe đi 75 km thì tốn 1 800 000 đồng. 7 xe như thế, mỗi xe đi 100 km thì tốn:', '[3 360 000] đồng', { vis: EM('🚚', 90), sol: '1 xe đi 1 km: 1 800 000 : 5 : 75 = 4 800 đồng. 7 × 100 × 4 800 = 3 360 000 đồng.' }),
+    QN('Cứ 8 người gói trong 5 giờ được 360 hộp quà. Muốn gói 540 hộp trong 6 giờ thì cần bao nhiêu người?', '[10] người', { vis: EM('🎁', 90), sol: '1 người gói 1 giờ: 360 : 8 : 5 = 9 hộp. 540 : 6 : 9 = 10 người.' }),
+    QN('Sân rộng 800 m². Cứ 4 người làm 30 phút sạch 80 m². 10 người làm sạch cả sân mất bao lâu?', '[2] giờ', { sol: '10 người làm 30 phút sạch 80 × {10/4} = 200 m². 800 m² mất 4 lần 30 phút = 120 phút = 2 giờ.' }),
+    QN('Tổ 15 người may trong 6 ngày được 135 bộ quần áo. 18 người may trong 8 ngày được:', '[216] bộ', { sol: '1 người 1 ngày: 135 : 15 : 6 = 1,5 bộ. 18 × 8 × 1,5 = 216 bộ.' }),
+    QN('Đội 150 người đắp 8 km đường, mỗi ngày làm 8 giờ. Đội được thêm 50 người và giao thêm 4 km. Để xong đúng hạn, mỗi ngày phải làm mấy giờ?', '[9] giờ', { sol: '8 km cần 150 × 8 = 1 200 giờ công mỗi ngày, 12 km cần 1 800 giờ công mỗi ngày. 200 người: 1 800 : 200 = 9 giờ.' }),
+    QN('12 công nhân, mỗi người làm 50 sản phẩm một ngày thì xong lô hàng trong 20 ngày. 20 công nhân, mỗi người 60 sản phẩm một ngày thì xong trong:', '[10] ngày', { sol: 'Lô hàng: 12 × 50 × 20 = 12 000 sản phẩm. Mỗi ngày mới: 20 × 60 = 1 200. 12 000 : 1 200 = 10 ngày.' }),
+    QN('20 người đắp 800 m đường trong 15 ngày. Trước khi làm, có thêm 30 người và giao thêm 400 m. Đơn vị xong trong bao nhiêu ngày?', '[9] ngày', { sol: '1 người 1 ngày đắp 800 : 20 : 15 = {8/3} m. 1 200 m với 50 người: 1 200 : 50 : {8/3} = 9 ngày.' }),
+    QN('15 người làm xong 2 đơn hàng trong 8 ngày. Làm 4 đơn hàng trong 5 ngày cần bao nhiêu người?', '[48] người', { sol: '1 đơn hàng cần 15 × 8 : 2 = 60 ngày công. 4 đơn: 240 ngày công, trong 5 ngày cần 48 người.' }),
+    QN('14 người làm xong 4 đơn hàng trong 40 ngày. 25 người làm xong 10 đơn hàng cần bao nhiêu ngày?', '[56] ngày', { sol: '1 đơn: 14 × 40 : 4 = 140 ngày công. 10 đơn: 1 400 ngày công. 1 400 : 25 = 56 ngày.' }),
+    QN('12 người làm xong 4 đơn hàng mất 30 ngày. 30 người làm trong 15 ngày được bao nhiêu đơn hàng?', '[5] đơn hàng', { sol: '1 đơn: 12 × 30 : 4 = 90 ngày công. 30 × 15 = 450 ngày công: 5 đơn.' }),
+    QN('4 tổ, mỗi tổ 5 người làm xong việc trong 7 ngày. Nếu có 2 tổ muốn xong trong 5 ngày thì mỗi tổ cần bao nhiêu người?', '[14] người', { sol: 'Công việc: 4 × 5 × 7 = 140 ngày công. Trong 5 ngày cần 28 người, chia 2 tổ: 14 người.' }),
+    QN('20 người sửa 800 m đường trong 10 ngày. Làm được 5 ngày thì thêm 30 người và giao thêm 400 m. Đơn vị xong sớm hơn kế hoạch mấy ngày?', 'Sớm [1] ngày', { sol: '1 người 1 ngày: 800 : 20 : 10 = 4 m. 5 ngày đầu làm 400 m. Còn 800 m, 50 người làm 800 : 50 : 4 = 4 ngày. Tổng 9 ngày, sớm 1 ngày.' }),
+    QN('Tính:', 'B = {25/18} − {5/4} : {3/2} + {9/4} × {16/27} = [[17/9]]', { sol: '{5/4} : {3/2} = {5/6}.  {9/4} × {16/27} = {4/3}.  B = {25/18} − {15/18} + {24/18} = {34/18} = {17/9}' }),
+    QN('Cô chia 45 quyển vở cho 4 bạn. Nếu bạn 1 thêm 2 quyển, bạn 2 bớt 2 quyển, bạn 3 gấp đôi số vở, bạn 4 giảm đi 2 lần thì bốn bạn bằng nhau. Lúc đầu mỗi bạn có:', 'Bạn 1 [8]   Bạn 2 [12]   Bạn 3 [5]   Bạn 4 [20]', { sol: 'Gọi số vở lúc sau của mỗi bạn là k: bạn 1 có k − 2, bạn 2 có k + 2, bạn 3 có {k/2}, bạn 4 có 2 × k. Tổng 4{1/2} × k = 45, k = 10.' }),
+  ] },
+  { id: 'q1t5kt', tuan: 'q1t5', test: 1, name: 'Phiếu cuối tuần 5', short: 'Phiếu tuần 5', qs: () => [
+    QN('Điền số thích hợp:', '12 dam² 25 m² = [12,25] dam²', { sol: '1 dam² = 100 m², nên 25 m² = 0,25 dam²' }),
+    QN('Điền phân số thích hợp:', '112 hm² = [[28/25]] km²', { sol: '1 km² = 100 hm². 112 hm² = {112/100} km² = {28/25} km²' }),
+    QN('Tìm y:', 'y × 2{1/3} = {3/4}    y = [[9/28]]', { sol: 'y = {3/4} : {7/3} = {9/28}' }),
+    QN('Tính:', 'A = ({1/4} + {1/2} : 2{1/3}) × (3{4/5} + {1/5}) = [[13/7]]', { sol: '{1/2} : {7/3} = {3/14}. ({1/4} + {3/14}) × 4 = {13/28} × 4 = {13/7}' }),
+    QN('Hình vuông có diện tích 25 cm². Chu vi hình vuông là:', '[20] cm', { sol: 'Cạnh 5 cm, chu vi 5 × 4 = 20 cm.' }),
+    QN('Lớp 5A có 32 bạn trồng cây, cứ 4 bạn trồng 6 cây. Cả lớp trồng được:', '[48] cây', { sol: '32 : 4 = 8 nhóm. 8 × 6 = 48 cây.' }),
+    QN('Cứ 100 m² ruộng thu được 60 kg thóc. Thửa ruộng 2 ha thu được bao nhiêu tạ thóc?', '[120] tạ', { sol: '2 ha = 20 000 m² = 200 lần 100 m². 200 × 60 = 12 000 kg = 120 tạ.' }),
+    QN('5 người làm xong một việc trong 12 ngày. Muốn xong trong 4 ngày cần bao nhiêu người?', '[15] người', { sol: '5 × 12 : 4 = 15 người' }),
+    QN('8 người làm xong một việc trong 6 ngày. Muốn xong trong 4 ngày cần bao nhiêu người?', '[12] người', { sol: '8 × 6 : 4 = 12 người' }),
+    QN('Số nhỏ nhất có bảy chữ số khác nhau chia hết cho 9 là:', '[1023489]', { sol: 'Bỏ ba chữ số có tổng 18 để tổng còn lại chia hết cho 9. Bỏ 5, 6, 7 thì còn 0, 1, 2, 3, 4, 8, 9: số nhỏ nhất là 1023489.' }),
+  ] },
+  { id: 'q1t6kt', tuan: 'q1t5', test: 1, name: 'Phiếu cuối tuần 6', short: 'Phiếu tuần 6', qs: () => [
+    QN('Điền số thích hợp:', '4 ha 3 m² = [40003] m²', { sol: '1 ha = 10 000 m²' }),
+    QN('Điền số thích hợp:', '4 tạ 50 kg − 2 tạ 3 yến = [220] kg', { sol: '450 kg − 230 kg = 220 kg' }),
+    QN('Tính nhanh:', 'A = 134 + 235 + 1608 − 35 + 66 = [2008]', { sol: '(134 + 66) + (235 − 35) + 1608 = 200 + 200 + 1608 = 2008' }),
+    QS('Điền dấu thích hợp:', ['1 km² 50 dam² [<] 105 ha'], ['>', '<', '='], { sol: '1 km² = 100 ha, 50 dam² = 0,5 ha. 100,5 ha < 105 ha' }),
+    QN('Tính:', 'B = {2/3} + {1/3} × {9/4} − 1{1/12} = [[1/3]]', { sol: '{2/3} + {3/4} − {13/12} = {8/12} + {9/12} − {13/12} = {1/3}' }),
+    QN('Khu đất chữ nhật dài 250 m, rộng 200 m. Diện tích là:', '[5] ha', { sol: '250 × 200 = 50 000 m² = 5 ha' }),
+    QN('Lương thực đủ cho 1 200 người ăn 35 ngày. Có thêm 480 người đến. Số lương thực đủ dùng trong:', '[25] ngày', { sol: '1 200 × 35 : 1 680 = 25 ngày' }),
+    QN('8 công nhân làm 4 giờ được 120 sản phẩm. 10 công nhân làm 6 giờ được:', '[225] sản phẩm', { sol: '1 người 1 giờ: 120 : 8 : 4 = 3,75. 10 × 6 × 3,75 = 225' }),
+    QN('Tìm y:', '(y − 5) − (y + 5) + y × 5 − y : 5 = 5    y = [[25/8]]', { sol: '−10 + y × 5 − y × {1/5} = 5, nên y × {24/5} = 15, y = {25/8}' }),
+    QN('Hai vòi cùng chảy thì 1 giờ 12 phút đầy bể. Riêng vòi một chảy 2 giờ thì đầy. Riêng vòi hai chảy mấy giờ thì đầy bể?', '[3] giờ', { vis: EM('🚰', 90), sol: '1 giờ 12 phút = {6/5} giờ. Mỗi giờ cả hai vòi chảy {5/6} bể, vòi một {1/2} bể, vòi hai {1/3} bể: 3 giờ đầy.' }),
+  ] },
+
+  /* ── TUẦN 7 ── */
+  { id: 'q1t7a', tuan: 'q1t7', name: 'Hai hiệu số: chia thừa, chia thiếu', kp: [
+    A5F('So sánh hai cách chia', 'Chia mỗi bạn 2 cái kẹo thì thừa 5 cái, mỗi bạn 3 cái thì thiếu 5 cái.<br>Mỗi bạn chênh nhau: 3 − 2 = 1 cái. Tổng chênh nhau: 5 + 5 = 10 cái.<br>Số bạn: 10 : 1 = 10 bạn. Số kẹo: 2 × 10 + 5 = 25 cái.<br><b>Cùng thừa (hoặc cùng thiếu) thì lấy hiệu; một thừa một thiếu thì lấy tổng.</b>'),
+  ], qs: () => [
+    QN('Mỗi bạn 3 quyển vở thì thừa 4 quyển, mỗi bạn 4 quyển thì thiếu 4 quyển.', 'Số bạn: [8]     Số vở: [28] quyển', { vis: EM('📒', 90), sol: 'Mỗi bạn chênh 1 quyển, tổng chênh 4 + 4 = 8 quyển. 8 bạn, 3 × 8 + 4 = 28 quyển.' }),
+    QN('Mỗi em 6 quả táo thì thừa 7 quả, mỗi em 9 quả thì thiếu 2 quả.', 'Số em: [3]     Số táo: [25] quả', { vis: EM('🍎', 90), sol: 'Mỗi em chênh 3 quả, tổng chênh 7 + 2 = 9 quả. 3 em, 6 × 3 + 7 = 25 quả.' }),
+    QN('Mỗi bạn 8 quyển thì thừa 26 quyển, mỗi bạn 10 quyển thì thừa 2 quyển.', 'Số bạn: [12]     Số vở: [122] quyển', { sol: 'Cùng thừa: tổng chênh 26 − 2 = 24 quyển, mỗi bạn chênh 2 quyển. 12 bạn, 8 × 12 + 26 = 122 quyển.' }),
+    QN('Chia gạo mỗi túi 15 kg thì thiếu 20 kg, mỗi túi 20 kg thì thiếu 80 kg.', 'Số túi: [12]     Số gạo: [160] kg', { sol: 'Cùng thiếu: tổng chênh 80 − 20 = 60 kg, mỗi túi chênh 5 kg. 12 túi, 15 × 12 − 20 = 160 kg.' }),
+    QN('Đóng thóc mỗi bao 35 kg thì thừa 77 kg, mỗi bao 40 kg thì thừa 22 kg.', 'Số bao: [11]     Số thóc: [462] kg', { sol: 'Tổng chênh 77 − 22 = 55 kg, mỗi bao chênh 5 kg. 11 bao, 35 × 11 + 77 = 462 kg.' }),
+    QN('Xếp mỗi bàn 3 bạn thì 8 bạn không có chỗ, xếp mỗi bàn 5 bạn thì thừa 2 bàn.', 'Số bàn: [9]     Số học sinh: [35]', { vis: EM('🪑', 90), sol: 'Thừa 2 bàn nghĩa là thiếu 10 bạn để ngồi kín. Tổng chênh 8 + 10 = 18 bạn, mỗi bàn chênh 2 bạn. 9 bàn, 3 × 9 + 8 = 35 bạn.' }),
+    QN('Mỗi thuyền chở 15 người thì còn 40 người chưa sang, mỗi thuyền chở 20 người thì thừa 1 thuyền.', 'Số thuyền: [12]     Số người: [220]', { vis: EM('⛵', 90), sol: 'Thừa 1 thuyền nghĩa là thiếu 20 người. Tổng chênh 40 + 20 = 60 người, mỗi thuyền chênh 5 người. 12 thuyền, 15 × 12 + 40 = 220 người.' }),
+    QN('Mỗi hộp 10 quả xoài thì thừa 8 quả, mỗi hộp 12 quả thì thiếu 6 quả. Bác Hùng có bao nhiêu quả xoài?', '[78] quả', { vis: EM('🥭', 90), sol: 'Tổng chênh 8 + 6 = 14 quả, mỗi hộp chênh 2 quả. 7 hộp, 10 × 7 + 8 = 78 quả.' }),
+    QN('Bỏ mỗi túi 8 viên bi thì thừa 12 viên, bỏ mỗi túi 11 viên thì vừa đủ.', 'Số túi: [4]     Số bi: [44] viên', { sol: 'Tổng chênh 12 viên, mỗi túi chênh 3 viên. 4 túi, 11 × 4 = 44 viên.' }),
+  ] },
+  { id: 'q1t7b', tuan: 'q1t7', name: 'Hai hiệu số: bài nâng cao', qs: () => [
+    QN('Hai nhóm phải dệt số áo như nhau trong cùng số ngày. Nhóm I mỗi ngày dệt 140 cái thì còn thiếu 125 cái, nhóm II mỗi ngày dệt 145 cái thì còn thiếu 100 cái.', 'Số ngày: [5]     Số áo mỗi nhóm: [825] cái', { vis: EM('🧶', 90), sol: 'Tổng chênh 125 − 100 = 25 cái, mỗi ngày chênh 5 cái. 5 ngày, 140 × 5 + 125 = 825 cái.' }),
+    QN('Lớp đi ăn Pizza bằng quỹ lớp. Suất 30 nghìn thì thừa 160 nghìn, suất 40 nghìn thì 3 bạn không được ăn.', 'Số bạn: [28]     Quỹ lớp: [1 000] nghìn đồng', { vis: EM('🍕', 90), sol: '3 bạn không được ăn nghĩa là thiếu 120 nghìn. Tổng chênh 160 + 120 = 280 nghìn, mỗi bạn chênh 10 nghìn. 28 bạn, 30 × 28 + 160 = 1 000 nghìn.' }),
+    QN('Xếp mỗi bàn 3 em thì 4 em không có chỗ, mỗi bàn 4 em thì trống một bàn.', 'Số bàn: [8]     Số học sinh: [28]', { sol: 'Trống 1 bàn nghĩa là thiếu 4 em. Tổng chênh 4 + 4 = 8 em, mỗi bàn chênh 1 em. 8 bàn, 28 em.' }),
+    QN('Mỗi xe chở 15 bao gạo thì còn thiếu 1 xe, mỗi xe chở 20 bao thì thừa 1 xe. Số xe tải là:', '[7] xe', { vis: EM('🚚', 90), sol: 'Thiếu 1 xe: 15 bao chưa có xe chở. Thừa 1 xe: thiếu 20 bao để chở kín. Tổng chênh 15 + 20 = 35 bao, mỗi xe chênh 5 bao. 7 xe (120 bao gạo).' }),
+    QN('Xếp 12 em một hàng thì thừa 6 em. Xếp 14 em một hàng cũng thừa 6 em nhưng ít đi 2 hàng. Số học sinh là:', '[174] em', { sol: 'Bỏ 6 em thừa ra: xếp 14 em một hàng thì ít 2 hàng, tức thiếu 28 em so với cách 12 em. Mỗi hàng chênh 2 em, nên có 14 hàng 12 em: 12 × 14 + 6 = 174 em.' }),
+    QN('Bán {5/8} tấm vải giá 40 nghìn/m thì lãi 150 nghìn. Bán phần còn lại giá 38 nghìn/m thì lãi 75 nghìn. Tấm vải dài:', '[20] m', { sol: 'Nếu {3/8} tấm vải lãi 75 nghìn thì {5/8} tấm bán giá 38 nghìn lãi 125 nghìn. Bán giá 40 nghìn lãi thêm 25 nghìn, mỗi mét thêm 2 nghìn: {5/8} tấm dài 12,5 m. Cả tấm: 20 m.' }),
+    QN('Bản đồ tỉ lệ 1 : 500, mảnh vườn chữ nhật dài 6 cm, rộng 4 cm. Cứ 5 m² thu 30 kg ngô. Cả vườn thu được:', '[36] tạ ngô', { vis: EM('🌽', 90), sol: 'Thật: dài 30 m, rộng 20 m, diện tích 600 m². 600 : 5 × 30 = 3 600 kg = 36 tạ.' }),
+    QN('Hà, Hồng, Đào có 420 000 đồng. {1/2} số tiền của Hà bằng {2/5} số tiền của Hồng và bằng {3/4} số tiền của Đào. Hồng có:', '[180 000] đồng', { sol: 'Gọi phần bằng nhau là 6 phần: Hà 12 phần, Hồng 15 phần, Đào 8 phần. Tổng 35 phần = 420 000, một phần 12 000. Hồng: 180 000 đồng.' }),
+  ] },
+  { id: 'q1t7kt', tuan: 'q1t7', test: 1, name: 'Phiếu cuối tuần 7', short: 'Phiếu tuần 7', qs: () => [
+    QN('Viết số thập phân gồm mười đơn vị và ba mươi lăm phần trăm:', '[10,35]'),
+    QN('Giá trị của chữ số 4 trong số 0,3469 là:', '[0,04]', { sol: 'Chữ số 4 ở hàng phần trăm.' }),
+    QN('Viết phân số thành số thập phân:', '{4/125} = [0,032]', { sol: '{4/125} = {32/1000}' }),
+    QN('Tìm y:', 'y + {1/2} = 3{1/4} × 1{1/5}    y = [[17/5]]', { sol: '{13/4} × {6/5} = {39/10}. y = {39/10} − {5/10} = {34/10} = {17/5}' }),
+    QN('Tính rồi viết kết quả dạng số thập phân:', '{4/7} × {2/5} + {3/7} × {2/5} = [0,4]', { sol: '{2/5} × ({4/7} + {3/7}) = {2/5} = 0,4' }),
+    QN('Số tự nhiên n nhỏ nhất thỏa mãn n < 11,89 < n + 4 là:', 'n = [8]', { sol: 'n + 4 > 11,89 nên n > 7,89, n nhỏ nhất là 8.' }),
+    QN('Tính:', 'A = 2 + 5 + 8 + 11 + 14 + … + 38 = [260]', { sol: 'Có (38 − 2) : 3 + 1 = 13 số. A = (2 + 38) × 13 : 2 = 260' }),
+    QN('Chia mỗi em 5 chiếc kẹo thì thừa 2 chiếc, mỗi em 6 chiếc thì thiếu 1 chiếc.', 'Số em: [3]     Số kẹo: [17] chiếc', { sol: 'Tổng chênh 2 + 1 = 3 chiếc, mỗi em chênh 1 chiếc. 3 em, 17 chiếc.' }),
+    QN('Chia mỗi bạn 16 quyển thì thừa 12 quyển, mỗi bạn 18 quyển thì thừa 4 quyển.', 'Số bạn: [4]     Số vở: [76] quyển', { sol: 'Tổng chênh 12 − 4 = 8 quyển, mỗi bạn chênh 2 quyển. 4 bạn, 16 × 4 + 12 = 76 quyển.' }),
+    QN('Số thập phân bé nhất có các chữ số khác nhau và tổng các chữ số bằng 6 là:', '[0,123]', { sol: 'Phần nguyên là 0, sau đó các chữ số nhỏ nhất có tổng 6: 1 + 2 + 3.' }),
+  ] },
+
+  /* ── TUẦN 8 ── */
+  { id: 'q1t8a', tuan: 'q1t8', name: 'Hai tỉ số: tổng không đổi', kp: [
+    A5F('Thêm vào số này, bớt ở số kia cùng một lượng thì tổng không đổi', 'Hai số có tỉ số {2/5}. Thêm 4 vào số thứ nhất, bớt 4 ở số thứ hai thì tỉ số là {1/2}.<br>Lúc đầu số thứ nhất bằng {2/7} tổng, lúc sau bằng {1/3} tổng.<br>4 đơn vị ứng với {1/3} − {2/7} = {1/21} tổng, nên tổng là 84.<br>Số thứ nhất: 24, số thứ hai: 60.'),
+  ], qs: () => [
+    QN('Kẹo của Chiến bằng {4/3} kẹo của Thắng. Chiến cho Thắng 6 cái thì tỉ số kẹo Chiến và Thắng là {5/9}. Lúc đầu:', 'Chiến [16] cái     Thắng [12] cái', { vis: EM('🍬', 90), sol: 'Lúc đầu Chiến có {4/7} tổng, lúc sau {5/14} tổng. 6 cái ứng với {4/7} − {5/14} = {3/14} tổng, nên tổng là 28.' }),
+    QN('Hai số có tỉ số {2/3}. Thêm 8 vào số thứ nhất, bớt 8 ở số thứ hai thì tỉ số là {3/2}. Hai số là:', 'Số thứ nhất [16]     Số thứ hai [24]', { sol: 'Số thứ nhất: lúc đầu {2/5} tổng, lúc sau {3/5} tổng. 8 ứng với {1/5} tổng, nên tổng là 40.' }),
+    QN('Kẹo túi I bằng {5/3} túi II. Lấy 6 cái từ túi I sang túi II thì túi II gấp 3 lần túi I. Thắng có tất cả:', '[16] cái kẹo', { sol: 'Túi I: lúc đầu {5/8} tổng, lúc sau {1/4} tổng. 6 cái ứng với {5/8} − {1/4} = {3/8} tổng, nên tổng là 16.' }),
+    QN('Tỉ số nam và nữ của trường là {2/3}. Nhận thêm 20 nam và chuyển đi 20 nữ thì tỉ số là {21/29}. Trường có:', '[1000] học sinh', { vis: EM('🏫', 90), sol: 'Nam: lúc đầu {2/5} tổng, lúc sau {21/50} tổng. 20 ứng với {1/50} tổng, nên tổng là 1 000.' }),
+    QN('Sách ngăn I và ngăn II có tỉ số {9/5}. Chuyển 10 cuốn từ ngăn II sang ngăn I thì ngăn II bằng {3/11} ngăn I. Lúc đầu:', 'Ngăn I [45] cuốn     Ngăn II [25] cuốn', { vis: EM('📚', 90), sol: 'Ngăn II: lúc đầu {5/14} tổng, lúc sau {3/14} tổng. 10 cuốn ứng với {2/14} tổng, nên tổng là 70.' }),
+    QN('Tiền của Minh bằng {3/4} tiền của Bình. Minh cho Bình 10 000 đồng thì tiền của Bình bằng {9/5} tiền của Minh. Mẹ cho:', 'Minh [60 000] đồng     Bình [80 000] đồng', { sol: 'Minh: lúc đầu {3/7} tổng, lúc sau {5/14} tổng. 10 000 ứng với {1/14} tổng, nên tổng là 140 000.' }),
+    QN('Kẹo của Việt bằng {2/5} kẹo của Nam. Việt cho Nam 5 cái thì Việt bằng {3/11} Nam. Lúc đầu:', 'Việt [20] cái     Nam [50] cái', { sol: 'Việt: lúc đầu {2/7} tổng, lúc sau {3/14} tổng. 5 cái ứng với {1/14} tổng, nên tổng là 70.' }),
+    QN('Tìm phân số bằng {7/3}, biết bớt 10 ở tử số và thêm 10 vào mẫu số thì được phân số bằng {13/7}.', 'Tử số [140]     Mẫu số [60]', { sol: 'Tổng tử và mẫu không đổi. Tử số: lúc đầu {7/10} tổng, lúc sau {13/20} tổng. 10 ứng với {1/20} tổng, nên tổng là 200.' }),
+    QN('Thêm 2 tấn vào kho A, bán 2 tấn ở kho B thì tỉ số là {5/8}. Bán 4 tấn ở kho A, thêm 4 tấn vào kho B thì tỉ số là {4/9}. Mỗi kho có:', 'Kho A [28] tấn     Kho B [50] tấn', { sol: 'Tổng hai kho không đổi. Kho A lúc thứ nhất {5/13} tổng, lúc thứ hai {4/13} tổng, hơn kém nhau 6 tấn. {1/13} tổng = 6 tấn, tổng 78 tấn.' }),
+    QN('Thêm 10 l vào thùng I, lấy 10 l ở thùng II thì tỉ số là {3/5}. Lấy 15 l ở thùng I, thêm 15 l vào thùng II thì thùng I bằng {1/5} thùng II. Mỗi thùng có:', 'Thùng I [35] lít     Thùng II [85] lít', { sol: 'Tổng không đổi. Thùng I lúc thứ nhất {3/8} tổng, lúc thứ hai {1/6} tổng, hơn kém nhau 25 lít. {5/24} tổng = 25 lít, tổng 120 lít.' }),
+  ] },
+  { id: 'q1t8b', tuan: 'q1t8', name: 'Hai tỉ số: hiệu không đổi', kp: [
+    A5F('Cùng thêm (hoặc cùng bớt) một lượng ở cả hai số thì hiệu không đổi', 'Số thứ nhất bằng {2/5} số thứ hai. Cùng bớt 6 ở mỗi số thì số thứ hai gấp 3 lần số thứ nhất.<br>Lúc đầu số thứ nhất bằng {2/3} hiệu, lúc sau bằng {1/2} hiệu.<br>6 đơn vị ứng với {2/3} − {1/2} = {1/6} hiệu, nên hiệu là 36.<br>Số thứ nhất: 24, số thứ hai: 60.<br><b>Tuổi: hai người hơn kém nhau bao nhiêu tuổi thì mãi như vậy.</b>'),
+  ], qs: () => [
+    QN('Hai số có tỉ số bằng 3. Cùng bớt 10 ở cả hai số thì tỉ số bằng 4. Hai số là:', 'Số lớn [90]     Số bé [30]', { sol: 'Số bé: lúc đầu {1/2} hiệu, lúc sau {1/3} hiệu. 10 ứng với {1/6} hiệu, nên hiệu là 60.' }),
+    QN('Tuổi chị gấp 3 lần tuổi em. Sau 1 năm, tuổi chị bằng {7/3} tuổi em. Hiện nay:', 'Chị [6] tuổi     Em [2] tuổi', { sol: 'Em: hiện nay {1/2} hiệu, sau 1 năm {3/4} hiệu. 1 tuổi ứng với {1/4} hiệu, nên chị hơn em 4 tuổi.' }),
+    QN('Tìm phân số bằng {9/17}, biết cùng bớt 9 ở tử số và mẫu số thì được phân số bằng {3/7}.', 'Tử số [27]     Mẫu số [51]', { sol: 'Hiệu mẫu và tử không đổi. Tử số: lúc đầu {9/8} hiệu, lúc sau {3/4} hiệu. 9 ứng với {3/8} hiệu, nên hiệu là 24.' }),
+    QN('Tuổi mẹ gấp 3 lần tuổi con. Ba năm trước, tuổi mẹ bằng {7/2} tuổi con. Hiện nay:', 'Mẹ [45] tuổi     Con [15] tuổi', { vis: EM('👩‍👦', 90), sol: 'Con: hiện nay {1/2} hiệu, ba năm trước {2/5} hiệu. 3 tuổi ứng với {1/10} hiệu, nên mẹ hơn con 30 tuổi.' }),
+    QN('Tuổi con bằng {1/6} tuổi bố. Sau 12 năm, tuổi con bằng {3/8} tuổi bố. Hiện nay:', 'Bố [36] tuổi     Con [6] tuổi', { sol: 'Con: hiện nay {1/5} hiệu, sau 12 năm {3/5} hiệu. 12 tuổi ứng với {2/5} hiệu, nên bố hơn con 30 tuổi.' }),
+    QN('Sau hai hiệp, tỉ số điểm đội A và đội B là {3/7}. Hai hiệp sau mỗi đội ghi thêm 5 điểm thì đội B gấp đôi đội A. Kết thúc bốn hiệp:', 'Đội A [20] điểm     Đội B [40] điểm', { vis: EM('🏀', 90), sol: 'Đội A: lúc đầu {3/4} hiệu, lúc sau bằng hiệu. 5 điểm ứng với {1/4} hiệu, nên hiệu là 20.' }),
+    QN('Tìm phân số bằng {7/15}, biết cùng thêm 25 vào tử số và mẫu số thì được phân số bằng {3/5}.', 'Tử số [35]     Mẫu số [75]', { sol: 'Tử số: lúc đầu {7/8} hiệu, lúc sau {3/2} hiệu. 25 ứng với {5/8} hiệu, nên hiệu là 40.' }),
+    QN('Ngô ở hai bao có tỉ số {4/11}. Cùng thêm 5 kg vào mỗi bao thì tỉ số là {5/12}. Lúc đầu:', 'Bao bé [20] kg     Bao lớn [55] kg', { vis: EM('🌽', 90), sol: 'Bao bé: lúc đầu {4/7} hiệu, lúc sau {5/7} hiệu. 5 kg ứng với {1/7} hiệu, nên hiệu là 35 kg.' }),
+    QN('Tuổi con bằng {1/2} hiệu tuổi bố và con. Bốn năm trước, tuổi con bằng {1/3} hiệu đó. Khi tuổi con bằng {1/4} hiệu thì bố bao nhiêu tuổi?', 'Bố [30] tuổi', { sol: '{1/2} − {1/3} = {1/6} hiệu ứng với 4 năm, nên bố hơn con 24 tuổi. Con bằng {1/4} hiệu là lúc con 6 tuổi, bố 30 tuổi.' }),
+  ] },
+  { id: 'q1t8c', tuan: 'q1t8', name: 'Hai tỉ số: một số không đổi', kp: [
+    A5F('Chỉ một số thay đổi thì so với số còn lại', 'Đoạn đường đội I làm bằng {5/6} đội II. Đội I làm thêm 15 m thì bằng {11/12} đội II.<br>Đội II không đổi: 15 m ứng với {11/12} − {5/6} = {1/12} đội II, nên đội II làm 180 m.'),
+  ], qs: () => [
+    QN('Đội I làm bằng {5/6} đoạn đường đội II. Đội I làm thêm 15 m thì bằng {11/12} đội II. Mỗi đội làm được:', 'Đội I [150] m     Đội II [180] m', { vis: EM('🚧', 90), sol: '15 m ứng với {1/12} đoạn đường đội II.' }),
+    QN('Hai số có tỉ số {9/11}. Thêm 45 vào số thứ nhất thì tỉ số là {3/2}. Hai số là:', 'Số thứ nhất [54]     Số thứ hai [66]', { sol: 'Số thứ hai không đổi. 45 ứng với {3/2} − {9/11} = {15/22} số thứ hai, nên số thứ hai là 66.' }),
+    QN('Sách ngăn trên bằng {5/7} ngăn dưới. Xếp thêm 12 quyển vào ngăn trên thì bằng {7/9} ngăn dưới. Lúc đầu:', 'Ngăn trên [135] quyển     Ngăn dưới [189] quyển', { sol: '12 quyển ứng với {7/9} − {5/7} = {4/63} ngăn dưới, nên ngăn dưới có 189 quyển.' }),
+    QN('Trên xe bus, số nam gấp ba lần số nữ. Đến trạm, 2 khách nam lên và 2 khách nữ xuống thì số nam gấp bốn lần số nữ. Lúc đầu:', 'Nam [30] người     Nữ [10] người', { vis: EM('🚌', 90), sol: 'Gọi số nữ là a: 3 × a + 2 = 4 × (a − 2), nên a = 10.' }),
+    QN('{1/5} số nam bằng {5/11} số nữ. Thêm 16 nam thì số nam gấp ba lần số nữ. Câu lạc bộ có:', '[72] học sinh', { sol: 'Nam bằng {25/11} số nữ. Thêm 16 nam thì nam bằng {33/11} số nữ: 16 ứng với {8/11} số nữ, nên số nữ là 22, số nam 50.' }),
+    QN('Tìm phân số bằng {5/6}, biết cùng bớt 25 ở tử số và mẫu số thì được phân số bằng {10/13}.', 'Tử số [75]     Mẫu số [90]', { sol: 'Hiệu không đổi. Tử số: lúc đầu 5 lần hiệu, lúc sau {10/3} lần hiệu. 25 ứng với {5/3} hiệu, nên hiệu là 15.' }),
+    QN('Ba lớp có 120 học sinh. Lớp 5A bằng {1/3} tổng số, lớp 5B gấp rưỡi lớp 5C. Số học sinh:', '5A [40]     5B [48]     5C [32]', { sol: '5A: 40 bạn. 5B và 5C có 80 bạn, tỉ số 3 : 2: 5B 48, 5C 32.' }),
+  ] },
+  { id: 'q1t8kt', tuan: 'q1t8', test: 1, name: 'Phiếu cuối tuần 8', short: 'Phiếu tuần 8', qs: () => [
+    QN('Điền số thích hợp:', '2345 m² = [0,2345] ha', { sol: '1 ha = 10 000 m²' }),
+    QN('Tìm y:', 'y × {1/5} = {1/4} + {2/3}    y = [[55/12]]', { sol: '{1/4} + {2/3} = {11/12}. y = {11/12} × 5 = {55/12}' }),
+    QN('Tính:', 'A = 2{3/7} + 3{4/9} − 1{3/7} + 4{5/9} = [9]', { sol: '(2{3/7} − 1{3/7}) + (3{4/9} + 4{5/9}) = 1 + 8 = 9' }),
+    QN('Tìm a rồi viết dạng số thập phân:', 'a × 5{1/2} = 2{3/4}    a = [0,5]', { sol: 'a = {11/4} : {11/2} = {1/2} = 0,5' }),
+    QN('Tìm số tự nhiên x, biết x < b < 1,05 và b là số tự nhiên.', 'x = [0]', { sol: 'b là số tự nhiên nhỏ hơn 1,05 và lớn hơn x nên b = 1, x = 0.' }),
+    QN('Bác An trồng 192 cây chanh và cam. Số cây chanh bằng {3/5} số cây cam. Số cây cam là:', '[120] cây', { vis: EM('🍊', 90), sol: '192 : 8 × 5 = 120' }),
+    QN('Hợp tác xã định trồng rau trên 1 ha 500 m² và đã trồng được {3/4} diện tích đó. Còn lại chưa trồng:', '[2625] m²', { sol: '1 ha 500 m² = 10 500 m². Còn {1/4}: 2 625 m².' }),
+    QN('Chia mỗi em 5 cái kẹo thì thừa 3 cái, mỗi em 7 cái thì thiếu 5 cái. Anh có bao nhiêu cái kẹo?', '[23] cái', { sol: 'Tổng chênh 3 + 5 = 8 cái, mỗi em chênh 2 cái: 4 em, 5 × 4 + 3 = 23 cái.' }),
+    QN('Số lớn chia số bé được thương 2, dư 10. Số bé chia số lớn được 0,375. Hai số là:', 'Số lớn [40]     Số bé [15]', { sol: '0,375 = {3/8}: số bé 3 phần, số lớn 8 phần. 8 phần = 2 × 3 phần + 10, nên 1 phần = 5.' }),
+    QN('Tính:', ['B = {2/1×3} − {4/3×5} + {6/5×7} − … + {18/17×19} − {20/19×21}', '= [[10/21]]'], { sol: 'Mỗi số hạng {2k/(2k − 1)(2k + 1)} = {1/2} × ({1/2k − 1} + {1/2k + 1}). Đổi dấu xen kẽ nên các phần giữa triệt tiêu: B = {1/2} × (1 − {1/21}) = {10/21}' }),
+  ] },
+
+  /* ── TUẦN 9 ── */
+  { id: 'q1t9a', tuan: 'q1t9', name: 'Gọi số chưa biết là a', kp: [
+    A5F('Dùng chữ a thay cho số chưa biết', 'Tuổi bố gấp 6 lần tuổi Nam, tuổi ông gấp 2 lần tuổi bố. Nam kém ông 55 tuổi.<br>Gọi tuổi Nam là a: bố a × 6, ông a × 12.<br>a × 12 − a = 55, nên a × 11 = 55, a = 5.<br>Nam 5 tuổi, bố 30 tuổi, ông 60 tuổi.'),
+    A5F('Mẹo biến đổi', 'Chuyển vế thì đổi dấu: a × 95 = a × 88 + 630 → a × 7 = 630.<br>Tích chéo: {4 × a + 20/5 × a − 10} = {19/22} → 22 × (4 × a + 20) = 19 × (5 × a − 10).'),
+  ], qs: () => [
+    QN('Vườn có 71 cây cam, quýt, bưởi. Cam gấp 5 lần bưởi, quýt nhiều hơn bưởi 15 cây. Số cây cam là:', '[40] cây', { vis: EM('🍊', 90), sol: 'Gọi số bưởi là a: a × 5 + a + 15 + a = 71, a × 7 = 56, a = 8. Cam: 40 cây.' }),
+    QN('Số lớn gấp 4 lần số bé, và {3/4} số lớn hơn số bé 12 đơn vị. Hai số là:', 'Số lớn [24]     Số bé [6]', { sol: 'Gọi số bé là a: {3/4} × 4 × a − a = 12, a × 2 = 12, a = 6.' }),
+    QN('Tổng ba số là 123. Số thứ nhất gấp 2 lần số thứ hai, số thứ hai chia số thứ ba được 3 dư 1. Ba số là:', 'Thứ nhất [74]   Thứ hai [37]   Thứ ba [12]', { sol: 'Gọi số thứ ba là a: số thứ hai a × 3 + 1, số thứ nhất a × 6 + 2. Tổng a × 10 + 3 = 123, a = 12.' }),
+    QN('Mỗi em 5 quyển vở thì thừa 22 quyển, mỗi em 7 quyển thì thiếu 14 quyển. Số học sinh là:', '[18] em', { sol: 'Gọi số em là a: a × 5 + 22 = a × 7 − 14, a × 2 = 36, a = 18.' }),
+    QN('Mỗi bàn 2 em thì 5 em không có chỗ, mỗi bàn 3 em thì thừa 2 bàn.', 'Số bàn [11]     Số học sinh [27]', { sol: 'Gọi số bàn là a: a × 2 + 5 = (a − 2) × 3, a = 11.' }),
+    QN('Mỗi can 8 lít thì thừa 12 lít dầu, mỗi can 10 lít thì vừa đủ và số can ít đi 3 cái. Có bao nhiêu lít dầu?', '[180] lít', { sol: 'Gọi số can là a: a × 8 + 12 = (a − 3) × 10, a × 2 = 42, a = 21. Dầu: 21 × 8 + 12 = 180 lít.' }),
+  ] },
+  { id: 'q1t9b', tuan: 'q1t9', name: 'Đại số hóa: tuổi, trung bình, tỉ số', qs: () => [
+    QN('Số nam bằng {2/3} số nữ. Thêm 2 nam và 24 nữ thì số nữ gấp hai lần số nam. Lúc đầu nhóm có:', '[100] học sinh', { sol: 'Nam 2 × a, nữ 3 × a: 3 × a + 24 = 2 × (2 × a + 2), a = 20. Nhóm: 5 × 20 = 100.' }),
+    QN('Đá lạnh chiếm {3/10} khối lượng cốc trà sữa. Cho thêm 100 g đá thì đá chiếm {11/25} khối lượng. Lúc đầu cốc trà sữa nặng:', '[400] g', { vis: EM('🧋', 90), sol: 'Phần không phải đá không đổi: lúc đầu {7/10}, lúc sau {14/25} khối lượng. Gọi cốc lúc đầu là a: {7/10} × a = {14/25} × (a + 100), a = 400.' }),
+    QN('Tuổi anh gấp 2 lần tuổi em. Khi em bằng tuổi anh hiện nay thì tổng tuổi hai anh em là 30. Hiện nay:', 'Anh [12] tuổi     Em [6] tuổi', { sol: 'Em a tuổi, anh 2 × a. Sau a năm, em 2 × a, anh 3 × a: 5 × a = 30, a = 6.' }),
+    QN('Tuổi trung bình của nhóm học sinh là 12. Thêm một bạn 8 tuổi thì tuổi trung bình là 11. Lúc đầu nhóm có:', '[3] học sinh', { sol: 'Gọi số bạn là a: 12 × a + 8 = 11 × (a + 1), a = 3.' }),
+    QN('Tuổi trung bình nhóm giáo viên là 30, của các cô là 27, của các thầy là 35. Số cô nhiều hơn số thầy 10 người. Số cô giáo là:', '[25] cô', { sol: 'Mỗi cô kém 30 là 3 tuổi, mỗi thầy hơn 30 là 5 tuổi, nên số cô × 3 = số thầy × 5. Cô 5 phần, thầy 3 phần, hơn nhau 2 phần = 10 người.' }),
+    QN('Vườn chữ nhật chu vi 28 m, chiều rộng bằng {3/4} chiều dài. Trồng rau trên {5/8} diện tích, mỗi m² thu 2 kg.', 'Diện tích [48] m²     Thu [60] kg rau', { vis: EM('🥬', 90), sol: 'Nửa chu vi 14 m: rộng 6 m, dài 8 m, diện tích 48 m². Trồng rau 30 m², thu 60 kg.' }),
+    QN('Số nam bằng {4/5} số nữ. Thêm 2 nam và 5 nữ thì tỉ số nam và nữ là 0,72. Lớp có:', '[36] học sinh', { sol: '0,72 = {18/25}. Nam 4 × a, nữ 5 × a: 25 × (4 × a + 2) = 18 × (5 × a + 5), a × 10 = 40, a = 4.' }),
+  ] },
+  { id: 'q1t9kt', tuan: 'q1t9', test: 1, name: 'Phiếu cuối tuần 9', short: 'Phiếu tuần 9', qs: () => [
+    QN('Viết số thập phân 9,05000 dưới dạng gọn nhất:', '[9,05]'),
+    QC('Số thập phân lớn nhất trong các số 3,25; 3,095; 3,199; 3,31 là:', ['3,25', '3,095', '3,199', '3,31'], 3, { sol: 'So sánh phần mười: 3,31 có chữ số 3 lớn nhất.' }),
+    QN('Tìm chữ số a, biết 23,a2 < 23,1.', 'a = [0]', { sol: '23,a2 < 23,10 nên chữ số a phải nhỏ hơn 1.' }),
+    QN('Tìm hai số tự nhiên liên tiếp a và b, biết a < 20,21 < b.', 'a = [20]     b = [21]'),
+    QN('Tính:', 'A = {6/7} × {5/14} + {6/7} : 1{5/9} = [[6/7]]', { sol: 'Chia cho {14/9} là nhân với {9/14}: A = {6/7} × ({5/14} + {9/14}) = {6/7}' }),
+    QN('Tỉ số hai số là 0,4. Số lớn hơn số bé 45 đơn vị. Hai số là:', 'Số bé [30]     Số lớn [75]', { sol: '0,4 = {2/5}. Hiệu 3 phần = 45, một phần 15.' }),
+    QN('8 người làm 2 ngày được 64 sản phẩm. 9 người làm 5 ngày được:', '[180] sản phẩm', { sol: '1 người 1 ngày: 64 : 8 : 2 = 4. 9 × 5 × 4 = 180' }),
+    QN('Trung bình cộng ba số là {5/8}. Số thứ ba bằng trung bình cộng hai số kia. Số thứ nhất hơn số thứ hai {1/4}. Ba số (dạng số thập phân) là:', 'Thứ nhất [0,75]   Thứ hai [0,5]   Thứ ba [0,625]', { sol: 'Số thứ ba bằng trung bình cộng ba số: 0,625. Hai số kia có tổng 1,25, hiệu 0,25.' }),
+    QN('Một số chia hết cho 6 và 8. Thương khi chia cho 6 lớn hơn thương khi chia cho 8 là 4 đơn vị. Số đó là:', '[96]', { sol: 'Số đó chia 24 được a: chia 6 được a × 4, chia 8 được a × 3. Hơn nhau a = 4, số đó 96.' }),
+    QN('Tìm số tự nhiên y:', '{1/6} + {1/12} + {1/20} + … + {1/90} = {6/y}    y = [15]', { sol: '{1/2×3} + {1/3×4} + … + {1/9×10} = {1/2} − {1/10} = {2/5} = {6/15}' }),
+  ] },
+);
+/*</ARC5_Q1>*/
+/*<ARC5_Q2>*/
+/* ───── LỚP 5 NÂNG CAO – QUYỂN 2 (sách Toán 5 ARC) ─────
+   Đề viết lại bằng lời mình, giữ dạng bài và số liệu. sol: cách giải hiện sau khi trả lời / sau 2 lần sai. */
+Object.assign(A5H, {
+  q2b1: 'Quyển 2 – Bài 1. Nhân, chia số thập phân',
+  q2b2: 'Quyển 2 – Bài 2. Tỉ số phần trăm',
+  q2b2b: 'Quyển 2 – Bài 2 (tiếp). Bán hàng, pha trộn, dân số',
+  q2b3: 'Quyển 2 – Bài 3. Hai hiệu số',
+});
+A5.push(
+  /* ── BÀI 1 ── */
+  { id: 'q2b1a', tuan: 'q2b1', name: 'Nhân, chia số thập phân', kp: [
+    A5F('Nhân số thập phân', 'Nhân như số tự nhiên, rồi đếm tổng số chữ số ở phần thập phân của hai thừa số để đặt dấu phẩy: 1,24 × 3,6 = 4,464.<br>Nhân với 10; 100; 1000 thì dời dấu phẩy sang phải 1; 2; 3 chữ số.<br>Nhân với 0,1; 0,01; 0,001 thì dời dấu phẩy sang trái 1; 2; 3 chữ số.'),
+    A5F('Chia số thập phân', 'Chia cho số thập phân: đếm số chữ số thập phân của số chia, dời dấu phẩy ở cả hai số sang phải bấy nhiêu chữ số rồi chia: 19,72 : 5,8 = 197,2 : 58 = 3,4.<br>Chia cho 10; 100; 1000 thì dời dấu phẩy sang trái 1; 2; 3 chữ số.'),
+  ], qs: () => [
+    QN('Tính:', '1,2 × 0,6 = [0,72]'),
+    QN('Tính:', '51 × 4,5 = [229,5]'),
+    QN('Tính:', '7,92 : 6 = [1,32]'),
+    QN('Tính:', '576 : 45 = [12,8]'),
+    QN('Tính:', '45,178 × 100 − 90,32 = [4427,48]', { sol: '45,178 × 100 = 4517,8' }),
+    QN('Tính:', '1880,8 : 8 − 192,8 = [42,3]', { sol: '1880,8 : 8 = 235,1' }),
+    QN('Tính:', '26,8 : 100 + 3,7 × 0,1 = [0,638]', { sol: '0,268 + 0,37 = 0,638' }),
+    QN('Tính:', '6,9 × 0,1 + 231,82 : 1000 = [0,92182]', { sol: '0,69 + 0,23182 = 0,92182' }),
+    QN('Tìm y:', '105 : y = 7,46 − 3,26    y = [25]', { sol: '105 : y = 4,2, nên y = 105 : 4,2 = 25' }),
+    QN('Tìm y:', '3,75 : y = 3 : 4    y = [5]', { sol: '3 : 4 = 0,75. y = 3,75 : 0,75 = 5' }),
+    QN('Ô tô đi trung bình mỗi phút 1,2 km. Đi 45 km thì hết:', '[37,5] phút', { vis: EM('🚗', 90), sol: '45 : 1,2 = 37,5 phút' }),
+  ] },
+  { id: 'q2b1b', tuan: 'q2b1', name: 'Tính hợp lý với số thập phân', kp: [
+    A5F('Ba tính chất hay dùng', 'Giao hoán, kết hợp: 2,5 × 34,19 × 4 = (2,5 × 4) × 34,19 = 341,9.<br>Phân phối: 2,5 × 6,3 + 2,5 × 3,7 = 2,5 × (6,3 + 3,7) = 25.<br>Mẹo: 23,7 × 4,22 = 2,37 × 42,2, khi dời dấu phẩy ở thừa số này sang trái thì dời ở thừa số kia sang phải.'),
+  ], qs: () => [
+    QN('Tính bằng cách hợp lý:', '0,25 × 1,25 × 8 × 0,4 = [1]', { sol: '(0,25 × 0,4) × (1,25 × 8) = 0,1 × 10 = 1' }),
+    QN('Tính bằng cách hợp lý:', '20,5 × 4,7 − 20,5 × 4,6 = [2,05]', { sol: '20,5 × (4,7 − 4,6) = 20,5 × 0,1' }),
+    QN('Tính bằng cách hợp lý:', '1,98 : 12 + 4,02 : 12 = [0,5]', { sol: '(1,98 + 4,02) : 12 = 6 : 12' }),
+    QN('Tính bằng cách hợp lý:', '213 : 1,5 − 198 : 1,5 = [10]', { sol: '(213 − 198) : 1,5 = 15 : 1,5' }),
+    QN('Tính bằng cách hợp lý:', '2,37 × 57,8 + 23,7 × 4,22 = [237]', { sol: '23,7 × 4,22 = 2,37 × 42,2. Vậy 2,37 × (57,8 + 42,2) = 2,37 × 100' }),
+    QN('Tính bằng cách hợp lý:', '12,4 × 52 − 124 × 4,2 = [124]', { sol: '124 × 4,2 = 12,4 × 42. Vậy 12,4 × (52 − 42) = 12,4 × 10' }),
+    QN('Tính bằng cách hợp lý:', '0,6 × 23,17 × 6 + 3 × 26,83 × 1,2 = [180]', { sol: '0,6 × 6 = 3,6 và 3 × 1,2 = 3,6. Vậy 3,6 × (23,17 + 26,83) = 3,6 × 50' }),
+    QN('Tính bằng cách hợp lý:', '0,8 × 23,6 × 3 − 4,8 × 1,8 = [48]', { sol: '0,8 × 3 = 2,4 và 4,8 × 1,8 = 2,4 × 3,6. Vậy 2,4 × (23,6 − 3,6) = 2,4 × 20' }),
+    QN('Tính nhanh:', '3 × (36,2 − 6,52) + 7 × 36,2 + 3 × 0,52 = [344]', { sol: '3 × 36,2 + 7 × 36,2 − 3 × 6,52 + 3 × 0,52 = 362 − 3 × 6 = 344' }),
+    QN('Tính nhanh:', '15,2 × 34,5 + 15,2 × 47,5 + 84,8 × 82 = [8200]', { sol: '15,2 × (34,5 + 47,5) = 15,2 × 82. Vậy (15,2 + 84,8) × 82 = 8200' }),
+    QN('Tính nhanh:', ['258,93 × (76,1 − 14,3) − 158,93 × (72 + 4,1) + 258,93 × 14,3', '= [7610]'], { sol: '258,93 × 76,1 − 258,93 × 14,3 + 258,93 × 14,3 − 158,93 × 76,1 = (258,93 − 158,93) × 76,1 = 7610' }),
+  ] },
+  { id: 'q2b1c', tuan: 'q2b1', name: 'Tìm y với số thập phân', kp: [
+    A5F('Gom y lại một chỗ', 'y × 3,6 + y × 6,4 = 18,9 → y × 10 = 18,9 → y = 1,89.<br>Chia cho 0,25 là nhân với 4; chia cho 0,5 là nhân với 2; chia cho 0,4 là nhân với 2,5.<br>9,4 : y + 5,3 : y = (9,4 + 5,3) : y.'),
+  ], qs: () => [
+    QN('Tìm y:', '0,4 × y = 0,6 × 10    y = [15]', { sol: '0,4 × y = 6, y = 15' }),
+    QN('Tìm y:', 'y + 1,59 = 12 × 2,5    y = [28,41]', { sol: 'y = 30 − 1,59' }),
+    QN('Tìm y:', 'y × 3,6 + y × 6,4 = 18,9    y = [1,89]'),
+    QN('Tìm y:', '9,4 : y + 5,3 : y = 14    y = [1,05]', { sol: '14,7 : y = 14, y = 14,7 : 14 = 1,05' }),
+    QN('Tìm y:', 'y : 0,25 + y × 11 = 1,8    y = [0,12]', { sol: 'y : 0,25 = y × 4. Vậy y × 15 = 1,8' }),
+    QN('Tìm y:', 'y : 0,4 − y : 0,5 = 1,2    y = [2,4]', { sol: 'y × 2,5 − y × 2 = y × 0,5 = 1,2' }),
+    QN('Tìm y:', '{11/12} : ({2/5} − {1/y}) = 2,5    y = [30]', { sol: '{2/5} − {1/y} = {11/12} : {5/2} = {11/30}. {1/y} = {12/30} − {11/30} = {1/30}' }),
+    QN('Tìm y:', '1 − (1,1 + y) : 8{1/10} = 0    y = [7]', { sol: '(1,1 + y) : 8,1 = 1, nên 1,1 + y = 8,1' }),
+    QN('Tìm y:', '(y + 4) : 0,5 + 1{2/3} = 13{2/3}    y = [2]', { sol: '(y + 4) : 0,5 = 12, y + 4 = 6' }),
+    QN('Tìm y:', '1,5 × y : 2 = 2{1/7}    y = [[20/7]]', { sol: '1,5 × y = {30/7}, y = {30/7} : {3/2} = {20/7}' }),
+    QN('Tìm x:', '0,44 × (x + x × 5 − {23/55}) + {3/14} × 2,24 = 1    x = [[4/15]]', { sol: '{3/14} × 2,24 = 0,48. 0,44 × (x × 6 − {23/55}) = 0,52, nên x × 6 − {23/55} = {13/11} = {65/55}. x × 6 = {88/55} = {8/5}' }),
+  ] },
+  { id: 'q2b1d', tuan: 'q2b1', name: 'Dãy số thập phân', kp: [
+    A5F('Dãy cách đều', 'Số số hạng = (số cuối − số đầu) : khoảng cách + 1.<br>Tổng = (số đầu + số cuối) × số số hạng : 2.<br>Ví dụ 2,3 + 2,7 + 3,1 + … + 24,7: có (24,7 − 2,3) : 0,4 + 1 = 57 số, tổng (2,3 + 24,7) × 57 : 2 = 769,5.'),
+  ], qs: () => [
+    QN('Dãy số 1,1; 2,2; 3,3; …; 108,9; 110,0.', 'Có [100] số hạng.     Số hạng thứ 30 là [33]', { sol: '110 : 1,1 = 100 số hạng. Số hạng thứ 30: 1,1 × 30 = 33' }),
+    QN('Dãy số 0,1; 0,01; 0,001; … Viết từ số hạng thứ nhất đến số hạng thứ 100:', 'Dùng [100] chữ số 1 và [5050] chữ số 0', { sol: 'Mỗi số hạng có một chữ số 1. Số hạng thứ k có k chữ số 0 (kể cả số 0 ở phần nguyên): 1 + 2 + … + 100 = 5050' }),
+    QN('Dãy 1,21; 1,23; 1,25; 1,27; …; 2,31.', 'Có [56] số     Tổng các số [98,56]', { sol: '(2,31 − 1,21) : 0,02 + 1 = 56. Tổng: (1,21 + 2,31) × 56 : 2 = 98,56' }),
+    QN('Tính hợp lý:', '2,3 + 2,7 + 3,1 + 3,5 + … + 24,3 + 24,7 = [769,5]'),
+    QN('Tính hợp lý:', '1,2 + 1,7 + 2,2 + 2,7 + … + 124,7 + 125,2 = [15736,8]', { sol: '(125,2 − 1,2) : 0,5 + 1 = 249 số. (1,2 + 125,2) × 249 : 2 = 15736,8' }),
+    QN('Tính hợp lý:', '10,1 + 11,2 + 12,3 + 13,4 + … + 93,7 + 94,8 = [4091,1]', { sol: '(94,8 − 10,1) : 1,1 + 1 = 78 số. (10,1 + 94,8) × 78 : 2 = 4091,1' }),
+    QN('Tìm x:', '(x + 0,5) + (x + 0,25) + (x + 0,125) + (x + 0,0625) = 1    x = [0,015625]', { sol: 'x × 4 + 0,9375 = 1, x × 4 = 0,0625' }),
+    QN('Tìm x:', '(x + 1,2) + (x + 1,5) + (x + 1,8) + … + (x + 5,7) = 103,2    x = [3]', { sol: 'Có (5,7 − 1,2) : 0,3 + 1 = 16 ngoặc. Tổng các số: (1,2 + 5,7) × 16 : 2 = 55,2. x × 16 = 48' }),
+    QN('Tìm x:', 'x × 0,1 + x × 0,3 + x × 0,5 + … + x × 21,7 = 2376,2    x = [2]', { sol: '0,1 + 0,3 + … + 21,7 có 109 số, tổng (0,1 + 21,7) × 109 : 2 = 1188,1. x = 2376,2 : 1188,1' }),
+  ] },
+  { id: 'q2b1e', tuan: 'q2b1', name: 'Toán có lời văn với số thập phân', qs: () => [
+    QN('Hai thùng có 214,5 lít dầu. Đổ 10,5 lít từ thùng một sang thùng hai thì thùng một bằng {2/3} thùng hai. Lúc đầu:', 'Thùng một [96,3] lít     Thùng hai [118,2] lít', { sol: 'Lúc sau thùng một: 214,5 : 5 × 2 = 85,8 lít. Lúc đầu: 85,8 + 10,5 = 96,3 lít.' }),
+    QN('Tổng hai số là 12,4. Số thứ nhất bằng {2/3} số thứ hai. Hai số là:', 'Thứ nhất [4,96]     Thứ hai [7,44]', { sol: '12,4 : 5 = 2,48. Số thứ nhất 2 phần, số thứ hai 3 phần.' }),
+    QN('Hình chữ nhật có chiều dài gấp rưỡi chiều rộng, chiều dài hơn chiều rộng 2,4 cm. Diện tích là:', '[34,56] cm²', { sol: 'Chiều dài hơn chiều rộng một nửa chiều rộng: rộng 4,8 cm, dài 7,2 cm.' }),
+    QN('Hình thoi có tổng hai đường chéo 112,5 cm. {1/3} đường chéo thứ nhất bằng {2/9} đường chéo thứ hai. Diện tích hình thoi là:', '[1518,75] cm²', { sol: 'Đường chéo thứ nhất bằng {2/3} đường chéo thứ hai: 45 cm và 67,5 cm. Diện tích: 45 × 67,5 : 2.' }),
+    QN('Tổng hai số thập phân là 22,5, hiệu là 1,22. Hai số là:', 'Số lớn [11,86]     Số bé [10,64]'),
+    QN('Hai số có thương là 2020 và hiệu là 201,9. Hai số là:', 'Số lớn [202]     Số bé [0,1]', { sol: 'Số lớn 2020 phần, số bé 1 phần. Hiệu 2019 phần = 201,9, một phần 0,1.' }),
+    QN('Hai số có tổng và thương đều bằng 0,25. Hai số là:', 'Số bị chia [0,05]     Số chia [0,2]', { sol: 'Thương 0,25 = {1/4}: số bị chia 1 phần, số chia 4 phần. Tổng 5 phần = 0,25.' }),
+    QN('Hiệu hai số thập phân là 36,84. Số lớn chia số bé được thương 3,4 và dư 0,024. Hai số là:', 'Số lớn [52,18]     Số bé [15,34]', { sol: 'Số lớn = số bé × 3,4 + 0,024. Hiệu: số bé × 2,4 + 0,024 = 36,84, số bé × 2,4 = 36,816.' }),
+    QN('Bao một nhiều hơn bao hai 25,4 kg gạo. Thêm vào mỗi bao 1,7 kg thì bao một gấp ba bao hai. Lúc đầu:', 'Bao một [36,4] kg     Bao hai [11] kg', { sol: 'Hiệu không đổi 25,4 kg = 2 lần bao hai lúc sau. Bao hai lúc sau 12,7 kg, lúc đầu 11 kg.' }),
+    QN('Tích hai số là 33,375. Tăng số thứ nhất thêm 1,2 thì tích là 40,875. Hai số ban đầu là:', 'Thứ nhất [5,34]     Thứ hai [6,25]', { sol: 'Tích tăng 7,5 = 1,2 × số thứ hai, số thứ hai 6,25. Số thứ nhất: 33,375 : 6,25.' }),
+    QN('Vườn chữ nhật dài hơn rộng 6,8 m. Bớt mỗi chiều 0,2 m thì chu vi mới gấp 5 lần chiều rộng mới. Diện tích vườn lúc đầu:', '[284,28] m²', { sol: 'Chu vi gấp 5 lần chiều rộng nên dài + rộng = 2,5 lần rộng: dài gấp rưỡi rộng. Hiệu 6,8 m = nửa chiều rộng mới: rộng mới 13,6 m, dài mới 20,4 m. Lúc đầu 13,8 m và 20,6 m.' }),
+    QN('Đội làm quãng đường AB trong 3 tuần. Tuần một làm 0,5 quãng đường, tuần hai làm 0,8 phần còn lại, tuần ba làm 3,5 km thì xong. AB dài:', '[35] km', { vis: EM('🛣️', 90), sol: 'Tuần hai: 0,8 × 0,5 = 0,4 quãng đường. Tuần ba: 0,1 quãng đường = 3,5 km.' }),
+  ] },
+  { id: 'q2b1f', tuan: 'q2b1', name: 'Dời dấu phẩy', kp: [
+    A5F('Dời dấu phẩy là nhân hoặc chia cho 10; 100; 1000', 'Sang phải 1 hàng: số gấp 10 lần. Sang trái 1 hàng: số giảm 10 lần.<br>Số giảm 10 lần thì giảm đi 9 phần (9 phần mười số cũ): dời sang trái một hàng mà số giảm 18,171 thì 0,9 × số đó = 18,171, số đó là 20,19.'),
+  ], qs: () => [
+    QC('Viết dấu phẩy vào giữa chữ số 2 và chữ số 0 của số 2019 thì số đó:', ['gấp 1000 lần', 'giảm 10 lần', 'giảm 100 lần', 'giảm 1000 lần'], 3, { sol: '2019 thành 2,019' }),
+    QC('Một số thập phân có hai chữ số ở phần thập phân. Bỏ dấu phẩy đi thì số đó:', ['gấp 10 lần', 'gấp 100 lần', 'giảm 100 lần', 'gấp 1000 lần'], 1),
+    QN('Điền số:', '13,52 gấp [10] lần 1,352     0,362 gấp [100] lần 0,00362'),
+    QN('Dời dấu phẩy sang trái một hàng thì số thập phân giảm đi 18,171. Số đó là:', '[20,19]', { sol: 'Số đó giảm đi 0,9 lần chính nó: 18,171 : 0,9' }),
+    QN('Dời dấu phẩy sang phải một hàng thì số thập phân tăng thêm 469,683. Số đó là:', '[52,187]', { sol: 'Số đó tăng thêm 9 lần chính nó: 469,683 : 9' }),
+    QN('Dời dấu phẩy sang trái hai hàng thì số thập phân giảm đi 210,177. Số đó là:', '[212,3]', { sol: 'Số đó giảm đi 0,99 lần chính nó: 210,177 : 0,99' }),
+    QN('Hiệu hai số là 115,7. Dời dấu phẩy của số bé sang phải một hàng rồi cộng với số lớn thì được 166,3. Hai số là:', 'Số lớn [120,3]     Số bé [4,6]', { sol: 'Số lớn + 10 lần số bé = 166,3 và số lớn − số bé = 115,7. Trừ đi: 11 lần số bé = 50,6.' }),
+    QN('Tổng hai số là 116,554. Dời dấu phẩy của số thứ nhất sang trái hai hàng thì được số thứ hai. Hai số là:', 'Thứ nhất [115,4]     Thứ hai [1,154]', { sol: 'Số thứ nhất gấp 100 lần số thứ hai: tổng 101 phần.' }),
+    QN('Hiệu hai số là 123,75. Dời dấu phẩy của số thứ nhất sang phải hai hàng thì được số thứ hai. Hai số là:', 'Thứ nhất [1,25]     Thứ hai [125]', { sol: 'Số thứ hai gấp 100 lần số thứ nhất: hiệu 99 phần.' }),
+    QN('Tổng ba số là 202,353. Dời dấu phẩy của số thứ nhất sang trái một hàng được số thứ hai, của số thứ hai sang trái một hàng được số thứ ba. Ba số là:', 'Thứ nhất [182,3]   Thứ hai [18,23]   Thứ ba [1,823]', { sol: 'Số thứ nhất 100 phần, số thứ hai 10 phần, số thứ ba 1 phần: tổng 111 phần.' }),
+    QN('Dời dấu phẩy của số A sang trái một hàng được số B, sang phải một hàng được số C. Tổng A, B, C là 135,975. Số A là:', 'A = [12,25]', { sol: 'A + 0,1 × A + 10 × A = 11,1 × A = 135,975' }),
+  ] },
+  { id: 'q2b1g', tuan: 'q2b1', name: 'Quên dấu phẩy. Gấp lên một số lần', qs: () => [
+    QN('Tổng một số tự nhiên và một số thập phân là 375,9. Một bạn quên dấu phẩy ở số thập phân nên cộng ra 627. Hai số là:', 'Số tự nhiên [348]     Số thập phân [27,9]', { sol: 'Số thập phân có 1 chữ số ở phần thập phân. Quên dấu phẩy là gấp nó lên 10 lần, tăng 9 lần nó: 627 − 375,9 = 251,1, số thập phân 27,9.' }),
+    QN('Tổng một số tự nhiên và một số thập phân là 534,3. Quên dấu phẩy thì được 3381. Hai số là:', 'Số tự nhiên [218]     Số thập phân [316,3]', { sol: '3381 − 534,3 = 2846,7 = 9 lần số thập phân.' }),
+    QN('Tổng một số thập phân và một số tự nhiên là 47,5. Quên dấu phẩy thì được 160. Hai số là:', 'Số thập phân [12,5]     Số tự nhiên [35]', { sol: '160 − 47,5 = 112,5 = 9 lần số thập phân.' }),
+    QN('Hiệu của số tự nhiên với số thập phân là 80,5. Quên dấu phẩy thì được 40. Hai số là:', 'Số tự nhiên [85]     Số thập phân [4,5]', { sol: 'Quên dấu phẩy làm số trừ gấp 10 lần, hiệu giảm 9 lần số thập phân: 80,5 − 40 = 40,5.' }),
+    QN('Lấy số tự nhiên trừ số thập phân có một chữ số thập phân, bạn đặt tính nhầm làm số tự nhiên giảm 10 lần nên kết quả giảm đi 412,2. Số tự nhiên là:', '[458]', { sol: 'Số tự nhiên giảm 10 lần thì giảm đi 0,9 lần nó: 412,2 : 0,9 = 458' }),
+    QN('Tổng hai số là 22,04. Gấp số thứ nhất lên 3 lần, số thứ hai lên 5 lần thì tổng là 84,6. Hai số là:', 'Thứ nhất [12,8]     Thứ hai [9,24]', { sol: 'Nếu cả hai gấp 3 lần thì tổng 66,12. Còn 84,6 − 66,12 = 18,48 là 2 lần số thứ hai.' }),
+    QN('Hiệu hai số là 7,9. Gấp số lớn lên 4 lần, giữ nguyên số bé thì hiệu là 46. Hai số là:', 'Số lớn [12,7]     Số bé [4,8]', { sol: 'Hiệu tăng 46 − 7,9 = 38,1 = 3 lần số lớn.' }),
+    QN('Hiệu hai số là 60,7. Gấp số trừ lên 2 lần thì được số lớn hơn số bị trừ 28,8. Hai số là:', 'Số bị trừ [150,2]     Số trừ [89,5]', { sol: 'Số trừ × 2 − số bị trừ = 28,8 và số bị trừ − số trừ = 60,7. Cộng lại: số trừ = 89,5.' }),
+    QN('Tổng hai số là 60,9. Dời dấu phẩy của số bé sang phải một hàng rồi trừ đi số lớn thì được 210,8. Hai số là:', 'Số lớn [36,2]     Số bé [24,7]', { sol: '10 lần số bé − số lớn = 210,8, cộng với tổng: 11 lần số bé = 271,7.' }),
+    QN('Tổng hai số là 76,8. Dời dấu phẩy của số bé sang trái một hàng rồi lấy số lớn trừ đi thì được 37,64. Hai số là:', 'Số lớn [41,2]     Số bé [35,6]', { sol: 'Tổng trừ hiệu: số bé + 0,1 số bé = 39,16, số bé 35,6.' }),
+  ] },
+  { id: 'q2b1kt', tuan: 'q2b1', test: 1, name: 'Kiểm tra Bài 1', short: 'Kiểm tra Bài 1', qs: () => [
+    QN('Tính:', '2,5 × 8,4 + 16,27 = [37,27]'),
+    QN('Tính:', '0,18621 × 1000 + 318,02 = [504,23]'),
+    QN('Tính bằng cách hợp lý:', '1,07 × 7,1 + 1,07 × 2,9 = [10,7]'),
+    QN('Tính nhanh:', ['497,625 − 215,46 × (2 × 15,9 − 6) + 215,46 × 2 × 15,9 − 215,46 × 6', '= [497,625]'], { sol: '215,46 × (−25,8 + 31,8 − 6) = 0' }),
+    QN('Tính:', '1{1/6} − 0,6 + {16/30} = [1,1]', { sol: '{35/30} − {18/30} + {16/30} = {33/30} = 1,1' }),
+    QN('Tính:', '3,12 × {1/2} + 1,6 × {3/4} − 3,6 × {5/9} = [0,76]', { sol: '1,56 + 1,2 − 2 = 0,76' }),
+    QN('Tính:', '1 : {17,5 × 24 + 13,4 × 24 − 7,9 × 24/1 + 4 + 7 + … + 55 + 58 − 39 × 11} = [[7/24]]', { sol: 'Tử: 24 × 23 = 552. Mẫu: 590 − 429 = 161 = 7 × 23. 1 : {552/161} = {161/552} = {7/24}' }),
+    QS('So sánh:', ['A = 2,193 × 219,9     B = 21,96 × 21,96', 'A [<] B'], ['>', '<', '='], { sol: 'A = 21,93 × 21,99 = (21,96 − 0,03) × (21,96 + 0,03) = B − 0,03 × 0,03' }),
+    QN('Hai số có thương và hiệu đều bằng 0,5. Hai số là:', 'Số bị chia [0,5]     Số chia [1]', { sol: 'Số bị chia bằng nửa số chia, hiệu cũng là nửa số chia = 0,5.' }),
+    QN('Cho số 21,89. Xóa hai chữ số ở phần thập phân thì số đó giảm đi:', '[0,89]', { sol: '21,89 thành 21' }),
+  ] },
+
+  /* ── BÀI 2 ── */
+  { id: 'q2b2a', tuan: 'q2b2', name: 'Viết và tính tỉ số phần trăm', kp: [
+    A5F('Phần trăm là phân số có mẫu số 100', '{5/100} = 5%;  {125/100} = 125%;  1 = 100%.<br>Số thập phân sang phần trăm: dời dấu phẩy sang phải 2 hàng: 0,345 = 34,5%.<br>Phân số sang phần trăm: {7/20} = {35/100} = 35%, hoặc {1/4} = 0,25 = 25%.<br>Phần trăm sang số thập phân: chia cho 100: 24% = 0,24.'),
+  ], qs: () => [
+    QN('Viết thành tỉ số phần trăm:', '0,405 = [40,5]%     1,26 = [126]%'),
+    QN('Viết thành tỉ số phần trăm:', '{7/8} = [87,5]%     {27/12} = [225]%', { sol: '{7/8} = 0,875.  {27/12} = 2,25' }),
+    QN('Viết thành tỉ số phần trăm:', '1{4/125} = [103,2]%', { sol: '1{4/125} = 1{32/1000} = 1,032' }),
+    QN('Viết thành số thập phân:', '12,24% = [0,1224]     1024,2% = [10,242]'),
+    QN('Viết thành phân số tối giản:', '37,5% = [[3/8!]]', { sol: '{375/1000} = {3/8}' }),
+    QN('Viết thành phân số tối giản:', '220% = [[11/5!]]     48% = [[12/25!]]'),
+    QN('Tính (kết quả dạng %):', '2,5% + 7,25% + 18,5% = [28,25]%'),
+    QN('Tính (kết quả dạng số thập phân):', '15% × 60% = [0,09]     102% : 60% = [1,7]', { sol: '0,15 × 0,6 = 0,09.  1,02 : 0,6 = 1,7' }),
+    QN('Tính (kết quả dạng số thập phân):', '396% : 15 = [0,264]     52% : 104% = [0,5]'),
+    QN('Tính:', '12 : {3/4} + 75% × {1/2} − 16 × 50% = [8,375]', { sol: '16 + 0,375 − 8 = 8,375' }),
+    QN('Tính:', '4,25 − 3{1/2} + 65% : 260% = [1]', { sol: '0,65 : 2,6 = 0,25.  4,25 − 3,5 + 0,25 = 1' }),
+    QN('Tìm x:', 'x : 20% + 1,2 = 12 : 0,4    x = [5,76]', { sol: 'x : 0,2 = 28,8, x = 5,76' }),
+    QN('Tìm x:', 'x : 30% + 1,15 = 1,15 × 101    x = [34,5]', { sol: 'x : 0,3 = 1,15 × 100 = 115, x = 34,5' }),
+  ] },
+  { id: 'q2b2b', tuan: 'q2b2', name: 'Tìm tỉ số phần trăm của hai số', kp: [
+    A5F('Tỉ số phần trăm của a và b', 'Tìm thương a : b rồi nhân với 100 và viết thêm %.<br>Lớp có 24 nữ và 16 nam: nữ chiếm 24 : 40 = 0,6 = 60% cả lớp, nam chiếm 100% − 60% = 40%.'),
+  ], qs: () => [
+    QN('Tìm tỉ số phần trăm:', 'của 0,17 và 4 là [4,25]%     của 1,3 và 260 là [0,5]%'),
+    QN('Cắt sợi dây thành hai đoạn: đoạn một dài 27 cm, đoạn hai dài hơn đoạn một 6 cm. Đoạn hai bằng bao nhiêu phần trăm sợi dây?', '[55]%', { sol: 'Đoạn hai 33 cm, cả sợi dây 60 cm. 33 : 60 = 0,55' }),
+    QN('Số nam bằng {1/3} số nữ, nữ nhiều hơn nam 16 bạn. Số nam chiếm bao nhiêu phần trăm cả lớp?', '[25]%', { sol: 'Nam 1 phần, nữ 3 phần, cả lớp 4 phần: 1 : 4 = 25%' }),
+    QN('Kế hoạch bán 1 200 kg gạo, thực tế bán 1 500 kg.', 'Đạt [125]% kế hoạch, vượt [25]%', { vis: EM('🌾', 90), sol: '1 500 : 1 200 = 1,25' }),
+    QN('Túi có 10 bi đỏ, 20 bi trắng, 50 bi xanh.', 'Bi đỏ [12,5]%   Bi xanh [62,5]%   Không phải bi đỏ [87,5]%', { sol: 'Có 80 viên. 10 : 80 = 12,5%.  50 : 80 = 62,5%' }),
+    QN('Cuốn sách giá 50 000 đồng được giảm còn 35 000 đồng. Sách được giảm giá:', '[30]%', { vis: EM('📕', 90), sol: 'Giảm 15 000 : 50 000 = 0,3' }),
+    QN('Vườn có {1/3} số cây là cam, {1/6} là quýt, còn lại 15 cây bưởi. Bưởi chiếm:', '[50]%', { sol: '1 − {1/3} − {1/6} = {1/2}' }),
+    QN('Thư viện có sách giáo khoa chiếm {1/4}, sách khoa học gấp rưỡi sách giáo khoa, còn lại 750 cuốn văn học.', 'Tổng số sách [2000]     Khoa học chiếm [37,5]%', { vis: EM('📚', 90), sol: 'Khoa học {3/8}, văn học 1 − {1/4} − {3/8} = {3/8} = 750 cuốn.' }),
+    QN('Ngày 1 An đọc 20% số trang, ngày 2 đọc 37,5% số trang còn lại, ngày 3 đọc nốt 50 trang.', 'Sách có [100] trang.  Ngày 2 so với ngày 3: [60]%   so với ngày 1: [150]%', { sol: 'Ngày 2 đọc 37,5% × 80% = 30% số trang, ngày 3 đọc 50% = 50 trang. Ngày 1: 20, ngày 2: 30.' }),
+    QN('Tỉ số phần trăm số nam và số nữ lớp 5A là 75%, lớp có 28 bạn. Số nam là:', '[12] bạn', { sol: '75% = {3/4}: nam 3 phần, nữ 4 phần.' }),
+    QN('Tỉ số phần trăm số nam và số nữ là 125%, nam nhiều hơn nữ 4 bạn. Số nam là:', '[20] bạn', { sol: '125% = {5/4}: hiệu 1 phần = 4 bạn.' }),
+    QN('Mua bóng đá và bóng rổ hết 200 000 đồng. 20% giá bóng đá bằng {1/3} giá bóng rổ. Bóng rổ giá:', '[75 000] đồng', { vis: EM('🏀', 90), sol: '{1/5} bóng đá = {1/3} bóng rổ: bóng đá 5 phần, bóng rổ 3 phần.' }),
+  ] },
+  { id: 'q2b2c', tuan: 'q2b2', name: 'Tìm a% của một số. Tìm một số khi biết a%', kp: [
+    A5F('Hai dạng cơ bản', 'Tìm a% của X: lấy X × a%. Ví dụ 37,5% của 280 cây là 280 × 37,5% = 105 cây.<br>Biết b% của một số là Y: số đó bằng Y : b%. Ví dụ 40% quãng đường là 160 km thì quãng đường là 160 : 40% = 400 km.'),
+  ], qs: () => [
+    QN('Điền số:', '7% của 321 là [22,47]     125% của [480] là 600'),
+    QN('Điền số:', '2,6% của [125] là 3,25     23% của [150] là 34,5'),
+    QN('Thùng có 275 quả táo, 12% bị hỏng. Số táo không hỏng là:', '[242] quả', { vis: EM('🍎', 90), sol: '275 × 88% = 242' }),
+    QN('Túi có 1 800 viên bi: 48% bi xanh, 24,5% bi đỏ, còn lại bi vàng.', 'Xanh [864]   Đỏ [441]   Vàng [495]'),
+    QN('Có 100 kg gạo. Lần đầu bán 25%, lần sau bán 60% số còn lại. Còn lại:', '[30] kg', { sol: 'Sau lần đầu còn 75 kg, lần sau bán 45 kg.' }),
+    QN('Vườn 900 cây: cam chiếm 75%, xoài bằng 20% số cam, còn lại là táo. Số cây táo:', '[90] cây', { sol: 'Cam 675, xoài 135.' }),
+    QN('Hầm có 180 xe: ô tô chiếm 5%, xe máy gấp 8 lần xe đạp điện.', 'Ô tô [9]   Xe máy [152]   Xe đạp điện [19]', { sol: 'Còn 171 xe = 9 phần.' }),
+    QN('Tổ một trồng 62,5% số cây, tổ hai 25%, tổ ba trồng 80 cây. Ba tổ trồng:', '[640] cây', { vis: EM('🌳', 90), sol: 'Tổ ba: 12,5% = 80 cây.' }),
+    QN('An xin được kẹo: 50% là sô-cô-la, 30% là kẹo sữa, còn lại 6 cái kẹo dẻo. An có:', '[30] cái kẹo', { vis: EM('🍬', 90), sol: '20% = 6 cái.' }),
+    QN('Bể đang chứa nửa bể nước. Đổ thêm 5 lít thì bể chứa 75%. Bể chứa tối đa:', '[20] lít', { sol: '75% − 50% = 25% = 5 lít.' }),
+    QN('Công ty làm được 4 120 đôi giày, vượt kế hoạch 3%. Kế hoạch là:', '[4000] đôi', { sol: '4 120 : 103%' }),
+    QN('Tủ sách: sách giáo khoa chiếm 48%, sách tham khảo bằng 50% sách giáo khoa, còn lại 14 truyện tranh. Tủ có:', '[50] cuốn', { sol: 'Tham khảo 24%, truyện 28% = 14 cuốn.' }),
+    QN('Bán gạo trong 3 ngày: ngày 1 bán 30% số gạo, ngày 2 bằng 150% ngày 1, ngày 3 ít hơn ngày 1 là 24 kg. Cả 3 ngày bán:', '[480] kg', { sol: 'Ngày 2: 45%. Ba ngày: 30% + 45% + 30% − 24 kg = 100%, nên 5% = 24 kg.' }),
+    QN('Ô tô chạy AB trong 3 giờ: giờ đầu 40% quãng đường, giờ hai 40% quãng đường còn lại và thêm 4 km, giờ ba 50 km. AB dài:', '[150] km', { vis: EM('🚗', 90), sol: 'Giờ hai: 24% + 4 km. Giờ ba: 36% − 4 km = 50 km, nên 36% = 54 km.' }),
+  ] },
+  { id: 'q2b2d', tuan: 'q2b2', name: 'Phần trăm: hình chữ nhật và bài nâng cao', kp: [
+    A5F('Coi số ban đầu là 100%', 'Chiều dài tăng 20%: còn 120%. Chiều rộng giảm 15%: còn 85%.<br>Diện tích mới: 120% × 85% = 102% diện tích cũ, tức tăng 2%.<br>Nếu tăng 2% là 20 cm² thì diện tích lúc đầu là 20 : 2% = 1 000 cm².'),
+  ], qs: () => [
+    QN('Tăng chiều dài 20%, giảm chiều rộng 30% thì diện tích giảm 32 m². Diện tích hình chữ nhật là:', '[200] m²', { sol: '120% × 70% = 84%: giảm 16% = 32 m².' }),
+    QN('Giảm chiều dài 2,4 m và tăng chiều rộng 30% thì diện tích mới hơn diện tích cũ 4%. Chiều dài mới là:', '[9,6] m', { sol: 'Chiều dài mới × 130% = chiều dài cũ × 104%, nên chiều dài mới = 80% chiều dài cũ. 20% = 2,4 m: cũ 12 m.' }),
+    QN('Tăng chiều dài 5%, chiều rộng 10% thì diện tích tăng 124 cm². Diện tích ban đầu:', '[800] cm²', { sol: '105% × 110% = 115,5%: tăng 15,5% = 124 cm².' }),
+    QC('Tăng chiều dài thêm 10% và bớt chiều rộng đi 10% thì diện tích:', ['không đổi', 'tăng 1%', 'giảm 1%', 'giảm 10%'], 2, { sol: '110% × 90% = 99%' }),
+    QN('Vườn chữ nhật 500 m². Giảm chiều dài 20%, tăng chiều rộng 20% thì diện tích giảm:', '[20] m²', { sol: '80% × 120% = 96%: giảm 4%.' }),
+    QN('Tăng chiều rộng thêm 12,8 m, giảm chiều dài 15% thì diện tích tăng 2%. Chiều rộng ban đầu:', '[64] m', { sol: 'Chiều rộng mới × 85% = chiều rộng cũ × 102%, nên chiều rộng mới = 120% chiều rộng cũ. 20% = 12,8 m.' }),
+    QN('Nam chiếm 40% cả lớp. 4 bạn nam chuyển đi thì số nam bằng {1/3} số học sinh cả lớp. Lúc đầu có bao nhiêu nam?', '[16] bạn', { sol: 'Gọi cả lớp là a: {2/5} × a − 4 = {1/3} × (a − 4), a = 40.' }),
+    QN('Số hộp sữa loại I ít hơn loại II 12,5%, nhưng mỗi hộp loại I nhiều sữa hơn loại II 8%. Tổng lượng sữa loại I ít hơn loại II:', '[5,5]%', { sol: '87,5% × 108% = 94,5%' }),
+    QN('62,5% tuổi anh hơn 75% tuổi em 2 tuổi; 50% tuổi anh hơn 37,5% tuổi em 7 tuổi.', 'Anh [32] tuổi     Em [24] tuổi', { sol: 'Nhân điều thứ hai với 2: tuổi anh − 75% tuổi em = 14. Trừ điều thứ nhất: 37,5% tuổi anh = 12.' }),
+  ] },
+  { id: 'q2b2kt', tuan: 'q2b2', test: 1, name: 'Kiểm tra tỉ số phần trăm', short: 'Kiểm tra %', qs: () => [
+    QN('Tính (kết quả dạng %):', '22% + 45% = [67]%     125% − 15% = [110]%'),
+    QN('Tính (kết quả dạng số thập phân):', '12% × 40 = [4,8]     30 : 50% = [60]'),
+    QN('Tính:', '75% × 4 + 22,5 : 3 − 1{3/5} = [8,9]', { sol: '3 + 7,5 − 1,6' }),
+    QN('Tìm x:', '125% × x = 1,9 − 1,5    x = [0,32]'),
+    QN('Tìm tỉ số phần trăm:', 'của 24 và 50 là [48]%     của 19 và 20 là [95]%'),
+    QN('Lớp 5C có 16 bạn nam, chiếm 40% số học sinh. Lớp 5C có:', '[40] học sinh', { sol: '16 : 40%' }),
+    QC('Tăng chiều dài 20% và giảm chiều rộng 20% thì diện tích hình chữ nhật:', ['không đổi', 'giảm 4%', 'tăng 4%', 'giảm 20%'], 1, { sol: '120% × 80% = 96%' }),
+    QN('Cạnh hình vuông tăng thêm 20% thì diện tích tăng:', '[44]%', { sol: '120% × 120% = 144%' }),
+    QN('Một số giảm đi 20% thì phải tăng số mới thêm bao nhiêu phần trăm để lại được số cũ?', '[25]%', { sol: 'Số mới là 80% = {4/5} số cũ. Muốn về số cũ phải nhân {5/4}, tức tăng 25%.' }),
+    QN('Khối lượng công việc tăng 50% nhưng năng suất chỉ tăng 25%. Phải tăng số công nhân thêm:', '[20]%', { sol: '150% : 125% = 120%' }),
+  ] },
+
+  /* ── BÀI 2 (tiếp) ── */
+  { id: 'q2b2e', tuan: 'q2b2b', name: 'Bài toán bán hàng: lãi, lỗ', kp: [
+    A5F('Lãi, lỗ tính theo tiền vốn', 'Mua 40 000 đồng, bán 55 000 đồng: lãi 15 000 : 40 000 = 30%.<br>Tăng giá 10%: giá mới = 110% giá cũ. Giảm giá 5%: giá mới = 95% giá cũ.'),
+    A5F('Coi giá vốn là 100%', 'Bán {4/5} số hàng lãi 20%: thu {4/5} × 120% = 96%.<br>Bán phần còn lại lỗ 20%: thu {1/5} × 80% = 16%.<br>Tổng thu 112% giá vốn, cửa hàng lãi 12%.'),
+  ], qs: () => [
+    QN('Bán 5 chiếc đồng hồ lãi 2 200 000 đồng, tiền lãi bằng 25% tiền vốn. Giá vốn mỗi chiếc:', '[1 760 000] đồng', { vis: EM('⌚', 90), sol: 'Vốn: 2 200 000 : 25% = 8 800 000 đồng cho 5 chiếc.' }),
+    QN('Bán hết hàng thu 34 500 000 đồng, lãi 25% so với vốn. Tiền vốn là:', '[27 600 000] đồng', { sol: '34 500 000 : 125%' }),
+    QN('Vay 20 000 000 đồng, lãi 1% mỗi tháng, lãi tháng trước nhập vào vốn tháng sau. Sau 3 tháng phải trả:', '[20 606 020] đồng', { sol: '20 000 000 × 1,01 × 1,01 × 1,01' }),
+    QN('Ti vi giá 25 000 000 đồng được giảm giá hai lần liên tiếp, mỗi lần 10% so với giá trước đó. Giá sau hai lần giảm:', '[20 250 000] đồng', { vis: EM('📺', 90), sol: '25 000 000 × 90% × 90%' }),
+    QC('Ngày 2 bán hoa tăng 12% so với ngày 1, ngày 3 giảm 12% so với ngày 2. Ngày nào bán nhiều hoa hơn?', ['Ngày thứ nhất', 'Ngày thứ ba', 'Bằng nhau'], 0, { vis: EM('💐', 90), sol: 'Ngày 3 bằng 112% × 88% = 98,56% ngày 1.' }),
+    QN('Hạ giá sách 20% mà vẫn lãi 12%. Ngày thường không hạ giá thì lãi:', '[40]%', { sol: 'Giá hạ = 80% giá thường = 112% giá vốn. Giá thường = 112% : 80% = 140% giá vốn.' }),
+    QN('Bánh hạ giá 20%, rồi hạ thêm 15% giá đã hạ mới bán hết, vẫn lãi 15,6%. Nếu bán hết trong Tết (chưa hạ giá) thì lãi:', '[70]%', { sol: 'Giá cuối = 80% × 85% = 68% giá Tết = 115,6% giá vốn. Giá Tết = 115,6% : 68% = 170%.' }),
+    QN('Bán một món hàng lãi 20% so với giá bán. So với giá mua thì lãi:', '[25]%', { sol: 'Giá mua = 80% giá bán. Lãi 20 : 80 = 25%.' }),
+    QN('Nhập 2,5 tấn cam giá 15 000 đồng/kg, vận chuyển hết 2 500 000 đồng, 12% số cam bị hỏng. Muốn lãi 10% thì bán số cam còn lại giá mỗi ki-lô-gam:', '[20 000] đồng', { vis: EM('🍊', 90), sol: 'Vốn: 37 500 000 + 2 500 000 = 40 000 000. Cần thu 44 000 000. Còn 2 200 kg cam.' }),
+    QC('Giá hoa ngày Tết tăng 20% so với tháng 11, tháng Giêng lại giảm 20% so với ngày Tết. Giá tháng Giêng bằng bao nhiêu phần trăm giá tháng 11?', ['100%', '96%', '104%', '80%'], 1, { sol: '120% × 80% = 96%' }),
+    QN('Xe đạp giá 1 600 000 đồng. Xe thứ nhất giảm 15%, xe thứ hai giảm 30%. Mua hai xe thì tiết kiệm được:', '[720 000] đồng', { vis: EM('🚲', 90), sol: '1 600 000 × (15% + 30%)' }),
+    QN('Gửi tiết kiệm 60 000 000 đồng, lãi 0,5% mỗi tháng.', 'Sau 1 tháng lãi [300 000] đồng.  Sau 2 tháng lãi [601 500] đồng', { sol: 'Tháng 2 tính lãi trên 60 300 000 đồng: 301 500 đồng.' }),
+    QN('Gửi tiết kiệm lãi 0,75% mỗi tháng, sau một tháng được 450 000 đồng tiền lãi.', 'Tiền gốc [60 000 000] đồng.  Sau 2 tháng có cả gốc và lãi [60 903 375] đồng', { sol: 'Gốc: 450 000 : 0,75%. Sau 2 tháng: 60 000 000 × 1,0075 × 1,0075.' }),
+    QN('Mua sữa giá niêm yết 360 000 đồng/hộp, được giảm 15%. Đem bán lại lãi {1/3} giá mua, khi đó đã giảm 20% so với giá niêm yết mới. Giá niêm yết mới:', '[510 000] đồng', { sol: 'Giá mua: 306 000. Giá bán: 408 000 = 80% giá niêm yết mới.' }),
+    QN('Bán {2/5} số hàng lãi 20% so với giá mua, số còn lại lỗ 10%. Bán hết hàng thì cửa hàng lãi:', '[2]%', { sol: '{2/5} × 120% + {3/5} × 90% = 48% + 54% = 102%' }),
+  ] },
+  { id: 'q2b2f', tuan: 'q2b2b', name: 'Pha trộn dung dịch. Hạt tươi, hạt khô', kp: [
+    A5F('Pha trộn: lượng chất tan không đổi khi đổ thêm nước', '120 g nước cam chứa 15% cam có 18 g cam. Muốn còn 10% cam thì dung dịch nặng 18 : 10% = 180 g, phải thêm 60 g nước.'),
+    A5F('Phơi khô: lượng thuần hạt không đổi', 'Phơi 360 kg thóc chứa 30% nước: thuần hạt 70% = 252 kg.<br>Thóc khô chứa 10% nước nên thuần hạt chiếm 90%: thóc khô nặng 252 : 90% = 280 kg.'),
+  ], qs: () => [
+    QN('Pha 4 kg muối với bao nhiêu ki-lô-gam nước lã để được nước muối 20%?', '[16] kg', { sol: 'Dung dịch: 4 : 20% = 20 kg.' }),
+    QN('Đổ thêm 50 g muối vào bình 450 g nước muối 10%. Bình mới chứa:', '[19]% muối', { sol: 'Muối: 45 + 50 = 95 g trong 500 g.' }),
+    QN('Nước biển chứa 5% muối. Đổ thêm vào 150 kg nước biển bao nhiêu nước lã để được dung dịch 2% muối?', '[225] kg', { vis: EM('🌊', 90), sol: 'Muối 7,5 kg. Dung dịch mới: 7,5 : 2% = 375 kg.' }),
+    QN('Bình 550 g nước muối 20%. Đổ thêm bao nhiêu nước cất để được nước muối 10%?', '[550] g', { sol: 'Muối 110 g, dung dịch mới 1 100 g.' }),
+    QN('Pha 650 g nước chanh 12% với 350 g nước chanh 15% thì được dung dịch chứa:', '[13,05]% chanh', { vis: EM('🍋', 90), sol: '78 + 52,5 = 130,5 g chanh trong 1 000 g.' }),
+    QN('Trộn 35 tấn quặng chứa 72% sắt với 15 tấn quặng chứa 40% sắt. Hỗn hợp chứa:', '[62,4]% sắt', { sol: '25,2 + 6 = 31,2 tấn sắt trong 50 tấn.' }),
+    QN('50 tấn quặng chứa 55% sắt, trộn thêm 30 tấn quặng thì có tất cả 35 tấn sắt. Quặng thêm vào chứa:', '[25]% sắt', { sol: 'Sắt thêm vào: 35 − 27,5 = 7,5 tấn trong 30 tấn.' }),
+    QN('Hạt tươi chứa 55% nước. 300 kg hạt tươi phơi khô nhẹ đi 50 kg. Hạt khô chứa:', '[46]% nước', { sol: 'Thuần hạt 135 kg. Hạt khô 250 kg, nước 115 kg.' }),
+    QN('Cỏ tươi chứa 55% nước, cỏ khô chứa 10% nước. Phơi 150 kg cỏ tươi được:', '[75] kg cỏ khô', { vis: EM('🌾', 90), sol: 'Thuần cỏ: 150 × 45% = 67,5 kg = 90% cỏ khô.' }),
+    QN('Hạt tươi chứa 48% nước, hạt khô chứa 10%. Phơi 1,08 tấn hạt tươi được:', '[624] kg hạt khô', { sol: 'Thuần hạt: 1 080 × 52% = 561,6 kg. 561,6 : 90%.' }),
+    QN('Hạt tươi chứa 15% nước, hạt khô chứa 10%. Muốn có 340 kg hạt khô cần phơi:', '[360] kg hạt tươi', { sol: 'Thuần hạt: 340 × 90% = 306 kg = 85% hạt tươi.' }),
+    QN('Phơi 500 kg hạt tươi chứa 20% nước thì khối lượng giảm 60 kg. Tỉ số phần trăm giữa nước và thuần hạt trong hạt khô là:', '[10]%', { sol: 'Thuần hạt 400 kg. Hạt khô 440 kg, nước 40 kg.' }),
+    QN('Cà phê tươi chứa 22% nước. Phơi 1,4 tấn cà phê tươi để cà phê khô chỉ còn 4% nước thì phải làm bay hơi:', '[262,5] kg nước', { vis: EM('☕', 90), sol: 'Thuần hạt 1 092 kg. Cà phê khô: 1 092 : 96% = 1 137,5 kg.' }),
+    QN('Gỗ tươi chứa 65% nước, gỗ khô còn 15% nước. Sấy 3,4 tấn gỗ tươi thì nước bay hơi:', '[2000] kg', { vis: EM('🪵', 90), sol: 'Thuần gỗ: 3 400 × 35% = 1 190 kg. Gỗ khô: 1 190 : 85% = 1 400 kg.' }),
+  ] },
+  { id: 'q2b2g', tuan: 'q2b2b', name: 'Dân số. Bài toán phần trăm khác', kp: [
+    A5F('Dân số năm sau = dân số năm trước + phần trăm tăng của năm trước', '78 000 000 người, mỗi năm tăng 2%:<br>Sau 1 năm: 78 000 000 × 102% = 79 560 000 người.<br>Sau 2 năm: 79 560 000 × 102% = 81 151 200 người.'),
+  ], qs: () => [
+    QN('Dân số đầu năm 2018 khoảng 95 triệu, đầu năm 2019 khoảng 96,9 triệu.', 'Tăng [2]%.  Tăng tiếp như vậy thì đầu năm 2020 có [98 838 000] người', { sol: '1,9 : 95 = 2%. 96 900 000 × 102%.' }),
+    QN('Xã có 10 000 người, mỗi năm tăng 3%. Sau một năm xã có:', '[10 300] người'),
+    QN('Dân số tỉnh đầu năm 2019 là 3 360 000 người, tăng 5% so với đầu năm 2018. Đầu năm 2018 có:', '[3 200 000] người', { sol: '3 360 000 : 105%' }),
+    QN('Năm 2016 quận có 560 000 người, tăng 12% so với năm 2015. Nếu tăng 15% so với năm 2015 thì năm 2016 có:', '[575 000] người', { sol: 'Năm 2015: 560 000 : 112% = 500 000. 500 000 × 115%.' }),
+    QN('Tỉnh có 2 triệu dân, mỗi năm tăng 5%. Hai năm sau tỉnh có:', '[2 205 000] người'),
+    QN('Nhà máy có 2 000 công nhân, mỗi năm tuyển thêm 10% so với năm trước. Sau ba năm có:', '[2662] công nhân', { sol: '2 000 → 2 200 → 2 420 → 2 662' }),
+    QN('Một số tăng thêm 25% thì phải giảm số mới đi bao nhiêu phần trăm để lại được số cũ?', '[20]%', { sol: 'Số mới bằng {5/4} số cũ. Số cũ bằng {4/5} số mới, tức giảm 20%.' }),
+    QN('Đầu năm lớp 5A có 40% là nam. Học kì II có thêm 1 nam và 4 nữ thì số nam bằng 60% số nữ. Đầu năm lớp có:', '[35] học sinh', { sol: 'Nam bằng {2/3} nữ: nam 2 × a, nữ 3 × a. 2 × a + 1 = 60% × (3 × a + 4), a = 7.' }),
+    QN('Giá sách 3 ngăn: ngăn một bằng 66{2/3}% ngăn ba, ngăn hai bằng 75% ngăn một, ngăn ba nhiều hơn ngăn hai 45 quyển. Giá có:', '[195] quyển', { vis: EM('📚', 90), sol: '66{2/3}% = {2/3}. Ngăn hai = {3/4} × {2/3} = {1/2} ngăn ba. {1/2} ngăn ba = 45: ngăn ba 90, ngăn một 60, ngăn hai 45.' }),
+    QN('Buổi sáng: 40% là học sinh lớp 6, 36% lớp 7, còn lại lớp 8. Buổi chiều: lớp 6 giảm 75%, lớp 7 tăng 25%, lớp 8 tăng 75%. Buổi chiều so với buổi sáng giảm:', '[3]%', { sol: 'Lớp 6: 40% × 25% = 10%. Lớp 7: 36% × 125% = 45%. Lớp 8: 24% × 175% = 42%. Tổng 97%.' }),
+  ] },
+
+  /* ── BÀI 3 ── */
+  { id: 'q2b3a', tuan: 'q2b3', name: 'Hai hiệu số (ôn tập)', kp: [
+    A5F('Nhắc lại cách giải', 'Mỗi em 3 quyển thì thừa 4, mỗi em 4 quyển thì thiếu 4.<br>Chênh mỗi em: 1 quyển. Chênh cả nhóm: 4 + 4 = 8 quyển.<br>Số em: 8 : 1 = 8. Số vở: 3 × 8 + 4 = 28.'),
+  ], qs: () => [
+    QN('Mỗi em 6 chiếc kẹo thì thừa 4 chiếc, mỗi em 8 chiếc thì thiếu 6 chiếc.', 'Số em [5]     Số kẹo [34] chiếc', { vis: EM('🍬', 90), sol: 'Chênh cả nhóm 4 + 6 = 10, mỗi em chênh 2: 5 em.' }),
+    QN('Mỗi bạn 4 quyển thì thừa 90 quyển, mỗi bạn 6 quyển thì vừa hết. Lớp mua:', '[270] quyển vở', { sol: 'Mỗi bạn chênh 2 quyển, chênh cả lớp 90: 45 bạn. 45 × 6 = 270.' }),
+    QN('Chia mỗi túi 17 kg thì thiếu 20 kg, mỗi túi 20 kg thì thiếu 80 kg.', 'Số túi [20]     Số gạo [320] kg', { sol: 'Cùng thiếu: 80 − 20 = 60 kg, mỗi túi chênh 3 kg.' }),
+    QN('Mỗi hộp 9 quả xoài thì thừa 8 quả, mỗi hộp 12 quả thì thiếu 4 quả. Bác Tân có:', '[44] quả xoài', { vis: EM('🥭', 90), sol: 'Chênh 8 + 4 = 12 quả, mỗi hộp chênh 3: 4 hộp.' }),
+  ] },
+  { id: 'q2b3kt', tuan: 'q2b3', test: 1, name: 'Kiểm tra Quyển 2', short: 'Kiểm tra Q2', qs: () => [
+    QN('Mỗi bàn 3 người thì 17 người chưa có chỗ, mỗi bàn 4 người thì 2 người chưa có chỗ.', 'Số bàn [15]     Số người [62]', { sol: 'Chênh 17 − 2 = 15 người, mỗi bàn chênh 1.' }),
+    QN('Mỗi bạn hái 5 quả hồng thì thừa 11 quả, mỗi bạn 6 quả thì một bạn không có quả nào.', 'Số bạn [17]     Số hồng [96] quả', { sol: 'Một bạn không có nghĩa là thiếu 6 quả. Chênh 11 + 6 = 17, mỗi bạn chênh 1.' }),
+    QN('Tổ một 10 em, tổ hai 12 em được chia kẹo đều. Tổ hai nhận nhiều hơn tổ một 14 viên.', 'Tổ một [70] viên     Tổ hai [84] viên', { sol: 'Hai em nhận 14 viên, mỗi em 7 viên.' }),
+    QN('Tính (kết quả dạng số thập phân):', '35,7% + 12,3% = [0,48]     100% − 51% = [0,49]'),
+    QN('Tính:', '5{1/2} − 20% + 1,2 × 25% = [5,6]'),
+    QN('Tìm x:', '10% × x = 0,2 + 1,55    x = [17,5]'),
+    QN('Tính (kết quả dạng số thập phân):', '50% × 120% = [0,6]     80% : 40% = [2]'),
+    QN('Tính hợp lý:', '2,5 × 34,19 × 4 = [341,9]'),
+    QN('Trộn 3 tấn quặng chứa 45% sắt với 7 tấn quặng chứa 55% sắt. Hỗn hợp chứa:', '[52]% sắt', { sol: '1,35 + 3,85 = 5,2 tấn sắt trong 10 tấn.' }),
+    QN('Mua 40 chai nước giá 5 000 đồng và 15 cái bút giá 20 000 đồng. Bán lãi 10% mỗi chai và 15% mỗi bút. Bán hết thì lãi:', '[13]%', { sol: 'Vốn 500 000. Lãi 20 000 + 45 000 = 65 000.' }),
+  ] },
+);
+/*</ARC5_Q2>*/
+/*<ARC5_Q3>*/
+/* ───── LỚP 5 NÂNG CAO – QUYỂN 3 (sách Toán 5 ARC) ─────
+   Hình học và chuyển động. Đề viết lại bằng lời mình, giữ dạng bài và số liệu; hình vẽ được tả bằng lời. */
+Object.assign(A5H, {
+  q3b1: 'Quyển 3 – Bài 1. Hình tam giác',
+  q3b2: 'Quyển 3 – Bài 2–3. Hình thang, hình tròn',
+  q3b4: 'Quyển 3 – Bài 4. Hình hộp chữ nhật, hình lập phương',
+  q3b5: 'Quyển 3 – Bài 5. Chuyển động',
+});
+A5.push(
+  /* ── BÀI 1. HÌNH TAM GIÁC ── */
+  { id: 'q3b1a', tuan: 'q3b1', name: 'Diện tích hình tam giác', kp: [
+    A5F('Công thức', 'S = a × h : 2   (a là cạnh đáy, h là chiều cao ứng với cạnh đó)<br>h = S × 2 : a     a = S × 2 : h<br>Tam giác vuông: S = cạnh góc vuông × cạnh góc vuông : 2'),
+    A5F('Nhớ đổi cùng đơn vị', 'Đáy 3,8 m, cao 25 dm = 2,5 m: S = 3,8 × 2,5 : 2 = 4,75 m².'),
+  ], qs: () => [
+    QN('Tính diện tích tam giác:', 'a = 400 cm, h = 25 cm:   S = [5000] cm²', { vis: EM('🔺', 90) }),
+    QN('Tính diện tích tam giác:', 'a = 3,8 m, h = 25 dm:   S = [4,75] m²', { sol: '25 dm = 2,5 m' }),
+    QN('Tìm chiều cao hoặc cạnh đáy:', 'a = 7 cm, S = 21 cm²:  h = [6] cm', { sol: '21 × 2 : 7' }),
+    QN('Tìm chiều cao hoặc cạnh đáy:', 'h = 2,5 dm, S = 4 dm²:  a = [3,2] dm', { sol: '4 × 2 : 2,5' }),
+    QN('Tam giác vuông có hai cạnh góc vuông 5,2 dm và 4 dm. Diện tích:', '[10,4] dm²'),
+    QN('Tam giác vuông có một cạnh góc vuông 45 cm, diện tích 9 dm². Cạnh góc vuông kia dài:', '[4] dm', { sol: '45 cm = 4,5 dm. 9 × 2 : 4,5' }),
+    QN('Biển báo hình tam giác có cạnh đáy cộng chiều cao bằng 32 m, cạnh đáy hơn chiều cao 8 m. Diện tích biển báo:', '[120] m²', { vis: EM('⚠️', 90), sol: 'Đáy 20 m, cao 12 m.' }),
+    QN('Tấm bìa chữ nhật 240 cm² bằng {2/3} diện tích tấm bìa tam giác. Tam giác có chiều cao 18 cm thì cạnh đáy dài:', '[40] cm', { sol: 'Tam giác: 240 : {2/3} = 360 cm². 360 × 2 : 18' }),
+    QN('Thửa ruộng tam giác vuông có một cạnh góc vuông 8,4 m, cạnh kia bằng 75% cạnh đó. Diện tích:', '[26,46] m²', { sol: 'Cạnh kia 6,3 m.' }),
+    QN('Tam giác có cạnh đáy bằng {7/4} chiều cao. Kéo dài đáy thêm 5 cm thì diện tích tăng 30 cm². Diện tích tam giác:', '[126] cm²', { sol: 'Phần thêm có đáy 5 cm: chiều cao 30 × 2 : 5 = 12 cm. Đáy 21 cm.' }),
+    QN('Tam giác ABC vuông ở A, AC = 8 cm. Kéo dài AC thêm CD = 8 cm thì diện tích tăng 144 cm².', 'AB = [36] cm     S(ABC) = [144] cm²', { sol: 'Tam giác BCD có đáy 8 cm, chiều cao AB: AB = 144 × 2 : 8.' }),
+    QN('Tam giác ABC có diện tích 60 cm², BC = 10 cm. M là trung điểm BC.', 'Chiều cao từ A: [12] cm     S(ABM) = [30] cm²'),
+  ] },
+  { id: 'q3b1b', tuan: 'q3b1', name: 'Tỉ số diện tích tam giác', kp: [
+    A5F('Chung chiều cao', 'Hai tam giác chung chiều cao thì tỉ số diện tích bằng tỉ số hai cạnh đáy.<br>BC = 3 × MC thì S(AMC) = {1/3} S(ABC).'),
+    A5F('Hai cạnh cùng thay đổi', 'M trên AB, N trên AC: S(AMN) : S(ABC) = (AM : AB) × (AN : AC).<br>AM = {1/3} AB, AN = {1/2} AC thì S(AMN) = {1/6} S(ABC).'),
+  ], qs: () => [
+    QN('Tam giác ABC có diện tích 18 cm², M trên BC với BC = 3 × BM. Diện tích tam giác ABM:', '[6] cm²'),
+    QN('M trên BC, BM = 9 cm, MC = 4 cm, S(ABM) = 27 cm². Diện tích tam giác AMC:', '[12] cm²', { sol: 'Chung chiều cao từ A: 27 : 9 × 4' }),
+    QN('S(ABC) = 90 cm², M và N trên BC (theo thứ tự B, M, N, C). S(ABM) = 35 cm², S(AMN) = {2/5} S(ABM). Diện tích ANC:', '[41] cm²', { sol: 'S(AMN) = 14. 90 − 35 − 14' }),
+    QN('M, N, P chia BC thành 4 đoạn bằng nhau, S(AMN) = 12 cm².', 'S(ABP) = [36] cm²     S(ABC) = [48] cm²'),
+    QN('S(ABC) = 90 cm², D là trung điểm AC, F và E chia BC thành 3 phần bằng nhau (B, F, E, C).', 'S(BDC) = [45] cm²     S(DEF) = [15] cm²'),
+    QN('S(ABC) = 48 cm², M trên BC với BM = {1/2} CM, N là trung điểm AM. Diện tích ACN:', '[16] cm²', { sol: 'S(AMC) = {2/3} × 48 = 32. S(ACN) = 32 : 2' }),
+    QN('M là trung điểm BC, N trên AC với CN = {1/3} AC, S(AMN) = 12 cm². Diện tích ABC:', '[36] cm²', { sol: 'S(AMN) = {2/3} S(AMC) = {2/3} × {1/2} S(ABC) = {1/3} S(ABC)' }),
+    QN('M trên AB với AM = BM, N trên AC với AN = {1/3} AC, S(AMN) = 10,5 cm². Diện tích ABC:', '[63] cm²', { sol: '{1/2} × {1/3} = {1/6}' }),
+    QN('Trên AB lấy M, N với AM = MN = NB; P là trung điểm AC. Tính tỉ số:', 'S(AMP) : S(ABC) = [[1/6]]     S(ANP) : S(ABC) = [[1/3]]'),
+    QN('M là trung điểm AC, N là trung điểm BM, P trên BC với BP = {1/3} BC, S(BNP) = 3 cm². Diện tích ABC:', '[36] cm²', { sol: 'S(BNP) = {1/2} S(BMP) = {1/2} × {1/3} S(BMC) = {1/6} × {1/2} S(ABC) = {1/12} S(ABC)' }),
+    QN('Tam giác ABC có S = 120 cm², AM = MN = NB trên AB, P là trung điểm AC.', 'S(AMP) = [20] cm²   S(BCN) = [40] cm²   S(MNCP) = [60] cm²'),
+    QN('S(ABC) = 72 cm², N trên AC với AN = {1/2} NC, D trên BC với CD = {1/4} BC. Diện tích tứ giác ABDN:', '[60] cm²', { sol: 'S(NDC) = {2/3} × {1/4} × 72 = 12' }),
+  ] },
+  { id: 'q3b1c', tuan: 'q3b1', name: 'Diện tích tam giác nâng cao', kp: [
+    A5F('Tính gián tiếp', 'Hình khó tính thì lấy hình lớn trừ đi các mảnh dễ tính.<br>Chữ nhật 48 × 36 = 1 728 cm², bớt ba tam giác vuông ở góc: còn lại tam giác ở giữa.'),
+  ], qs: () => [
+    QN('Hình chữ nhật ABCD có AB = 14 cm, AD = 20 cm. E trên BC với BE = 8 cm, G trên DC với DG = 9 cm. Diện tích tứ giác AECG:', '[104] cm²', { sol: '280 − S(ABE) 56 − S(ECG) 30 − S(ADG) 90' }),
+    QN('Hai đường thẳng song song với BC chia tam giác ABC thành ba phần (từ đỉnh B xuống): phần 1 bằng {1/9} S(ABC), phần 3 bằng {5/9} S(ABC), phần 2 là 20 cm². S(ABC) =', '[60] cm²', { sol: 'Phần 2 là {3/9} S(ABC).' }),
+    QN('Một đoạn thẳng chia tam giác ABC thành phần 1 (ở đỉnh A) bằng {1/6} S(ABC) và phần 2, phần 2 hơn phần 1 là 60 cm². S(ABC) =', '[90] cm²', { sol: 'Phần 2 bằng {5/6}, hơn {4/6} S(ABC).' }),
+    QN('AM = MB trên AB; AN = NP = PC trên AC; tứ giác MNPB có diện tích 12 cm². S(ABC) =', '[24] cm²', { sol: 'S(ABP) − S(AMN) = {2/3} − {1/6} = {1/2} S(ABC)' }),
+    QN('AM = MN = NB trên AB; AP = PQ = QC trên AC. S1 = S(AMP), S2 = tứ giác MNQP, S2 − S1 = 12 cm². S(ABC) =', '[54] cm²', { sol: 'S1 = {1/9}, S(ANQ) = {4/9}, S2 = {3/9}. Hiệu {2/9}.' }),
+    QN('M trên AB với AM = 2 × MB, N là trung điểm AC, P trên BC với BP = {1/3} BC. S(MNP) : S(ABC) =', '[[2/9]]', { sol: '1 − {1/3} − {1/9} − {1/3}' }),
+    QN('M là trung điểm BC, N trên AC với AN = {1/3} AC. AM cắt BN tại O, S(AON) = 60 cm². S(ABC) =', '[720] cm²', { sol: 'Tỉ số tính được: S(AON) = {1/12} S(ABC).' }),
+    QN('S(ABC) = 280 cm², AM = MB, BN = {1/3} NC. AN cắt CM tại I. Diện tích tứ giác MBNI:', '[50] cm²'),
+    QN('S(ABC) = 216 cm², M là trung điểm BC, CN = 3 × AN. MN kéo dài cắt BA kéo dài tại E. Diện tích tam giác ANE:', '[27] cm²'),
+    QN('S(ABC) = 156 cm², E là trung điểm BC, I là trung điểm AE, BI kéo dài cắt AC tại D. Diện tích tam giác AID:', '[13] cm²', { sol: 'AD = {1/3} AC. S(AID) = {1/2} S(AED) = {1/2} × {1/3} × 78' }),
+  ] },
+  { id: 'q3b1kt', tuan: 'q3b1', test: 1, name: 'Kiểm tra hình tam giác', short: 'Kiểm tra tam giác', qs: () => [
+    QN('Tam giác có đáy 0,5 dm, chiều cao 4 dm. Diện tích:', '[1] dm²'),
+    QN('Tam giác vuông có hai cạnh góc vuông 25 m và 18 m. Diện tích:', '[225] m²'),
+    QN('Tam giác vuông có diện tích 100 cm², một cạnh góc vuông 5 dm. Cạnh kia dài:', '[4] cm', { sol: '5 dm = 50 cm. 100 × 2 : 50' }),
+    QN('Tam giác có một cạnh 12 cm, chiều cao ứng với cạnh đó 5 cm. Diện tích:', '[30] cm²'),
+    QN('M là trung điểm BC, N là trung điểm AC, S(ABC) = 60 cm². Diện tích ABN:', '[30] cm²'),
+    QN('S(ABC) = 7,2 cm², M là trung điểm BC, N là trung điểm BM.', 'S(ABM) = [3,6] cm²     S(ANM) = [1,8] cm²'),
+    QN('AM = MN = NB trên AB, P là trung điểm AC. S(AMP) : S(ACN) =', '[[1/4]]', { sol: 'S(AMP) = {1/6}, S(ACN) = {2/3} S(ABC).' }),
+    QN('S(ABC) = 120 cm², AM = MN = NB, AP = PC. Diện tích tam giác MNP:', '[20] cm²', { sol: 'S(ABP) = 60, MN = {1/3} AB.' }),
+    QC('M trên AB, N trên AC. S(AMN) : S(ABC) bằng:', ['(AM : AB) + (AN : AC)', '(AM : AB) × (AN : AC)', 'AM : AN', 'AB : AC'], 1),
+    QN('Tam giác ABC: AM = {1/2} AB, AN = {1/3} AC, S(ABC) = 72 cm². S(AMN) =', '[12] cm²'),
+  ] },
+
+  /* ── BÀI 2–3. HÌNH THANG, HÌNH TRÒN ── */
+  { id: 'q3b2a', tuan: 'q3b2', name: 'Hình thang', kp: [
+    A5F('Công thức', 'S = (a + b) × h : 2<br>a + b = S × 2 : h     h = S × 2 : (a + b)'),
+    A5F('Mở rộng đáy', 'Đáy bé thêm 3 m, đáy lớn thêm 5 m thì diện tích tăng 48 m²: phần thêm là hình thang đáy 3 và 5, cao bằng hình cũ.<br>h = 48 × 2 : (3 + 5) = 12 m.'),
+  ], qs: () => [
+    QN('Thửa ruộng hình thang có đáy nhỏ 45,5 m, đáy lớn gấp đôi đáy nhỏ, chiều cao 50,4 m. Diện tích:', '[3439,8] m²', { vis: EM('🌾', 90) }),
+    QN('Hình thang có đáy lớn 81 cm, đáy bé bằng {5/9} đáy lớn, chiều cao bằng {3/10} đáy bé. Diện tích:', '[850,5] cm²', { sol: 'Đáy bé 45 cm, cao 13,5 cm.' }),
+    QN('Khu đất hình thang có đáy nhỏ 12,4 m, bằng nửa đáy lớn và kém chiều cao 1,25 m. Diện tích:', '[253,89] m²', { sol: 'Đáy lớn 24,8 m, cao 13,65 m.' }),
+    QN('Hình thang có tổng hai đáy 42 cm. Mở rộng đáy bé thêm 5 cm thì diện tích tăng 30 cm². Diện tích hình thang:', '[252] cm²', { sol: 'h = 30 × 2 : 5 = 12 cm.' }),
+    QN('Mảnh đất hình thang có tổng hai đáy 49 m. Thêm đáy bé 4,5 m, đáy lớn 12,5 m thì diện tích tăng 144,5 m². Diện tích lúc đầu:', '[416,5] m²', { sol: 'h = 144,5 × 2 : 17 = 17 m.' }),
+    QN('Thửa ruộng hình thang có trung bình cộng hai đáy 60 m, chiều cao bằng cạnh hình vuông chu vi 160 m. Cứ 300 m² thu 3,5 tạ thóc. Cả thửa thu:', '[2,8] tấn thóc', { sol: 'h = 40 m, S = 2 400 m², được 28 tạ.' }),
+    QN('Vườn hình thang vuông có đáy bé bằng {3/5} đáy lớn. Kéo đáy bé thêm 30 m thì thành hình chữ nhật, diện tích tăng 675 m². Diện tích vườn:', '[2700] m²', { sol: 'Đáy lớn − đáy bé = 30: đáy lớn 75, đáy bé 45. Cao 675 × 2 : 30 = 45 m.' }),
+    QN('Hình thang có diện tích 60 cm², hai đáy hơn kém nhau 4 cm. Đáy lớn tăng 2 cm thì diện tích tăng 6 cm².', 'Đáy lớn [12] cm     Đáy bé [8] cm', { sol: 'h = 6 cm, tổng hai đáy 20 cm.' }),
+    QN('Thửa ruộng hình thang: đáy lớn 18 m, cao 10 m, đáy bé bằng trung bình cộng của chiều cao và đáy lớn. Kéo dài mỗi đáy 4 m thì diện tích tăng:', '[25]%', { sol: 'Đáy bé 14, S = 160. Tăng 8 × 10 : 2 = 40.' }),
+    QN('Hình thang đáy lớn 20 m, đáy nhỏ 16 m, có diện tích bằng hình vuông chu vi 48 m. Chiều cao:', '[8] m'),
+    QC('Hình thang ABCD (AB song song DC), hai đường chéo cắt nhau tại O. So sánh S(AOD) và S(BOC):', ['S(AOD) lớn hơn', 'S(BOC) lớn hơn', 'Bằng nhau'], 2, { sol: 'S(ACD) = S(BCD) (chung đáy DC, cùng chiều cao), bớt phần chung OCD.' }),
+    QN('Hình thang ABCD có AO = 4 cm, OC = 16 cm (O là giao hai đường chéo), S(AOD) = 10 cm². Diện tích hình thang:', '[62,5] cm²', { sol: 'S(DOC) = 40, S(BOC) = 10, S(AOB) = 2,5.' }),
+  ] },
+  { id: 'q3b3a', tuan: 'q3b2', name: 'Hình tròn', kp: [
+    A5F('Công thức (lấy π = 3,14)', 'd = 2 × r<br>Chu vi C = 2 × 3,14 × r = 3,14 × d<br>Diện tích S = 3,14 × r × r'),
+    A5F('Vành khăn', 'Đường kính trong 2,4 m, ngoài 2,8 m:<br>S = 3,14 × 1,4 × 1,4 − 3,14 × 1,2 × 1,2 = 1,6328 m².'),
+  ], qs: () => [
+    QN('Hình tròn bán kính 0,8 cm:', 'C = [5,024] cm     S = [2,0096] cm²', { vis: EM('⭕', 90) }),
+    QN('Hình tròn đường kính 5,2 cm:', 'C = [16,328] cm     S = [21,2264] cm²'),
+    QN('Hình tròn có chu vi 2,826 m:', 'r = [0,45] m     d = [0,9] m'),
+    QN('Tính diện tích hình tròn có chu vi:', 'C = 6,908 m:  S = [3,7994] m²     C = 25,12 dm:  S = [50,24] dm²'),
+    QN('Bánh xe lăn 500 vòng được 942 m. Đường kính bánh xe:', '[0,6] m', { vis: EM('🛞', 90), sol: 'Chu vi: 942 : 500 = 1,884 m.' }),
+    QN('Hình tròn A có bán kính gấp 3 lần hình tròn B.', 'Chu vi A gấp [3] lần     Diện tích A gấp [9] lần'),
+    QN('Biển báo tròn đường kính 70 cm, giữa là hình chữ nhật trắng 10 cm × 50 cm, phần còn lại sơn đỏ. Diện tích sơn đỏ:', '[3346,5] cm²', { sol: '3,14 × 35 × 35 − 500' }),
+    QN('Nắp cống tròn đường kính 65 cm, khung là hình vuông cạnh 85 cm.', 'Nắp: [3316,625] cm²     Khung: [3908,375] cm²'),
+    QN('Ô tô lăn bánh 80 vòng được 188,4 m. Xe đạp lăn 120 vòng được 244,92 m. Đường kính bánh xe đạp nhỏ hơn bánh ô tô:', '[0,1] m', { sol: 'Ô tô: 2,355 : 3,14 = 0,75 m. Xe đạp: 2,041 : 3,14 = 0,65 m.' }),
+    QN('Hai hình tròn cùng tâm O: OF = 10 cm là bán kính lớn, EF = 4,5 cm. Diện tích hình vành khăn:', '[219,015] cm²', { sol: 'OE = 5,5 cm. 3,14 × (100 − 30,25)' }),
+    QN('Hình vuông cạnh 8 cm nằm trong hình tròn, bốn đỉnh nằm trên đường tròn. Diện tích hình tròn:', '[100,48] cm²', { sol: 'Hình vuông = 4 tam giác r × r : 2 nên r × r = 64 : 2 = 32.' }),
+    QC('Đường kính AB = 8 cm, tâm O. Vẽ hai hình tròn đường kính OA và OB. Tổng chu vi hai hình tròn nhỏ so với chu vi hình tròn lớn:', ['Bằng nhau', 'Bằng một nửa', 'Gấp đôi'], 0, { sol: '12,56 + 12,56 = 25,12' }),
+  ] },
+  { id: 'q3b3kt', tuan: 'q3b2', test: 1, name: 'Kiểm tra hình thang, hình tròn', short: 'Kiểm tra thang, tròn', qs: () => [
+    QN('Hình thang có hai đáy 6 cm và 10 cm, chiều cao 5 cm. Diện tích:', '[40] cm²'),
+    QN('Hình thang có diện tích 357 m², chiều cao 12 m. Tổng hai đáy:', '[59,5] m'),
+    QN('Hình thang có diện tích 180 cm². Chia mỗi cạnh bên thành 3 phần bằng nhau, nối các điểm chia (AM = MN = ND, BP = PQ = QC) được hình thang MNQP ở giữa. Diện tích MNQP:', '[60] cm²', { sol: 'Tổng hai đáy MP + NQ bằng tổng hai đáy lớn, chiều cao bằng {1/3}.' }),
+    QC('M, N, P, Q là trung điểm bốn cạnh hình thang ABCD. Diện tích MNPQ bằng:', ['{1/4} diện tích ABCD', '{1/2} diện tích ABCD', '{2/3} diện tích ABCD'], 1),
+    QN('Hình tròn có chu vi 12,56 cm:', 'r = [2] cm     d = [4] cm'),
+    QN('Hình tròn có chu vi 18,84 dm. Bán kính:', '[3] dm'),
+    QN('Bánh xe bán kính 32,5 cm lăn 100 vòng được:', '[204,1] m', { sol: 'Chu vi 204,1 cm.' }),
+    QN('Hình chữ nhật ABCD gồm hình vuông cạnh 8 cm (chứa hình tròn tâm O tiếp xúc bốn cạnh) và hình vuông nhỏ cạnh 4 cm (chứa hình tròn tâm O’).', 'S(O) = [50,24] cm²     S(O’) = [12,56] cm²'),
+    QN('Hình tròn bán kính tăng gấp đôi thì diện tích gấp:', '[4] lần'),
+    QN('Hình tròn đường kính 2,8 m. Diện tích:', '[6,1544] m²'),
+  ] },
+
+  /* ── BÀI 4. HÌNH HỘP ── */
+  { id: 'q3b4a', tuan: 'q3b4', name: 'Diện tích, thể tích hình hộp', kp: [
+    A5F('Hình hộp chữ nhật (dài a, rộng b, cao c)', 'S xung quanh = (a + b) × 2 × c<br>S toàn phần = S xung quanh + 2 × a × b<br>V = a × b × c'),
+    A5F('Hình lập phương cạnh a', 'S xung quanh = a × a × 4<br>S toàn phần = a × a × 6<br>V = a × a × a'),
+  ], qs: () => [
+    QN('Đổi:', '0,00176 m³ = [1,76] dm³     423 cm³ = [0,423] dm³'),
+    QN('Đổi:', '13 m³ 23 dm³ = [13,023] m³     8 m³ 7230 cm³ = [8,00723] m³'),
+    QN('Hình hộp dài 18 cm, rộng 12 cm, cao 9 cm:', 'S xq = [540] cm²     S tp = [972] cm²', { vis: EM('📦', 90) }),
+    QN('Hình hộp dài 5,6 dm, rộng 2,5 dm, cao 3,2 dm:', 'S xq = [51,84] dm²     S tp = [79,84] dm²'),
+    QN('Hình hộp dài {3/4} m, rộng {1/2} m, cao {2/5} m:', 'S xq = [1] m²     S tp = [[7/4]] m²'),
+    QN('Hình hộp dài 7,6 dm, rộng 4,8 dm, cao 2,5 dm:', 'S tp = [134,96] dm²     V = [91,2] dm³'),
+    QN('Hình hộp có S xung quanh 420 cm², chiều cao 7 cm. Chu vi đáy:', '[60] cm'),
+    QN('Hình hộp có S xung quanh 448 cm², cao 8 cm, chiều dài hơn chiều rộng 4 cm. Thể tích:', '[1536] cm³', { sol: 'Chu vi đáy 56 cm: dài 16, rộng 12.' }),
+    QN('Hình hộp có diện tích đáy 40 cm², dài hơn cao 4 cm, cao bằng {1/2} chiều dài.', 'V = [160] cm³     S tp = [184] cm²', { sol: 'Dài 8, cao 4, rộng 5.' }),
+    QN('Hình lập phương cạnh 3,2 dm:', 'S xq = [40,96] dm²     V = [32,768] dm³'),
+    QN('Hình lập phương có S toàn phần 294 cm². Thể tích:', '[343] cm³', { sol: 'Một mặt 49 cm², cạnh 7 cm.' }),
+    QN('Hai hình lập phương có S toàn phần 486 cm² và 54 cm². Cạnh hình thứ nhất gấp cạnh hình thứ hai:', '[3] lần', { sol: 'Cạnh 9 cm và 3 cm.' }),
+  ] },
+  { id: 'q3b4b', tuan: 'q3b4', name: 'Hình hộp trong thực tế', kp: [
+    A5F('Đọc kỹ đề', 'Hộp không nắp: bớt một mặt đáy.<br>Quét vôi trong phòng: xung quanh (+ trần nếu có) − cửa.<br>1 dm³ = 1 lít.'),
+  ], qs: () => [
+    QN('Bể dài 2,6 m, rộng 1,2 m, cao 1,5 m, nước đang chiếm 40% thể tích. Đổ thêm bao nhiêu lít để nước chiếm 85%?', '[2106] lít', { vis: EM('💧', 90), sol: 'V = 4,68 m³ = 4 680 lít. Thêm 45%.' }),
+    QN('Bể bơi dài 12 m, rộng 5 m, sâu 3 m, lát đáy và xung quanh bằng gạch 40 cm × 50 cm. Cần:', '[810] viên gạch', { sol: 'Diện tích 60 + 102 = 162 m². Mỗi viên 0,2 m².' }),
+    QN('Hộp tôn không nắp dài 40 cm, rộng 30 cm, cao 20 cm. Tôn cần dùng:', '[4000] cm²'),
+    QN('Phòng dài 10 m, rộng 4,5 m, cao 3,25 m, quét vôi bốn bức tường bên trong, các cửa rộng 6 m². Diện tích quét vôi:', '[88,25] m²'),
+    QN('Phòng dài 6 m, rộng 3,6 m, cao 3,8 m, sơn tường xung quanh và trần (bên trong), cửa rộng 8 m². Diện tích sơn:', '[86,56] m²', { sol: '72,96 + 21,6 − 8' }),
+    QN('Hộp dài 30 cm, rộng 25 cm, cao 15 cm: dán giấy đỏ xung quanh, giấy vàng hai đáy. Giấy đỏ nhiều hơn giấy vàng:', '[150] cm²', { sol: 'Đỏ 1 650, vàng 1 500.' }),
+    QN('Thùng sắt có chiều rộng bằng {4/7} chiều dài và kém chiều dài 4,5 m, cao 2 m. Sơn ngoài (cả 6 mặt) cứ 4 m² tốn 3 kg sơn.', 'S tp = [192] m²     Cần [144] kg sơn', { sol: 'Dài 10,5 m, rộng 6 m.' }),
+    QN('Hồ bơi dài 15 m, rộng 8,5 m, sâu 2 m, lát đáy và xung quanh bằng gạch vuông cạnh 1 dm. Số viên gạch:', '[22150]', { sol: 'Diện tích 127,5 + 94 = 221,5 m² = 22 150 dm².' }),
+    QN('Thùng có đáy vuông cạnh 3 dm, rót 54 lít dầu thì mặt dầu cách miệng 2 dm. Chiều cao thùng:', '[8] dm', { sol: 'Dầu cao 54 : 9 = 6 dm.' }),
+    QN('Hố dài 1,5 m, rộng 1,2 m, sâu 0,9 m, đổ vào 30 thùng nước, mỗi thùng 45 lít. Mặt nước cách miệng hố:', '[15] cm', { sol: 'Nước 1,35 m³, cao 0,75 m.' }),
+    QN('Bể cá kính không nắp dài 80 cm, rộng 50 cm, cao 45 cm.', 'Kính: [15700] cm²   Nước cao 20 cm, thả hòn đá 10 dm³ thì nước cao [22,5] cm', { sol: '10 000 cm³ : 4 000 cm² = 2,5 cm.' }),
+    QN('Bể lớn đang cạn dài 1,4 m, rộng 0,9 m, cao 1,1 m. Đổ hết nước từ bể nhỏ đầy (1,1 m × 0,9 m × 0,7 m) sang. Mặt nước cách miệng bể lớn:', '[0,55] m', { sol: 'Nước 0,693 m³, cao 0,693 : 1,26 = 0,55 m.' }),
+  ] },
+  { id: 'q3b4c', tuan: 'q3b4', name: 'Ghép hình lập phương, sơn mặt', kp: [
+    A5F('Xếp hình lập phương nhỏ', 'Thùng 9 dm × 8 dm × 6 dm xếp khối 1 dm: 9 × 8 × 6 = 432 khối.<br>Xếp khối 2 dm: 4 × 4 × 3 = 48 khối (chiều dài thừa 1 dm).'),
+    A5F('Sơn mặt hình lập phương lớn cạnh n', '3 mặt: 8 khối ở 8 đỉnh.<br>2 mặt: (n − 2) × 12.<br>1 mặt: (n − 2) × (n − 2) × 6.<br>Không sơn: (n − 2) × (n − 2) × (n − 2).'),
+  ], qs: () => [
+    QN('Đặt chồng hai hình lập phương bằng nhau được hình hộp cao 8 cm.', 'S xq = [128] cm²     S tp = [160] cm²'),
+    QN('Hộp dài 0,8 m, rộng 3 dm, cao {1/5} m xếp được bao nhiêu hình lập phương 1 dm³?', '[48]'),
+    QN('64 hình lập phương nhỏ, mỗi hình 8 cm³, xếp thành hình lập phương lớn.', 'S xq = [256] cm²     V = [512] cm³', { sol: 'Cạnh nhỏ 2 cm, cạnh lớn 8 cm.' }),
+    QN('Khối lập phương lớn ghép từ khối 1 cm có S tp 150 cm². Lấy ra 8 khối nhỏ ở 8 đỉnh. S tp phần còn lại:', '[150] cm²', { sol: 'Mỗi góc mất 3 mặt nhưng lộ ra 3 mặt mới.' }),
+    QN('Hình lập phương lớn 216 cm³ ghép từ khối cạnh 2 cm. Lấy đi khối nhỏ ở chính giữa mặt trên. S tp còn lại:', '[232] cm²', { sol: 'Thêm 4 mặt bên của lỗ, mỗi mặt 4 cm².' }),
+    QN('Thùng 50 dm × 30 dm × 40 dm xếp đầy hình lập phương cạnh là số tự nhiên đề-xi-mét.', 'Nhiều nhất [60000] hộp     Ít nhất [60] hộp', { sol: 'Cạnh 1 dm, hoặc cạnh 10 dm: 5 × 3 × 4.' }),
+    QN('Hình lập phương lớn S tp 96 cm² ghép từ khối 1 cm, sơn mọi mặt.', '3 mặt [8]   2 mặt [24]   1 mặt [24]   không sơn [8]', { sol: 'Cạnh 4 cm.' }),
+    QN('125 khối nhỏ ghép thành hình lập phương lớn rồi sơn mọi mặt.', '3 mặt [8]   2 mặt [36]   1 mặt [54]   không sơn [27]'),
+    QN('Khối kim loại hình lập phương cạnh {1/5} m, mỗi cm³ nặng 6,2 g. Khối nặng:', '[49,6] kg', { sol: '20 × 20 × 20 = 8 000 cm³.' }),
+    QN('Gấp cạnh hình lập phương lên 3 lần thì:', 'S xq gấp [9] lần     V gấp [27] lần'),
+  ] },
+  { id: 'q3b4kt', tuan: 'q3b4', test: 1, name: 'Kiểm tra hình hộp', short: 'Kiểm tra hình hộp', qs: () => [
+    QN('Đổi:', '3,284 m³ = [3284] dm³     535 dm³ = [0,535] m³'),
+    QN('Đổi:', '0,05 m³ = [50] dm³     63 dm³ 57 cm³ = [63,057] dm³'),
+    QN('Hình hộp dài 25 cm, rộng 15 cm, cao 12 cm:', 'S xq = [960] cm²   S tp = [1710] cm²   V = [4500] cm³'),
+    QN('Hình lập phương cạnh 11 m:', 'S xq = [484] m²   S tp = [726] m²   V = [1331] m³'),
+    QN('Hình lập phương cạnh 12 cm:', 'S tp = [864] cm²     V = [1728] cm³'),
+    QN('Hộp tôn không nắp hình lập phương cạnh 10 cm. Tôn cần dùng:', '[500] cm²'),
+    QN('Hộp bìa dài 25 cm, rộng 16 cm, cao 12 cm (đủ 6 mặt). Bìa cần dùng:', '[1784] cm²'),
+    QN('Khối lập phương lớn có S tp 294 cm². Cần bao nhiêu hình lập phương cạnh 1 cm để xếp thành?', '[343]'),
+    QN('Khối lập phương cạnh 20 cm xếp từ các viên gạch.', 'S xq = [1600] cm²     S tp = [2400] cm²'),
+    QN('Thùng 9 dm × 8 dm × 6 dm xếp được bao nhiêu hộp bánh lập phương cạnh 2 dm?', '[48]', { sol: '9 : 2 được 4 (thừa 1). 4 × 4 × 3' }),
+  ] },
+
+  /* ── BÀI 5. CHUYỂN ĐỘNG ── */
+  { id: 'q3b5a', tuan: 'q3b5', name: 'Số đo thời gian', kp: [
+    A5F('Đổi đơn vị', '1 giờ = 60 phút, 1 phút = 60 giây, 1 ngày = 24 giờ.<br>0,75 giờ = 45 phút     36 phút = 0,6 giờ'),
+    A5F('Cộng, trừ, nhân, chia', 'Đặt cùng đơn vị thẳng cột. Phút quá 60 thì đổi ra giờ; trừ không đủ thì mượn 1 giờ = 60 phút.'),
+  ], qs: () => [
+    QN('Đổi:', '0,75 giờ = [45] phút     0,75 phút = [45] giây', { vis: EM('⏰', 90) }),
+    QN('Đổi:', '1,5 ngày = [36] giờ     36 phút = [0,6] giờ'),
+    QN('Tính:', '8 giờ 9 phút + 11 giờ 51 phút = [20] giờ'),
+    QN('Tính:', '1 giờ 37 phút + 48 phút = [145] phút     6 giờ 36 phút − 5 giờ 28 phút = [68] phút'),
+    QN('Tính:', '40 phút 20 giây − 12 phút 32 giây = [27,8] phút', { sol: '27 phút 48 giây = 27,8 phút' }),
+    QN('Tính:', '12,25 giờ − 4,65 giờ = [7,6] giờ     15,6 phút − 5,35 phút = [10,25] phút'),
+    QN('Tính:', '3 giờ 15 phút × 5 = [16] giờ [15] phút'),
+    QN('Tính:', '(4 giờ 27 phút + 3 giờ 52 phút) × 3 = [24] giờ [57] phút'),
+    QN('Tính:', '3 giờ 24 phút + 1 giờ 24 phút × 4 = [9] giờ'),
+    QN('Tính:', '30 phút 24 giây : 6 = [5] phút [4] giây     7 giờ 15 phút : 5 = [1] giờ [27] phút'),
+  ] },
+  { id: 'q3b5b', tuan: 'q3b5', name: 'Chuyển động đều', kp: [
+    A5F('Công thức', 's = v × t     v = s : t     t = s : v<br>Thời gian đi = giờ đến − giờ đi − thời gian nghỉ.'),
+  ], qs: () => [
+    QN('Xe máy đi từ A lúc 5 giờ 45 phút, đến B lúc 7 giờ, vận tốc 40 km/giờ. Quãng đường AB:', '[50] km', { vis: EM('🛵', 90) }),
+    QN('Lúc 7 giờ 20 phút, người đi xe đạp 12 km/giờ đi quãng đường 18 km. Người đó đến nơi lúc:', '[8] giờ [50] phút', { vis: EM('🚲', 90) }),
+    QN('Ô tô đi từ A lúc 7 giờ, đến B lúc 11 giờ 45 phút, giữa đường nghỉ 30 phút. AB dài 170 km. Vận tốc:', '[40] km/giờ'),
+    QN('Đi xe máy 36 km/giờ, khởi hành 11 giờ 15 phút, đến 15 giờ 45 phút, dọc đường nghỉ 1 giờ 10 phút. Quãng đường:', '[120] km', { sol: 'Thời gian đi: 3 giờ 20 phút = {10/3} giờ.' }),
+    QN('Người đi bộ 4,5 km/giờ, đến B lúc 11 giờ 30 phút, quãng đường 14,4 km, dọc đường dừng 30 phút. Người đó đi lúc:', '[7] giờ [48] phút', { sol: 'Đi bộ 3,2 giờ = 3 giờ 12 phút.' }),
+    QN('Xe máy 44 km/giờ đi hết 2 giờ 30 phút. Ô tô có vận tốc gấp rưỡi xe máy đi quãng đường đó hết:', '[1] giờ [40] phút'),
+    QN('AB dài 177 km. Tú đi lúc 7 giờ, 2 giờ đầu đi 36 km/giờ, quãng còn lại tăng thêm 9 km/giờ. Tú đến B lúc:', '[11] giờ [20] phút'),
+    QN('AB dài 103 km. Ô tô đi lúc 8 giờ 15 phút, 50 km/giờ. Đi được 40 km thì hỏng, sửa 45 phút, quãng còn lại đi 45 km/giờ. Đến B lúc:', '[11] giờ [12] phút', { sol: '48 phút + 45 phút + 84 phút = 2 giờ 57 phút' }),
+    QN('Xe máy đi 35 km/giờ, về 25 km/giờ, cả đi lẫn về hết 4 giờ 48 phút. Quãng đường AB:', '[70] km', { sol: 'Thời gian đi : về = 5 : 7. Đi hết 2 giờ.' }),
+    QN('Ô tô đi AB hết 4 giờ. Tăng thêm 14 km/giờ thì chỉ mất 3 giờ. Quãng đường AB:', '[168] km', { sol: '1 giờ của vận tốc cũ bằng 3 × 14 = 42 km.' }),
+    QN('Đi 25 km/giờ thì chậm 2 giờ, đi 30 km/giờ thì chậm 1 giờ. Quãng đường AB:', '[150] km'),
+    QN('Sau khi đi {2/3} quãng đường, ô tô tăng vận tốc thêm 20% nên đến sớm 15 phút. Thời gian dự định đi cả quãng đường:', '[4] giờ [30] phút', { sol: 'Đoạn cuối hết {5/6} thời gian dự định, tiết kiệm {1/6} = 15 phút: đoạn cuối dự định 90 phút.' }),
+  ] },
+  { id: 'q3b5c', tuan: 'q3b5', name: 'Gặp nhau và đuổi kịp', kp: [
+    A5F('Ngược chiều gặp nhau', 't gặp = s : (v1 + v2)'),
+    A5F('Cùng chiều đuổi kịp', 't đuổi kịp = khoảng cách : (v1 − v2)'),
+  ], qs: () => [
+    QN('A và B cách 400 km. 10 giờ sáng, xe máy đi từ A 35 km/giờ, xe du lịch đi từ B 115 km/giờ, ngược chiều. Gặp nhau lúc:', '[12] giờ [40] phút', { vis: EM('🚗', 90) }),
+    QN('Hai tỉnh cách 150 km, hai ô tô cùng đi lúc 7 giờ 30 phút ngược chiều, vận tốc 55 km/giờ và 65 km/giờ.', 'Gặp lúc [8] giờ [45] phút     Cách A [68,75] km'),
+    QN('Hai thành phố cách 214 km. Hai xe ngược chiều, sau 2 giờ gặp nhau ở C cách A 84 km.', 'Xe từ A [42] km/giờ     Xe từ B [65] km/giờ'),
+    QN('AB dài 216 km, ô tô và xe máy ngược chiều, sau 2 giờ 15 phút gặp nhau, vận tốc ô tô gấp 3 xe máy.', 'Xe máy [24] km/giờ     Ô tô [72] km/giờ'),
+    QN('6 giờ xe khách đi từ A 60 km/giờ; 6 giờ 48 phút xe khác đi từ B 55 km/giờ về A. Gặp nhau lúc 8 giờ. Quãng đường AB:', '[186] km'),
+    QN('6 giờ xe tải đi từ A 40 km/giờ; 7 giờ 30 phút xe du lịch đi từ B 50 km/giờ. AB dài 270 km. Gặp nhau lúc:', '[9] giờ [50] phút'),
+    QN('Hai xe cùng lúc đi về phía nhau từ A và B. Sau 1 giờ 30 phút còn cách 108 km. Xe thứ nhất đi cả quãng hết 6 giờ, xe thứ hai hết 5 giờ. Quãng đường AB:', '[240] km', { sol: 'Mỗi giờ hai xe đi được {1/6} + {1/5} = {11/30} quãng đường.' }),
+    QN('7 giờ, người thứ nhất đi từ A 15 km/giờ. Cùng lúc, người thứ hai đi từ B (cách A 7 km) cùng chiều, 11 km/giờ.', 'Gặp lúc [8] giờ [45] phút     Cách A [26,25] km'),
+    QN('Ô tô 65 km/giờ đuổi theo xe máy 45 km/giờ (cùng xuất phát), sau 2,5 giờ đuổi kịp. Quãng đường AB:', '[50] km'),
+    QN('A và B cách 75 km, hai ô tô cùng chiều, sau 2,5 giờ xe từ A đuổi kịp xe từ B. Tổng hai vận tốc 114 km/giờ.', 'Xe từ A [72] km/giờ     Xe từ B [42] km/giờ'),
+    QN('7 giờ xe máy đi từ A 40 km/giờ. 8 giờ 15 phút ô tô đi từ A 60 km/giờ cùng chiều. Ô tô đuổi kịp lúc:', '[10] giờ [45] phút'),
+    QN('AB dài 100 km. Đi ngược chiều thì gặp sau 1 giờ 15 phút; ô tô (từ A) đuổi theo xe máy (từ B) thì gặp sau 5 giờ.', 'Ô tô [50] km/giờ     Xe máy [30] km/giờ', { sol: 'Tổng vận tốc 80, hiệu 20.' }),
+  ] },
+  { id: 'q3b5d', tuan: 'q3b5', name: 'Dòng nước, vận tốc trung bình, tàu hỏa', kp: [
+    A5F('Dòng nước', 'v xuôi = v thực + v dòng     v ngược = v thực − v dòng<br>v dòng = (v xuôi − v ngược) : 2'),
+    A5F('Vận tốc trung bình', 'v TB = tổng quãng đường : tổng thời gian (không lấy trung bình cộng hai vận tốc).'),
+    A5F('Tàu có chiều dài', 'Qua cột điện: đi quãng bằng chiều dài tàu.<br>Qua cầu dài n: đi quãng (chiều dài tàu + n).'),
+  ], qs: () => [
+    QN('7 giờ thuyền máy xuôi dòng, vận tốc thuyền 35 km/giờ, dòng nước 2,2 km/giờ, sau 1 giờ 45 phút đến B.', 'Đến lúc [8] giờ [45] phút     Quãng sông [65,1] km', { vis: EM('🚤', 90) }),
+    QN('Dòng nước 18 m/phút. Một người bơi xuôi 800 m hết 8 phút. Bơi ngược quãng đó hết:', '[12,5] phút', { sol: 'Xuôi 100 m/phút, thực 82, ngược 64.' }),
+    QN('Khúc sông AB 48 km. Ca nô xuôi hết 1 giờ 12 phút, ngược hết 1 giờ 36 phút.', 'Dòng nước [5] km/giờ     Ca nô [35] km/giờ'),
+    QN('Ca nô xuôi 50 km/giờ, ngược 40 km/giờ, thời gian xuôi ít hơn ngược 30 phút. Quãng đường AB:', '[100] km'),
+    QN('Ca nô xuôi hết 3 giờ, ngược hết 5 giờ, dòng nước 60 m/phút. Khúc sông dài:', '[54] km', { sol: 'Dòng 3,6 km/giờ. Xuôi hơn ngược 7,2 km/giờ.' }),
+    QN('Xe máy đi 240 km: nửa đầu 40 km/giờ, nửa sau 60 km/giờ. Vận tốc trung bình:', '[48] km/giờ'),
+    QN('An đi bộ 6 km/giờ, về bằng xe đạp 9 km/giờ. Vận tốc trung bình cả đi lẫn về:', '[7,2] km/giờ'),
+    QN('Quãng AB gồm dốc lên và dốc xuống. Lên dốc 3 km/giờ, xuống dốc 6 km/giờ. Đi hết 3 giờ 30 phút, về hết 4 giờ. Quãng AB:', '[15] km', { sol: 'Cả đi và về: mỗi đoạn đều được đi một lần lên, một lần xuống.' }),
+    QN('Tàu hỏa qua cột điện hết 20 giây, qua cầu dài 450 m hết 65 giây.', 'Tàu dài [200] m     Vận tốc [36] km/giờ'),
+    QN('Tàu dài 200 m qua hầm: toa đầu vào lúc 10 giờ 48 phút, toa cuối ra lúc 11 giờ, mỗi giờ chạy 27 km. Hầm dài:', '[5200] m'),
+    QN('Ô tô 50 km/giờ vượt qua xe lửa đi cùng chiều 40 km/giờ hết 36 giây. Xe lửa dài:', '[100] m'),
+    QN('Xe lửa dài 200 m lướt qua người đi xe đạp ngược chiều hết 12 giây, xe đạp 18 km/giờ. Vận tốc xe lửa:', '[42] km/giờ'),
+  ] },
+  { id: 'q3b5kt', tuan: 'q3b5', test: 1, name: 'Kiểm tra Quyển 3', short: 'Kiểm tra Q3', qs: () => [
+    QN('Đổi:', '1 giờ 10 phút × 3 = [3] giờ [30] phút     16,8 giờ : 3 = [5,6] giờ'),
+    QN('Tính: 12 phút 25 giây × 5 =','[1] giờ [2] phút [5] giây'),
+    QN('Ô tô và xe máy, xe máy 45 km/giờ đi trước 1 giờ 30 phút thì ô tô 70 km/giờ đuổi theo từ A. Hai xe đến B cùng lúc 11 giờ.', 'AB dài [189] km     Xe máy đi lúc [6] giờ [48] phút'),
+    QN('AB dài 90 km, hai ô tô cùng chiều từ A và B, sau 4,5 giờ xe từ A đuổi kịp xe từ B tại C. Tỉ số vận tốc hai xe là {3/4}.', 'Xe từ B [60] km/giờ   Xe từ A [80] km/giờ   BC [270] km'),
+    QN('Ô tô 50 km/giờ thì đến chậm 2 giờ, 60 km/giờ thì đến sớm 1 giờ so với dự định. Quãng đường AB:', '[900] km', { sol: 'Chênh 3 giờ: AB : 50 − AB : 60 = 3.' }),
+    QN('Đi xe đạp nửa đầu 10 km/giờ, nửa sau 15 km/giờ. Vận tốc trung bình:', '[12] km/giờ'),
+    QN('Đi quãng AB (xuống dốc AC, lên dốc CB) hết 3 giờ 30 phút, về hết 4 giờ. Lên dốc 8 km/giờ, xuống dốc 12 km/giờ. AB dài:', '[36] km'),
+    QN('An đi cả đi lẫn về hết 8 giờ trên đường gồm một dốc lên và một dốc xuống; lên 3 km/giờ, xuống 7 km/giờ. AB dài:', '[16,8] km'),
+    QN('Hai người cùng lúc đi ngược chiều từ A và B, gặp nhau lần đầu cách A 4 km. Đến đầu kia rồi quay lại ngay, gặp nhau lần hai cách B 3 km. Quãng AB:', '[9] km', { sol: 'Đến lần gặp thứ hai, hai người đi tổng cộng 3 lần AB; người từ A đi 3 × 4 = 12 km = AB + 3.' }),
+    QN('AB 120 km. Ô tô 60 km/giờ đi từ A; 15 phút sau xe máy 40 km/giờ đi từ B ngược chiều. 1 giờ 30 phút sau khi xe máy đi, hai xe cách nhau:', '[45] km', { sol: 'Ô tô đi 105 km, xe máy 60 km: tổng 165 km, đã qua nhau.' }),
+  ] },
+);
+/*</ARC5_Q3>*/
+/*<ARC5_Q4>*/
+/* ───── LỚP 5 NÂNG CAO – QUYỂN 4 (sách Toán 5 ARC) ─────
+   Giả thiết tạm, khử, ôn tập và đề luyện thi vào lớp 6. Đề viết lại bằng lời mình, giữ dạng bài và số liệu. */
+Object.assign(A5H, {
+  q4b1: 'Quyển 4 – Bài 1–2. Giả thiết tạm, phương pháp khử',
+  q4b3: 'Quyển 4 – Bài 3. Ôn tập tổng hợp',
+  q4b3b: 'Quyển 4 – Bài 3 (tiếp). Ôn tập tổng hợp',
+  q4b4: 'Quyển 4 – Bài 4. Luyện đề thi vào lớp 6',
+});
+A5.push(
+  /* ── BÀI 1. GIẢ THIẾT TẠM ── */
+  { id: 'q4b1a', tuan: 'q4b1', name: 'Giả thiết tạm', kp: [
+    A5F('Giả sử tất cả cùng một loại', '12 con gà và thỏ có 32 chân. Giả sử cả 12 con là gà: 12 × 2 = 24 chân, thiếu 32 − 24 = 8 chân.<br>Mỗi lần đổi một gà thành một thỏ thì thêm 2 chân. Số thỏ: 8 : 2 = 4. Số gà: 8.'),
+    A5F('Với phân số', 'Một ống dài lắp được {1/70} đoạn đường, ống ngắn {1/120}. Dùng 90 ống: giả sử toàn ống dài thì được {9/7}, thừa {2/7}.<br>Mỗi ống ngắn kém ống dài {1/168}. Ống ngắn: {2/7} : {1/168} = 48 ống, ống dài 42 ống.'),
+  ], qs: () => [
+    QN('12 con gà và thỏ có tất cả 32 chân.', 'Gà [8] con     Thỏ [4] con', { vis: EM('🐔', 90) }),
+    QN('Lớp 5A có 30 bạn trồng 134 cây, mỗi bạn nam trồng 5 cây, mỗi bạn nữ 4 cây.', 'Nam [14] bạn     Nữ [16] bạn'),
+    QN('36 xe tải gồm loại 6 tấn và loại 8 tấn chở đúng tải trọng được 244 tấn.', 'Loại 6 tấn [22] xe     Loại 8 tấn [14] xe'),
+    QN('470 học sinh đi 12 ô tô loại 35 chỗ và 45 chỗ, xe nào cũng đủ chỗ.', 'Xe 35 chỗ [7] xe     Xe 45 chỗ [5] xe'),
+    QN('Lớp có 32 học sinh, ai cũng được 9 hoặc 10 điểm, tổng 310 điểm.', 'Điểm 9 [10] bạn     Điểm 10 [22] bạn'),
+    QN('22 quyển sách Tiếng Việt (132 trang) và Toán (150 trang), tổng 3 120 trang.', 'Tiếng Việt [10] quyển     Toán [12] quyển', { vis: EM('📚', 90) }),
+    QN('Đoạn đường cần 50 ống dài hoặc 80 ống ngắn. Dùng cả hai loại hết 62 ống.', 'Ống dài [30]     Ống ngắn [32]', { sol: 'Giả sử toàn ống ngắn: được {62/80}, thiếu {18/80}. Mỗi ống dài hơn ống ngắn {1/50} − {1/80} = {3/400}.' }),
+    QN('Bài kiểm tra 15 câu, đúng được 5 điểm, sai hoặc bỏ trống bị trừ 3 điểm. Một bạn được 43 điểm. Bạn ấy làm đúng:', '[11] câu', { sol: 'Đúng hết được 75, thiếu 32. Mỗi câu sai mất 5 + 3 = 8 điểm: sai 4 câu.' }),
+    QN('5 đội đá vòng tròn một lượt, thắng 3 điểm, hòa 1 điểm, thua 0. Tổng điểm 5 đội là 29. Số trận có thắng thua:', '[9] trận', { vis: EM('⚽', 90), sol: '10 trận. Trận hòa cho 2 điểm, trận thắng thua cho 3 điểm. Giả sử hòa hết: 20 điểm, thiếu 9.' }),
+    QN('An đấu 20 ván cờ không có ván hòa, thắng được 10 điểm, thua mất 5 điểm, cuối cùng được 50 điểm. An thắng:', '[10] ván'),
+    QN('Phòng họp xếp 18 bộ bàn ghế loại 4 chỗ và 5 chỗ, vừa đủ cho 83 người.', 'Loại 4 chỗ [7] bộ     Loại 5 chỗ [11] bộ'),
+    QN('29 tờ tiền loại 5 000 và 10 000 đồng. Tiền loại 10 000 nhiều hơn tiền loại 5 000 là 125 000 đồng.', 'Loại 10 000 [18] tờ     Loại 5 000 [11] tờ'),
+  ] },
+  { id: 'q4b1b', tuan: 'q4b1', name: 'Giả thiết tạm nâng cao', kp: [
+    A5F('Gộp thành nhóm', 'Nếu số vé loại này gấp đôi loại kia thì gộp 1 vé loại này với 2 vé loại kia thành một nhóm, rồi giả thiết tạm với nhóm đó.'),
+  ], qs: () => [
+    QN('Lớp mua 50 vé xiếc gồm loại 50 000, 30 000 và 20 000 đồng hết 1 700 000 đồng. Số vé 20 000 gấp đôi số vé 30 000.', 'Loại 50 000 [20]   Loại 30 000 [10]   Loại 20 000 [20]', { vis: EM('🎪', 90), sol: 'Nhóm 1 vé 30 000 + 2 vé 20 000 = 3 vé giá 70 000.' }),
+    QN('18 ô tô loại 4 bánh chở 5 tấn, 6 bánh chở 6 tấn, 8 bánh chở 6 tấn; cả đoàn chở 101 tấn và có 106 bánh xe.', '4 bánh [7]   6 bánh [5]   8 bánh [6]', { sol: 'Theo tấn: giả sử cùng chở 6 tấn thì thừa 7 tấn, nên có 7 xe 4 bánh.' }),
+    QN('Lớp có 5 tổ đều nhau, nhiều hơn 40 và ít hơn 50 bạn. Mỗi bạn trồng 4 hoặc 6 cây, tổng 220 cây.', 'Trồng 4 cây [25] bạn     Trồng 6 cây [20] bạn', { sol: 'Số bạn chia hết cho 5, giữa 40 và 50: 45 bạn.' }),
+    QN('Bàn giá 620 000, ghế giá 240 000 đồng, mua hết 4 540 000 đồng. Nếu đổi số bàn thành số ghế và ngược lại thì phải trả thêm 380 000 đồng.', 'Ghế [6] cái     Bàn [5] cái', { sol: 'Cộng hai lần mua: 860 000 × (số bàn + số ghế) = 9 460 000.' }),
+    QN('17 quả cam và quýt chia cho 100 người: mỗi quả cam chia 10 miếng, mỗi quả quýt chia 3 miếng, mỗi người một miếng.', 'Cam [7] quả     Quýt [10] quả'),
+    QN('Có 50 thùng hàng loại 20 kg và 25 kg, tổng 1 100 kg.', 'Loại 20 kg [30] thùng     Loại 25 kg [20] thùng'),
+  ] },
+  { id: 'q4b2a', tuan: 'q4b1', name: 'Phương pháp khử', kp: [
+    A5F('Trừ hai điều kiện', '3 bút xanh + 7 bút đỏ = 134 000 đ; 3 bút xanh + 4 bút đỏ = 92 000 đ.<br>Trừ: 3 bút đỏ = 42 000 đ, bút đỏ 14 000 đ, bút xanh 12 000 đ.'),
+    A5F('Nhân lên cho cùng hệ số', '5 vở + 3 bút = 111 000; 3 vở + 5 bút = 105 000.<br>Nhân 3 và nhân 5: 15 vở + 9 bút = 333 000; 15 vở + 25 bút = 525 000. Trừ: 16 bút = 192 000.'),
+  ], qs: () => [
+    QN('3 kg gạo tẻ + 5 kg gạo nếp = 145 000 đ; 3 kg tẻ + 7 kg nếp = 185 000 đ.', 'Gạo tẻ [15 000] đ/kg     Gạo nếp [20 000] đ/kg'),
+    QN('3 m vải hoa + 5 m vải lụa = 500 000 đ; 4 m hoa + 5 m lụa = 550 000 đ.', 'Vải hoa [50 000] đ/m     Vải lụa [70 000] đ/m'),
+    QN('24 bút máy + 12 bút chì = 876 000 đ; 12 bút máy + 8 bút chì = 444 000 đ.', 'Bút máy [35 000] đ     Bút chì [3000] đ', { sol: 'Nhân lần hai với 2: 24 bút máy + 16 bút chì = 888 000. Trừ: 4 bút chì = 12 000.' }),
+    QN('2 vở + 3 bút = 35 000 đ; 3 vở + 2 bút = 40 000 đ.', 'Vở [10 000] đ     Bút [5000] đ', { sol: 'Cộng: 5 vở + 5 bút = 75 000, vở + bút = 15 000.' }),
+    QN('Tuần đầu hai phân xưởng may 890 bộ. Tuần sau A tăng 20%, B tăng 10%, được 1 015 bộ. Tuần đầu:', 'A [360] bộ     B [530] bộ', { sol: 'Nếu cả hai tăng 10% thì được 979 bộ. Phần hơn 36 bộ là 10% của A.' }),
+    QN('Bao 1 + bao 2 = 99 kg, bao 2 + bao 3 = 96 kg, bao 3 + bao 1 = 93 kg.', 'Bao 1 [48]   Bao 2 [51]   Bao 3 [45] kg', { sol: 'Cộng lại: gấp đôi tổng ba bao = 288, tổng 144 kg.' }),
+    QN('Lan + Huệ gấp 116 sao, Lan + Hà 125 sao, Huệ + Hà 121 sao.', 'Lan [60]   Huệ [56]   Hà [65]', { vis: EM('⭐', 90) }),
+    QN('5 bánh ngọt giá bằng 2 bánh pizza. Mua 4 bánh ngọt và 3 pizza hết 1 104 nghìn đồng.', 'Bánh ngọt [96] nghìn     Pizza [240] nghìn', { vis: EM('🍕', 90), sol: '3 pizza = 7,5 bánh ngọt. 11,5 bánh ngọt = 1 104 nghìn.' }),
+    QN('5 con thỏ và 2 con dê nặng 81,5 kg; mỗi con dê nặng hơn mỗi con thỏ 29,2 kg.', 'Thỏ [3,3] kg     Dê [32,5] kg'),
+    QN('3 bàn và 5 ghế giá 2 450 000 đ, mỗi bàn đắt hơn mỗi ghế 230 000 đ.', 'Bàn [450 000] đ     Ghế [220 000] đ'),
+    QN('2 máy tính bỏ túi đắt hơn 3 cái ví 238 000 đ; 3 máy tính đắt hơn 2 cái ví 857 000 đ.', 'Máy tính [419 000] đ     Ví [200 000] đ'),
+    QN('Giá 4 quyển sách hơn 8 quyển vở 44 000 đ; 12 quyển sách hơn 9 quyển vở 252 000 đ.', 'Sách [27 000] đ     Vở [8000] đ'),
+  ] },
+  { id: 'q4b2kt', tuan: 'q4b1', test: 1, name: 'Kiểm tra giả thiết tạm, khử', short: 'Kiểm tra Bài 1–2', qs: () => [
+    QN('Áo sơ mi đắt hơn áo phông 210 nghìn đồng. 3 sơ mi và 2 phông giá 2 380 nghìn.', 'Sơ mi [560] nghìn     Phông [350] nghìn'),
+    QN('4 lần bi của Quang hơn 2 lần bi của Khánh 14 viên; 2 lần bi của Khánh hơn 3 lần bi của Quang 39 viên.', 'Quang [53] viên     Khánh [99] viên', { sol: 'Cộng hai điều kiện: bi của Quang = 14 + 39.' }),
+    QN('3 cam + 2 táo + 5 lê = 538 nghìn; 6 cam + 4 táo = 546 nghìn; 2 cam + 3 táo + 4 lê = 509 nghìn. Giá 1 quả cam:', '[45] nghìn đồng', { sol: '3 cam + 2 táo = 273 nên 5 lê = 265, lê 53. Khi đó 2 cam + 3 táo = 297.' }),
+    QN('12 con gà và chó có 34 chân. Số chó:', '[5] con'),
+    QN('Mua 3 kg quýt và 5 kg cam hết 370 000 đ; tiền 2 kg quýt hơn 3 kg cam 25 000 đ.', 'Quýt [65 000] đ/kg     Cam [35 000] đ/kg'),
+    QN('Bài thi 20 câu, đúng +5 điểm, sai −2 điểm, bạn Minh được 72 điểm. Minh làm sai:', '[4] câu', { sol: 'Đúng hết 100, thiếu 28; mỗi câu sai mất 7.' }),
+    QN('Tổng tuổi bố và con là 50, tổng tuổi mẹ và con là 46, tổng tuổi bố và mẹ là 76.', 'Bố [40]   Mẹ [36]   Con [10]'),
+    QN('30 xe đạp và xe ba bánh có 72 bánh xe.', 'Xe đạp [18]     Xe ba bánh [12]'),
+    QN('7 bút + 2 thước = 58 000 đ; 4 bút + 2 thước = 40 000 đ. Giá 1 bút:', '[6000] đồng'),
+    QN('Tổng của số thứ nhất và số thứ hai là 13,7; số thứ nhất và số thứ ba là 17; ba số có tổng 22,9. Số thứ nhất:', '[7,8]', { sol: 'Số thứ hai: 22,9 − 17 = 5,9.' }),
+  ] },
+
+  /* ── BÀI 3. ÔN TẬP ── */
+  { id: 'q4b3a', tuan: 'q4b3', name: 'Tính ngược từ cuối', kp: [
+    A5F('Lưu đồ ngược', 'Gấp 2 rồi trừ 10, chia 4 được 10.<br>Đi ngược: 10 × 4 = 40; 40 + 10 = 50; 50 : 2 = 25.'),
+    A5F('Lập bảng', 'An cho Bình 10 tem, Bình cho Chi 8 tem thì ba bạn đều 36 tem.<br>Ngược lại: Chi lúc đầu 36 − 8 = 28; Bình 36 + 8 − 10 = 34; An 36 + 10 = 46.'),
+  ], qs: () => [
+    QN('Một số trừ 11, chia 7, cộng 3, nhân 8 thì được 80. Số đó là:', '[60]', { sol: '80 : 8 = 10; 10 − 3 = 7; 7 × 7 = 49; 49 + 11 = 60' }),
+    QN('Nam nghĩ một số, cộng 0,2, trừ 0,5, nhân 2, chia 0,1 thì được 12. Số đó là:', '[0,9]'),
+    QN('Lấy một số cộng {1/2} số đó, cộng tiếp {1/4} số đó, rồi cộng 1 thì được 50. Số đó là:', '[28]'),
+    QN('Bán dừa: lần một bán {1/4} số dừa, lần hai bán {1/2} số còn lại thì còn 150 quả. Lúc đầu có:', '[400] quả', { vis: EM('🥥', 90) }),
+    QN('Ngày 1 bán {2/5} số gạo, ngày 2 bán {1/3} số còn lại và 16 kg, ngày 3 bán 40 kg thì hết. Lúc đầu có:', '[140] kg'),
+    QN('Ngày 1 An đọc {1/5} số trang và 16 trang; ngày 2 đọc {3/10} số còn lại và 20 trang; ngày 3 đọc {3/4} số còn lại và 30 trang cuối. Truyện có:', '[270] trang', { sol: 'Trước ngày 3 còn 30 × 4 = 120 trang. Trước ngày 2 còn (120 + 20) : {7/10} = 200.' }),
+    QN('Thái, Thiện, Chương có 36 quả bóng. Chương cho Thái 6 quả, Thái cho Thiện 6 quả, Thiện cho Chương 4 quả thì ba bạn bằng nhau.', 'Thái [12]   Thiện [10]   Chương [14]'),
+    QN('Kiên, Hòa, Bình có 24 vở. Kiên cho Hòa số vở bằng số vở Hòa đang có, Hòa cho Bình số vở bằng số vở Bình đang có, Bình cho Kiên số vở bằng số vở Kiên đang có thì ba bạn bằng nhau.', 'Kiên [11]   Hòa [7]   Bình [6]'),
+    QN('Đổ {1/3} nước bình một sang bình hai, rồi đổ {1/5} nước bình hai sang bình một thì mỗi bình 12 lít.', 'Bình một [13,5] lít     Bình hai [10,5] lít', { sol: 'Trước lần đổ thứ hai: bình hai 15 lít, bình một 9 lít.' }),
+    QN('Bốn bạn Tự, Hào, Việt, Nam lần lượt mỗi người cho ba bạn kia số bi gấp đôi số bi bạn đó đang có. Cuối cùng mỗi bạn 81 viên.', 'Tự [217]   Hào [73]   Việt [25]   Nam [9]', { sol: 'Mỗi lần được cho, số bi của người nhận gấp 3. Đi ngược từ 81.' }),
+  ] },
+  { id: 'q4b3b', tuan: 'q4b3', name: 'Trung bình cộng', kp: [
+    A5F('Nhớ', 'Trung bình cộng = tổng các số : số các số hạng.<br>Dãy cách đều: trung bình cộng = (số đầu + số cuối) : 2.<br>Số A hơn trung bình cộng của A và n số khác x đơn vị: trung bình cộng = (tổng n số + x) : n.'),
+  ], qs: () => [
+    QN('Hai xe đầu mỗi xe chở 2 tấn 5 tạ gạo, ba xe sau mỗi xe 2 150 kg. Trung bình mỗi xe chở:', '[2290] kg', { vis: EM('🚚', 90) }),
+    QN('6 số lẻ liên tiếp có trung bình cộng 2020.', 'Số bé nhất [2015]     Số lớn nhất [2025]'),
+    QN('Trung bình cộng các số lẻ nhỏ hơn 2019:', '[1009]'),
+    QN('Trung bình cộng của 4 số là 2020. Thêm số thứ năm là 2000 thì trung bình cộng 5 số là:', '[2016]'),
+    QN('Ngày 1 bán 86 quả dừa, ngày 2 bán hơn ngày 1 là 36 quả, ngày 3 bán bằng trung bình cộng ba ngày. Cả ba ngày bán:', '[312] quả', { sol: 'Ngày 3 bằng trung bình hai ngày đầu: (86 + 122) : 2 = 104.' }),
+    QN('Kho A 250 tấn, B 217 tấn, C 254 tấn, kho D nhiều hơn trung bình cộng bốn kho 26 tấn. Kho D có:', '[275] tấn', { sol: 'Trung bình: (250 + 217 + 254 + 26) : 3 = 249' }),
+    QN('Hồng 38 vở, Cúc 36 vở, Đào hơn trung bình cộng của Hồng và Cúc 9 vở, Mai bằng trung bình cộng của bốn bạn. Mai có:', '[40] vở'),
+    QN('Tổ 1 góp 320 nghìn, tổ 2 góp 450 nghìn, tổ 3 hơn tổ 1 là 50 nghìn, tổ 4 kém trung bình cộng bốn tổ 120 nghìn. Cả lớp góp:', '[1360] nghìn đồng'),
+    QN('Tuổi trung bình nhóm giáo viên là 30, của các cô là 27, của các thầy là 35. Cô nhiều hơn thầy 10 người. Số cô giáo:', '[25]', { sol: 'Mỗi cô kém 3 tuổi, mỗi thầy hơn 5 tuổi: 3 × số cô = 5 × số thầy.' }),
+    QN('An 18 bi, Bình 16 bi, Chi nhiều hơn trung bình cộng ba bạn 2 viên. Chi có:', '[20] viên'),
+  ] },
+  { id: 'q4b3c', tuan: 'q4b3', name: 'Chia hết, chia có dư', kp: [
+    A5F('Dấu hiệu', 'Chia hết cho 2: tận cùng 0, 2, 4, 6, 8. Cho 5: tận cùng 0, 5.<br>Cho 3 (cho 9): tổng các chữ số chia hết cho 3 (cho 9). Cho 4: hai chữ số cuối chia hết cho 4.<br>Chia hết cho 2 và 9 thì chia hết cho 18; cho 4 và 9 thì chia hết cho 36.'),
+    A5F('Cùng thiếu một số', 'Chia 3 dư 1, chia 5 dư 3, chia 7 dư 5: số đó thêm 2 thì chia hết cho 3, 5, 7. Bé nhất: 105 − 2 = 103.'),
+  ], qs: () => [
+    QN('Tìm b, a để số 22aab chia hết cho 2, 5 và 9:', 'a = [7]     b = [0]'),
+    QN('Tìm a, b để số 931a4b chia hết cho 2, chia 5 dư 2 và chia hết cho 9:', 'a = [8]     b = [2]'),
+    QN('Viết thêm một chữ số vào bên phải 451 để được số lẻ chia 9 dư 1. Số đó là:', '[4519]'),
+    QN('Số tự nhiên có hai chữ số chia hết cho cả 2 và 3:', 'có [15] số'),
+    QN('Số tự nhiên có ba chữ số không chia hết cho 3:', 'có [600] số'),
+    QN('Số tự nhiên bé nhất khác 1 chia cho 3, 4, 5, 7 đều dư 1:', '[421]'),
+    QN('Số tự nhiên bé nhất chia 3 dư 2, chia 4 dư 3, chia 5 dư 4, chia 7 dư 6:', '[419]'),
+    QN('Từ bốn chữ số 0, 1, 5, 8 lập số có ba chữ số khác nhau chia hết cho 6:', 'có [5] số', { sol: '108, 150, 180, 510, 810' }),
+    QN('Sáu thùng xà bông nặng 15, 16, 18, 19, 20, 31 kg. Bán 5 thùng, buổi sáng bán gấp đôi buổi chiều. Thùng còn lại nặng:', '[20] kg', { sol: 'Số đã bán chia hết cho 3. Tổng 119 chia 3 dư 2 nên thùng còn lại chia 3 dư 2.' }),
+    QN('7 rổ trứng gà hoặc vịt: 45, 56, 60, 66, 75, 85, 92 quả. Bán 6 rổ, còn 1 rổ trứng gà; trứng vịt đã bán gấp 3 trứng gà đã bán.', 'Trứng gà [176] quả     Trứng vịt [303] quả', { sol: 'Số đã bán chia hết cho 4: còn rổ 75. Gà đã bán 101 = 45 + 56.' }),
+  ] },
+  { id: 'q4b3d', tuan: 'q4b3', name: 'Tính hợp lý, tìm x', kp: [
+    A5F('Tính chất hay dùng', 'a × b + a × c = a × (b + c)<br>a − (b + c) = a − b − c     a : (b × c) = a : b : c<br>50 × 24,5 + 49 × 24,5 + 24,5 = 24,5 × 100 = 2450'),
+  ], qs: () => [
+    QN('Tính hợp lý:', '60 − 26,75 − 13,25 = [20]     (72,69 + 18,47) − (8,47 + 22,69) = [60]'),
+    QN('Tính hợp lý:', '60,57 + 258,14 + 9,43 + 24,35 + 41,86 − 4,35 = [390]'),
+    QN('Tính hợp lý:', '(100 + 54) × 178 + (200 − 22) × 846 = [178 000]'),
+    QN('Tính hợp lý:', '6,1 × 5,7 + 61 × 0,43 − 5,1 × 10 − 40 × 0,25 + 4015 = [4015]', { sol: '61 × 0,43 = 6,1 × 4,3. 6,1 × (5,7 + 4,3) = 61.' }),
+    QN('Tính hợp lý:', '5{3/5} + 1,75 + 6{1/8} + 4{1/4} + 3,875 + 3,4 = [25]'),
+    QN('Tính:', '(80 + 70) × 39 : (25 × 4 + 50) : 13 = [3]     8 × 10 × 12 × 14 × 16 × (1,25 − 2,5 × 0,5) = [0]'),
+    QN('Tính:', '320 − (120,5 + 95,25 + 4,25) + 84 : 12 × 12,5 = [187,5]'),
+    QN('Tìm x:', 'x × 2020 − x = 2019 × 2019 + 2019    x = [2020]'),
+    QN('Tìm x:', '(8 × x − 2014) × 2015 = (320 − 201,4) × 20150    x = [400]', { sol: '(320 − 201,4) × 20150 = 1186 × 2015' }),
+    QN('Tìm x:', 'x : 7 = 920 690 : 70    x = [92 069]'),
+    QN('Tìm x:', '(x × 100 − 0,7357) : 0,01 = 0,55 + 15,88    x = [0,009]'),
+    QN('Tìm x:', '({1/2} − {1/3} + {3/4}) : ({2/5} − 1 : x) = 2,5    x = [30]'),
+  ] },
+  { id: 'q4b3e', tuan: 'q4b3', name: 'Dãy số, tổng phân số', kp: [
+    A5F('Dãy cách đều', 'Số hạng thứ n = số đầu + (n − 1) × khoảng cách.<br>Tổng = (số đầu + số cuối) × số số hạng : 2.'),
+    A5F('Tách phân số', 'Phân số có mẫu 2 × 3 và tử 1 bằng {1/2} − {1/3}; mẫu 3 × 5 và tử 2 bằng {1/3} − {1/5}.<br>Cộng liên tiếp thì các số ở giữa triệt tiêu.'),
+  ], qs: () => [
+    QN('Dãy 1; 4; 7; 10; 13; …', 'Số hạng thứ 150: [448]     Số 2020 là số hạng thứ [674]'),
+    QN('Tổng 100 số hạng đầu của dãy 1; 4; 7; 10; …', '[14 950]'),
+    QN('Viết liền các số từ 1 đến 200 được số 123…199200. Số đó có:', '[492] chữ số'),
+    QN('Dãy 0,01; 0,02; …; 0,99; 1.', 'Có [100] số hạng     Tổng [50,5]'),
+    QN('Tính tổng:', '100 số tự nhiên liên tiếp từ 108: [15 750]     20 số lẻ liên tiếp từ 19: [760]'),
+    QN('Số hạng thứ 30:', '7; 9; 11; …: [65]     2; 3; 5; 8; 12; 17; …: [437]', { sol: 'Dãy thứ hai: khoảng cách tăng 1, 2, 3, 4, … Số thứ 30 = 2 + (1 + 2 + … + 29).' }),
+    QN('Tính:', '{1/2} + {1/4} + {1/8} + {1/16} + {1/32} = [[31/32]]'),
+    QN('Tính:', '{1/3} + {1/9} + {1/27} + {1/81} + {1/243} = [[121/243]]'),
+    QN('Tính tổng các phân số có tử số 1, mẫu số lần lượt là 1×2, 2×3, 3×4, …, 2019×2020:', '[[2019/2020]]'),
+    QN('Tính tổng các phân số có tử số 4, mẫu số lần lượt là 1×3, 3×5, 5×7, …, 49×51:', '[[100/51]]'),
+    QN('Tính tổng các phân số có tử số 1, mẫu số lần lượt là 3×5, 5×7, …, 21×23:', '[[10/69]]', { sol: '{1/2} × ({1/3} − {1/23})' }),
+    QN('Tìm x:', 'x − {2/3} − {2/15} − {2/35} = {1/7}    x = [1]'),
+  ] },
+  { id: 'q4b3f', tuan: 'q4b3b', name: 'Cấu tạo số', kp: [
+    A5F('Phân tích số', 'ab = a × 10 + b     ab5 = ab × 10 + 5<br>Xóa chữ số hàng đơn vị: số mới bằng {1/10} số cũ sau khi bớt chữ số đó.'),
+  ], qs: () => [
+    QN('Xóa chữ số 3 ở hàng đơn vị thì số giảm 1 794 đơn vị. Số đó là:', '[1993]', { sol: 'Số cũ = 10 × số mới + 3. Giảm 9 × số mới + 3 = 1 794.' }),
+    QN('Viết thêm chữ số 5 vào bên phải một số có hai chữ số thì được số mới hơn số cũ 689. Số đó là:', '[76]'),
+    QN('Xóa chữ số hàng trăm của một số có ba chữ số thì số giảm đi 7 lần. Số đó là:', '[350]'),
+    QN('Viết thêm chữ số 0 vào giữa hai chữ số của một số có hai chữ số thì được số gấp 7 lần. Số đó là:', '[15]'),
+    QN('Một số có hai chữ số chia cho tổng các chữ số của nó được thương 8, dư 3. Số đó là:', '[51]'),
+    QN('Số có ba chữ số gấp 5 lần tích các chữ số của nó:', '[175]'),
+    QN('Tìm ab biết a,b = b,a × 3 + 1,3:', 'ab = [61]'),
+    QN('abcd + abc + ab + a = 11 106. Số abcd là:', '[9999]'),
+  ] },
+  { id: 'q4b3g', tuan: 'q4b3b', name: 'Tổng – hiệu – tỉ, hai hiệu số', kp: [
+    A5F('Thêm bớt mà tổng không đổi', 'Chuyển từ ngăn này sang ngăn kia: tổng hai ngăn không đổi, tìm theo tổng – tỉ trước và sau khi chuyển.'),
+  ], qs: () => [
+    QN('Hai số chẵn có tổng 220, giữa chúng có 3 số chẵn.', 'Số bé [106]     Số lớn [114]'),
+    QN('Hai số có tổng 295, lấy số lớn chia số bé được 8 dư 7.', 'Số bé [32]     Số lớn [263]'),
+    QN('Túi có 155 bi xanh và đỏ. Thêm 5 bi xanh thì số bi xanh bằng {1/4} số bi đỏ.', 'Xanh [27]     Đỏ [128]'),
+    QN('Khối 5 có 256 học sinh, {1/3} số nữ bằng {1/5} số nam.', 'Nữ [96]     Nam [160]'),
+    QN('Ba số có tổng 2052. Số thứ nhất bằng {3/4} số thứ hai, số thứ hai bằng {1/3} số thứ ba.', '[324]     [432]     [1296]'),
+    QN('Chuyển 2 lít từ thùng một sang thùng hai thì bằng nhau; chuyển 2 lít từ thùng hai sang thùng một thì thùng hai bằng {1/3} thùng một.', 'Thùng một [10] lít     Thùng hai [6] lít'),
+    QN('Bi của Dũng bằng {1/2} tổng bi ba bạn kia, Hùng bằng {1/5} tổng bi ba bạn kia, Văn gấp 3 lần Nam, Dũng hơn Hùng 20 viên.', 'Dũng [40]   Hùng [20]   Nam [15]   Văn [45]'),
+    QN('Hai số có tỉ số {2/5}. Thêm 12 vào số thứ nhất, bớt 12 ở số thứ hai thì tỉ số là {4/3}.', 'Số thứ nhất [12]     Số thứ hai [30]'),
+    QN('Tuổi bố gấp 2,2 lần tuổi con; 25 năm trước gấp 8,2 lần. Khi bố gấp 3 lần con thì con:', '[18] tuổi', { sol: 'Con 30, bố 66, hơn nhau 36 tuổi.' }),
+    QN('Chia vở mỗi em 16 quyển thì thừa 12, mỗi em 20 quyển thì thừa 4.', '[2] em     [44] quyển vở'),
+  ] },
+  { id: 'q4b3h', tuan: 'q4b3b', name: 'Tỉ lệ, công việc chung, phần trăm', kp: [
+    A5F('Công việc chung', 'Làm một mình hết 3 giờ thì mỗi giờ làm {1/3} công việc.<br>Hai người cùng làm: cộng phần việc mỗi giờ.'),
+  ], qs: () => [
+    QN('80 người đào ao hết 20 ngày. Muốn xong trong 16 ngày thì cần thêm:', '[20] người'),
+    QN('330 công nhân dự định làm 6 ngày. Sau 2 ngày có thêm 110 người. Phải làm tiếp:', '[3] ngày'),
+    QN('Gạo đủ cho 500 người ăn 40 ngày. Ăn được 10 ngày thì thêm 100 người. Số gạo còn lại đủ ăn:', '[25] ngày'),
+    QN('5 người ăn 8 ngày hết 24 kg gạo. 7 người ăn 10 ngày hết:', '[42] kg'),
+    QN('5 công nhân đào 2 ngày được 20 m. 20 công nhân đào 6 ngày được:', '[240] m'),
+    QN('Ba người làm một mình lần lượt hết 3 giờ, 6 giờ, 2 giờ. Cả ba cùng làm thì xong sau:', '[1] giờ'),
+    QN('Hai thợ cùng làm 5 giờ xong việc. Làm 3 giờ thì thợ cả nghỉ, thợ phụ làm nốt 6 giờ.', 'Thợ phụ một mình [15] giờ     Thợ cả một mình [7,5] giờ'),
+    QN('Vòi vào chảy 5 giờ đầy bể, vòi ra tháo cạn bể đầy trong 7 giờ. Mở cả hai khi bể cạn thì bể đầy sau:', '[17,5] giờ'),
+    QN('Vòi 1 và 2 đầy bể sau {6/5} giờ, vòi 2 và 3 sau 2 giờ, vòi 3 và 1 sau {3/2} giờ. Vòi 3 chảy riêng đầy bể sau:', '[6] giờ'),
+    QN('Lớp 6A: 36% giỏi, 48% khá, còn lại trung bình. Số giỏi và trung bình là 26 em.', 'Giỏi [18]   Khá [24]   Trung bình [8]'),
+    QN('Chiều dài giảm 10%, chiều rộng giảm 10%, chiều cao tăng 20% thì thể tích hình hộp giảm:', '[2,8]%'),
+    QN('Bán {2/5} số kẹo lãi 20%, {1/4} số kẹo lãi 40%, số còn lại giảm giá 50% so với vốn. Bán hết thì lãi:', '[0,5]%', { sol: '{2/5} × 120% + {1/4} × 140% + {7/20} × 50% = 100,5%' }),
+  ] },
+  { id: 'q4b3i', tuan: 'q4b3b', name: 'Ôn tập hình học, chuyển động', kp: [
+    A5F('Gợi nhớ', 'Diện tích tam giác qua tỉ số cạnh; hình hộp; s = v × t; gặp nhau t = s : (v1 + v2); đuổi kịp t = khoảng cách : (v1 − v2).'),
+  ], qs: () => [
+    QN('Hình chữ nhật ABCD diện tích 48 cm², M là trung điểm DC, N trên BC với BN = {2/3} BC. Diện tích tam giác AMN:', '[16] cm²', { sol: '48 − S(ABN) 16 − S(ADM) 12 − S(MCN) 4' }),
+    QN('Tam giác ABC diện tích 255 cm², Q trên AB với QB = {3/5} AB, K trên AC với KC = {1/2} KA. Diện tích tứ giác QBCK:', '[187] cm²', { sol: 'S(AQK) = {2/5} × {2/3} × 255 = 68' }),
+    QN('M là trung điểm AC, N trên BM với NB = {1/2} NM, P trên BC với BP = {1/3} BC, S(BNP) = 7 cm². S(ABC) =', '[126] cm²'),
+    QN('S(ABC) = 8 cm². Kéo dài AB một đoạn BM = AB, kéo dài BC một đoạn CN = 2 × BC, kéo dài CA một đoạn AE = 3 × CA. Diện tích tam giác MNE:', '[144] cm²'),
+    QN('Tứ giác ABCD 812 cm². Trên AC lấy E, Q với AE = {1/4} EQ = {1/2} QC. Diện tích tứ giác EBQD:', '[464] cm²', { sol: 'AE : EQ : QC = 1 : 4 : 2, EQ = {4/7} AC.' }),
+    QN('Hình thang 840 cm². Trên AD lấy M, N với AM = ND = {1/2} MN; trên BC lấy P, Q với BP = QC = {1/2} PQ. Diện tích hình thang MPQN:', '[420] cm²'),
+    QN('Hình hộp dài 0,8 m, rộng 25 dm, cao 0,2 m:', 'S xq = [132] dm²     S tp = [532] dm²'),
+    QN('Đi xe máy lúc 6 giờ 45 phút, đi 1 giờ 15 phút với 50 km/giờ, nghỉ 30 phút, rồi đi 45 km/giờ, đến nơi lúc 9 giờ 20 phút. Quãng đường:', '[100] km'),
+    QN('12 giờ ô tô đi từ A 60 km/giờ. Cùng lúc, từ C cách A 40 km, xe máy đi cùng chiều 45 km/giờ.', 'Đuổi kịp lúc [14] giờ [40] phút     Cách A [160] km'),
+    QN('6 giờ người thứ nhất đi từ A 40 km/giờ; 45 phút sau người thứ hai đi từ B 50 km/giờ ngược chiều; gặp nhau lúc 9 giờ 45 phút. Quãng AB:', '[300] km'),
+    QN('Ca nô xuôi 50 km/giờ, ngược 40 km/giờ, cả đi lẫn về 2,7 giờ. Quãng AB:', '[60] km'),
+  ] },
+  { id: 'q4b3kt', tuan: 'q4b3b', test: 1, name: 'Kiểm tra ôn tập', short: 'Kiểm tra ôn tập', qs: () => [
+    QN('Tìm x:', 'x × 107 − x = 106 × 104 + 106    x = [105]'),
+    QN('Tìm x:', '({3/4} + x) × {1/2} = {4/5}    x = [[17/20]]'),
+    QN('Tính tổng các phân số có tử số 2, mẫu số lần lượt là 1×3, 3×5, …, 2019×2021:', '[[2020/2021]]'),
+    QN('Số hạng thứ 30 của dãy 1; 4; 9; 16; 25; …', '[900]'),
+    QN('Tìm phân số bằng {7/15}, biết cùng thêm 34 vào tử và mẫu thì được phân số bằng {3/4}.', 'Tử số [14]     Mẫu số [30]'),
+    QN('Tỉ số sách ngăn I và ngăn II là {10/7}. Chuyển 10 cuốn từ ngăn II sang ngăn I thì ngăn I bằng {12/5} ngăn II.', 'Ngăn I [50]     Ngăn II [35]'),
+    QN('Xếp mỗi bàn 3 em thì 4 em không có chỗ, mỗi bàn 4 em thì thừa một bàn.', '[8] bàn     [28] học sinh'),
+    QN('Vườn có quýt 24%, cam 42%, còn lại 17 cây bưởi.', 'Quýt [12] cây     Cam [21] cây'),
+    QN('Hạ giá 10% mà vẫn lãi 17%. Không hạ giá thì lãi:', '[30]%'),
+    QN('Giảm chiều dài 24 cm và tăng chiều rộng 30% thì diện tích tăng 4%. Chiều dài mới:', '[96] cm', { sol: 'Chiều dài mới bằng 104% : 130% = 80% chiều dài cũ.' }),
+  ] },
+
+  /* ── BÀI 4. LUYỆN ĐỀ ── */
+  { id: 'q4b4a', tuan: 'q4b4', name: 'Luyện đề 1', kp: [
+    A5F('Làm đề thế nào', 'Đọc hết đề, làm câu dễ trước. Câu khó thì vẽ sơ đồ, giả thiết tạm hoặc tính ngược. Làm xong thử lại đáp số.'),
+  ], qs: () => [
+    QN('Tìm chữ số x biết 134,247 < 134,2x7 < 134,267:', 'x = [5]'),
+    QN('Số thứ 7 của dãy 3; 5; 8; 13; 21; …', '[55]', { sol: 'Mỗi số bằng tổng hai số đứng trước.' }),
+    QN('Tính:', '101 × 34 + 10,2 × 130 − 1,01 × 2700 = [2033]'),
+    QN('Chữ số tận cùng của tích 11 × 13 × 15 × … × 2019:', '[5]'),
+    QN('Số bi xếp mỗi hộp 5 viên thì dư 3, xếp mỗi hộp 2 hoặc 9 viên thì vừa đủ, nhiều hơn 110 và ít hơn 250. Số bi:', '[198]'),
+    QN('4 năm trước tổng tuổi hai chị em là 28. Hiện nay tuổi em bằng {4/5} tuổi chị. Tuổi em hiện nay:', '[16]'),
+    QN('Đất hình chữ nhật 2 020 m². Tăng chiều dài 50%, giảm chiều rộng 20% thì diện tích mới:', '[0,2424] ha'),
+    QN('Bóng vàng bằng {1/3} bóng xanh. Thêm 6 bóng vàng thì bóng vàng bằng {5/9} bóng xanh. Số bóng xanh:', '[27]'),
+    QN('Dự định đi 40 km/giờ. Đi nửa quãng đường thì nghỉ 15 phút, nên nửa sau phải đi 50 km/giờ mới đến đúng giờ. Quãng đường:', '[100] km'),
+    QC('Bình nghĩ số bằng {4/3} số của An, Cường nghĩ số bằng 60% số của Bình. Số của Cường bằng bao nhiêu phần trăm số của An?', ['60%', '80%', '70%', '90%'], 1),
+  ] },
+  { id: 'q4b4b', tuan: 'q4b4', name: 'Luyện đề 2', kp: [
+    A5F('Nhớ đổi đơn vị', '1 ha = 10 000 m²; 1 m³ = 1 000 lít; 45 km/giờ = 12,5 m/giây.'),
+  ], qs: () => [
+    QN('Bao nhiêu số có hai chữ số gấp 4 lần tổng hai chữ số của nó?', '[4] số', { sol: '12, 24, 36, 48' }),
+    QN('Năm nay tuổi bố gấp 8 lần tuổi An, tuổi mẹ gấp 7 lần tuổi An, bố hơn mẹ 4 tuổi. Sang năm An:', '[5] tuổi'),
+    QN('Bể dài 15 m, rộng 10 m, nửa bể sâu 0,8 m, nửa bể sâu 1 m. Đổ nước tới cách miệng bể 10 cm thì cần:', '[120] m³'),
+    QN('AB dài 60 km, hai xe cùng lúc đi từ A và B, sau 2{2/9} giờ gặp nhau. Nếu xe từ B tăng 3 km/giờ thì gặp nhau ở chính giữa.', 'Xe từ A [15] km/giờ     Xe từ B [12] km/giờ'),
+    QN('6 giờ xe từ Hà Nội đi 55 km/giờ, xe tải từ Hà Giang đi ngược lại, gặp nhau lúc 9 giờ. Quãng đường 300 km. Vận tốc xe tải:', '[45] km/giờ'),
+    QN('10 con chim đậu ở hai cành. 1 con từ cành trên bay xuống, 3 con từ cành dưới bay lên thì cành trên bằng {2/3} cành dưới. Lúc đầu cành dưới có:', '[8] con'),
+    QN('Bức tranh dự kiến 280 000 đ. Người 1 trả cao hơn 10%, người 2 trả cao hơn người 1 là 10%, người 3 trả cao hơn người 2 là 5% và mua được. Giá bán:', '[355 740] đồng'),
+    QN('Hai anh em chạy quanh hồ dài 3 km. Cùng chiều thì sau 45 phút gặp lại, ngược chiều thì sau 10 phút gặp nhau. Nam chạy chậm hơn anh. Vận tốc của Nam:', '[7] km/giờ', { sol: 'Tổng vận tốc 18 km/giờ, hiệu 4 km/giờ.' }),
+    QN('Thả 2 cục sắt hình lập phương vào bể đầy thì tràn 54 lít. Cạnh mỗi cục sắt:', '[3] dm'),
+    QN('Sân chu vi 142 m. Tăng chiều rộng 0,5 m, giảm chiều dài 0,5 m thì thành hình vuông. Diện tích sân:', '[1260] m²'),
+  ] },
+  { id: 'q4b4c', tuan: 'q4b4', name: 'Luyện đề 3', kp: [
+    A5F('Mẹo', 'Câu trắc nghiệm có thể thử từng đáp án. Câu số học thường dùng dấu hiệu chia hết hoặc cấu tạo số.'),
+  ], qs: () => [
+    QN('An viết nhầm số bằng {3/4} số M thay vì {3/14} số M, hai số hơn kém nhau 150. M =', '[280]'),
+    QN('Bánh trước đường kính 0,7 m quay 135 vòng thì bánh sau đường kính 0,9 m quay:', '[105] vòng'),
+    QN('Đi 40 km/giờ thì đến lúc 10 giờ 15 phút, đi 50 km/giờ thì đến lúc 9 giờ 45 phút. Quãng đường:', '[100] km'),
+    QN('Hai ngăn có 150 quyển. Chuyển 5 quyển từ ngăn dưới lên ngăn trên thì ngăn trên bằng {2/3} ngăn dưới. Ngăn dưới lúc đầu:', '[95] quyển'),
+    QN('9 người làm 30 m² hết 60 phút. 18 người làm 15 m² hết:', '[15] phút'),
+    QN('Ngày 1 trồng {1/3} số cây, ngày 2 trồng {6/11} số còn lại, ngày 3 ít hơn ngày 2 là 30 cây. Cả đội trồng:', '[495] cây'),
+    QN('Tìm x:', '120 : x − {1/4} = 7{3/4}    x = [15]'),
+    QN('Giảm giá 10%, hôm sau giảm tiếp 10% giá đang bán thì còn 405 000 đ. Giá lúc đầu:', '[500 000] đồng'),
+    QN('9 + 19 + 29 + … + 2019 =', '[204 828]'),
+    QN('Đánh số trang sách từ trang 1 hết 642 chữ số. Sách có:', '[250] trang'),
+  ] },
+  { id: 'q4b4d', tuan: 'q4b4', name: 'Luyện đề 4', kp: [
+    A5F('Trắc nghiệm nhanh', 'Tính nhẩm, ước lượng để loại bớt đáp án sai trước khi tính kỹ.'),
+  ], qs: () => [
+    QN('Số lớn nhất có ba chữ số chia 3 dư 2, chia 5 dư 4, chia 7 dư 6:', '[944]'),
+    QN('Chọn hai số khác nhau trong các số từ 1 đến 20 sao cho tích chia hết cho 9:', 'có [43] cách'),
+    QN('1,1 + 2,2 + 3,3 + … + 9,9 + 11 =', '[60,5]'),
+    QN('An học từ 8 giờ 15 phút, làm bài 1 giờ 10 phút, nghỉ 15 phút, ôn 40 phút. An học xong lúc:', '[10] giờ [20] phút'),
+    QN('Vòi chảy 2 giờ 45 phút được 3 m³. Chảy 500 lít hết:', '[27] phút [30] giây'),
+    QN('3,5 lít dầu nặng 2,485 kg. Dầu nặng 5,68 kg thì có:', '[8] lít'),
+    QN('Tàu đi lúc 21 giờ 30 phút ngày 30/5, đến lúc 4 giờ 30 phút ngày 1/6. Thời gian đi:', '[31] giờ'),
+    QN('Bồn hoa tròn diện tích 153,86 dm². Bán kính:', '[7] dm'),
+    QN('Khối gỗ lập phương cạnh 0,4 m, mỗi dm³ nặng 0,65 kg. Khối gỗ nặng:', '[41,6] kg'),
+    QN('Hình chữ nhật dài {5/3} m, diện tích {25/12} m². Chu vi:', '[[35/6]] m'),
+  ] },
+  { id: 'q4b4e', tuan: 'q4b4', name: 'Luyện đề 5', kp: [
+    A5F('Đọc kỹ câu hỏi', 'Đề hỏi tuổi hiện nay hay sang năm, hỏi số còn lại hay số đã bán: gạch chân trước khi làm.'),
+  ], qs: () => [
+    QN('5{1/4} gấp 0,875 bao nhiêu lần?', '[6]'),
+    QN('Điền số còn thiếu:', '18,987 = 18 + 0,9 + [0,08] + 0,007'),
+    QN('Số tiếp theo của dãy 1; 3; 4; 7; 11; 18; 29; …', '[47]'),
+    QN('Hình thang ABCD có đáy CD gấp đôi đáy AB, S(ABD) = 30 cm². Diện tích hình thang:', '[90] cm²'),
+    QN('Bán kính hình tròn tăng 20% thì diện tích tăng 56,54 cm². Diện tích ban đầu:', '[128,5] cm²', { sol: 'Diện tích tăng 44%.' }),
+    QN('Tìm x:', '(6,27 − 1,38) : (x : 2) = 3,26    x = [3]'),
+    QN('Số bé nhất chia 2 dư 1, chia 5 dư 1, chia 7 dư 3 và chia hết cho 9:', '[171]'),
+    QN('Bán {2/5} số cam và {4/9} số bưởi thì còn 165 quả, số bưởi còn lại bằng {2/9} số cam còn lại.', 'Cam [225] quả     Bưởi [54] quả'),
+    QN('Đất chữ nhật chu vi 152 m. Giảm chiều dài 5 m thì diện tích giảm 170 m². Diện tích:', '[1428] m²'),
+    QN('S(ABC) = 640 cm², D là trung điểm BC, M trên AC với AM = {1/3} AC, N là trung điểm AB. Diện tích tam giác DMN:', '[160] cm²'),
+  ] },
+  { id: 'q4b4kt', tuan: 'q4b4', test: 1, name: 'Kiểm tra Quyển 4', short: 'Kiểm tra Q4', qs: () => [
+    QN('Tính:', '0,25 × 170 + 25% × 130 = [75]     18 × 72 + 17 × 28 = [1772]'),
+    QN('Số lớn nhất có 7 chữ số khác nhau chia hết cho 36:', '[9 876 420]'),
+    QN('Có bao nhiêu số có ba chữ số khác nhau mà tổng các chữ số bằng 20?', '[24]'),
+    QN('Thư viện có {2/5} sách khoa học, {1/3} sách văn học, còn lại 276 quyển sách kỹ năng.', 'Khoa học [414] quyển     Văn học [345] quyển'),
+    QN('Ăn suất 30 nghìn thì thừa 160 nghìn, ăn suất 40 nghìn thì 4 bạn không được ăn.', 'Lớp có [32] bạn     Quỹ [1120] nghìn đồng', { sol: '4 bạn không ăn tức thiếu 160 nghìn. Chênh 320 nghìn, mỗi bạn chênh 10 nghìn.' }),
+    QN('Cỏ tươi chứa 75% nước. Phơi 3 tạ cỏ tươi được 120 kg cỏ khô. Cỏ khô chứa:', '[37,5]% nước'),
+    QN('Tổng tuổi ba người là 83, bố hơn con 27 tuổi, mẹ hơn con 23 tuổi.', 'Con [11]   Mẹ [34]   Bố [38]'),
+    QN('1 190 học sinh, {3/4} số nữ bằng {2/3} số nam.', 'Nữ [560]     Nam [630]'),
+    QN('6 giờ xe máy đi từ A 30 km/giờ; 6 giờ 30 phút ô tô đi từ A 42,5 km/giờ, đuổi kịp tại C cách B 7 km. Quãng AB:', '[58] km'),
+    QN('Hình bình hành ABCD, E trên AB, EC cắt BD tại F. S(EFB) = 20 cm², S(BFC) = 50 cm². Diện tích hình bình hành:', '[350] cm²', { sol: 'EF : FC = 2 : 5 nên EB : DC = 2 : 5, S(DFC) = 125, S(BCD) = 175.' }),
+  ] },
+);
+/*</ARC5_Q4>*/
+const NC_NEED = Array.from({ length: 12 }, (_, i) => 't5_kt' + (i + 1));
+const ncPassed = () => NC_NEED.filter(id => ((G.p && G.p.tests) || {})[id] >= 8).length;
+const subjLocked = s => s === 'toan5nc' && ncPassed() < NC_NEED.length;
+CUR.toan5nc = [];
+{
+  let n = 0;
+  A5.forEach(l => {
+    if (l.test) CUR.toan5nc.push({ id: 'a5_' + l.id, bai: 'KT', lab: '📝 Phiếu', name: l.name, short: l.short || l.name, sub: '10 câu • đạt từ 8 điểm', head: A5H[l.tuan], test: 1, rev: 1,
+      make: () => [{ t: 'q5', qs: l.qs(), test: 1 }] });
+    else CUR.toan5nc.push({ id: 'a5_' + l.id, bai: ++n, name: l.name, short: l.name, head: A5H[l.tuan],
+      make: () => { const qs = l.qs(); return [...(l.kp ? [{ t: 'kp', cards: l.kp }] : []), ...(qs.length ? [{ t: 'q5', qs }] : [])]; } });
+  });
+}
 
 /* ═════════════════ BỘ SƯU TẬP (Gara / Thủy cung / Công viên / Khu vườn / Lâu đài) ═════════════════ */
 let GAR_T = null;
