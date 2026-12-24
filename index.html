@@ -685,8 +685,8 @@ html.port .mq{left:92px;right:10px;width:auto;height:600px;display:flex;flex-dir
 html.port .mtext{margin:4px 8px 10px}
 html.port .mrow{height:300px;flex:none}
 html.port .mrow.tall{height:380px}
-html.port .card{width:494px;height:250px}
-html.port .card.abc .abcv{left:22px;top:30px;width:130px;height:110px}
+html.port .card{width:386px;height:auto}
+html.port .card.abc .abcv{left:18px;top:auto;bottom:44px;width:96px;height:90px}
 html.port .card.abc .abcv.r{left:auto;right:16px}
 html.port .prpop{font-size:52px}
 html.port .say{max-width:600px}
@@ -1794,8 +1794,8 @@ function nextGift() { for (const t of [...myThemes(), ...THEME_KEYS]) { const u 
 
 // ---------- Tốc độ đọc ----------
 // ── PHIÊN BẢN: mỗi lần thêm nội dung mới thì TĂNG số này (vd 2.0.0 → 2.1.0) và ghi điều mới vào APP_NOTES ──
-const APP_VER = '2.18.0';
-const APP_NOTES = ["Chơi được khi cầm điện thoại dọc: mọi màn tự xếp lại theo chiều dọc, nút to vừa ngón tay; xoay máy giữa bài không mất bài đang làm", "Chữ mới đúng mẫu chữ in sách Tiếng Việt 1 (chữ a, g, r, số 7) và màu mới kiểu vở ô li, mực tím", "Máy chưa có hồ sơ: màn chào nói rõ game có gì, nhập tên bé là chơi được ngay (chủ đề chọn sẵn, đổi được); máy bật giảm chuyển động thì cảnh nền đứng yên", "Lớp 5 nâng cao đủ 4 quyển (85 bài, 862 câu): thêm Quyển 3 (hình tam giác, hình thang, hình tròn, hình hộp, chuyển động) và Quyển 4 (giả thiết tạm, phương pháp khử, ôn tập tổng hợp, luyện đề thi vào lớp 6); mở khi bé đạt hết bài kiểm tra Toán 5", "Giao diện mới gọn hơn: thanh trên chỉ còn nút quay lại, tên bé kèm số sao, tiến độ bài, Bộ sưu tập và nút menu ☰ (nhạc, giọng đọc, tốc độ, bảng xếp hạng, sửa hồ sơ, đổi bạn chơi)", "Màn hình chính: gộp Cập nhật – sao lưu, Khóa màn hình, Thông tin vào một nút \"Người lớn\" cho bố mẹ và thầy cô", "Mỗi bé chỉ chọn 1 chủ đề yêu thích (hồ sơ cũ chọn nhiều thì giữ chủ đề số 1); đổi chủ đề không mất quà", "Câu \"Nghe và tìm âm\" với chữ ă, â: không viết cách đọc “á”, “ớ” lên màn hình nữa để bé khỏi nhầm, khi đúng mới nhắc chữ ă đọc là “á”, chữ â đọc là “ớ”","Toán 5 đủ cả sách: thêm Chủ đề 6–12 (ôn tập học kì 1, tỉ số, thể tích, hình khối, thời gian – vận tốc, thống kê – xác suất, ôn tập cuối năm), bài 30–75 và bài kiểm tra mỗi chủ đề", "Mầm non – Toán: bài 1–8 thêm câu và dạng khó hơn (nhận chữ số, màu nào nhiều nhất); thêm cụm Nâng cao – Chuẩn bị vào lớp 1 (bài 19–27): chữ số đến 10, số còn thiếu, lớn nhất – bé nhất, gộp tách và thêm bớt trong phạm vi 10, thứ nhất – thứ hai, tìm quy luật, dài ngắn – trái phải, bài kiểm tra", "Sửa lỗi: Mầm non – chữ ă, â đọc và hiện thành \"undefined\"", "Tiếng Việt 1: chữ y chỉ ghép sau qu (quy, quý) như sách bài 28", "Màn hình mở đầu đổi theo chủ đề bé chọn: Xe cộ, Đại dương, Khủng long, Hoa & côn trùng, Lâu đài cổ tích (bé Nhện vẫn giữ nguyên)", "Mầm non – ôn tập tháng 11 đến tháng 1: Toán bài 15–18 (gộp tách nhóm 5, rộng hơn – hẹp hơn, hình tròn – hình vuông), 5 tranh tô màu mới (đồ dùng nghề nông, máy cày, vườn cây ăn quả, lẵng hoa, hoa đào – hoa mai), truyện Thần Sắt, thêm bài thơ và bài hát theo tháng", "Sửa lỗi: đang đọc thơ, chạm hoặc kéo lời bài không làm dừng giọng đọc nữa", "Thơ, đồng dao, bài hát: bố mẹ ghi âm giọng đọc, chia sẻ cho các gia đình khác (chờ duyệt), bình chọn ❤️ – giọng nhiều tim phát trước; giọng máy đọc thơ chậm và ngắt nhịp mềm hơn", "Mầm non: đọc to câu hỏi và từng đáp án (đáp án sáng lên khi được đọc), đáp án có hình minh họa thay cho chữ", "Mầm non: môn Truyện, thơ, hát (truyện kể lại + câu hỏi, đồng dao đọc theo, bài hát/thơ bố mẹ tự nhập lời hoặc mở YouTube)", "Mầm non: Ôn tập tháng 9–10 (số 4, nhóm 4, thêm bớt, đặc điểm hình, các khối) và môn Tô màu mới (bóng bay, hướng dương, quà Trung thu, khuôn mặt, kính mắt)", "Máy tính bảng: màn hình không tự tắt khi bé đang học (bé để yên quá 10 phút thì máy mới được tắt)","Lời khen phong phú theo mức độ câu hỏi (Xuất sắc, Tuyệt vời, Con giỏi quá…), khen chuỗi đúng liên tiếp và khen sự kiên trì, có đọc to", "Bảng xếp hạng chung tự có trên mọi máy, không cần nhập mã (chỉ hiện tên gọi của bé)", "Bảng xếp hạng chung: ô ⚙️ Bảng chung nhận luôn link riêng (tiện cho iPhone / máy đã thêm ra màn hình chính)", "Bảng xếp hạng chung: các bé ở nhiều máy cùng xếp hạng (bố mẹ nhập mã gia đình một lần trên mỗi máy)", "Máy tính bảng: cập nhật xong, thoát ra mở lại vẫn giữ bản mới", "Câu hỏi mở khóa / thoát game là phép tính thường dưới 100 (vd 37 + 48, 85 − 29, 7 × 9)", "Máy tính bảng: bàn phím không tự bật lên ở ô nhập tên và tự đóng khi sang màn hình khác", "Giọng đọc qua mạng ổn định hơn (tải trước, tự thử lại, báo khi mạng yếu); bảng ℹ️ cho biết đang dùng giọng nào", "Sửa lỗi: đang khóa màn hình vẫn bấm Cập nhật ngay được", "Máy không có giọng tiếng Việt (vd máy tính bảng Huawei) thì tự đọc bằng giọng qua mạng","Máy tính bảng: nút 🔒 Khóa màn hình (toàn màn hình, nằm ngang), mở khóa bằng câu hỏi dành cho bố mẹ","Đổi phông chữ: chữ a, g viết kiểu chữ in như sách giáo khoa Việt Nam (dùng được cả khi không có mạng)","Có thêm bộ chạy trên máy tính bảng (mở bằng trình duyệt), sao lưu dữ liệu ra file","Tự báo khi có phiên bản mới, bấm một nút là cập nhật", "Có nút ⬅️ Trở về ngay trong lúc làm bài","Chọn lớp → chọn môn → bản đồ bài học, có nút Trở về", "Bài chưa học hiện mờ, phải học xong bài trước (và đạt bài kiểm tra từ 8 điểm) mới mở bài sau", "Bản đồ gom bài thành từng hàng theo cụm ôn tập / chủ đề", "Bộ sưu tập Thủy cung, Công viên khủng long, Khu vườn, Lâu đài: mỗi bộ 32 hình","Toán 5 – thêm Chủ đề 5: Một số hình phẳng, chu vi và diện tích (bài 25–29) và bài kiểm tra chủ đề 5","Toán 5 – thêm Chủ đề 4: Các phép tính với số thập phân (bài 19–24) và bài kiểm tra chủ đề 4","Toán 5 – thêm Chủ đề 3: Một số đơn vị đo diện tích (bài 15–18) và bài kiểm tra chủ đề 3","Lớp 5: hình vẽ mới dễ thương, chữ và ô nhập to hơn, không còn chữ bị hình che","Mở Lớp 5 – Toán 5: Chủ đề 1 (Ôn tập và bổ sung) và Chủ đề 2 (Số thập phân), bài 1–14", "Bàn phím số, ô phân số, hình minh họa và gợi ý cách làm", "Bài kiểm tra cuối mỗi chủ đề (10 câu, đạt từ 8 điểm)","Đổi tên thành Nhện Nhí Học Vui (Mầm non đến Lớp 5)", "3 mức tốc độ mới: Chậm, Vừa, Nhanh", "Thêm mục Thông tin tác giả và Cập nhật ứng dụng", "Tự sao lưu dữ liệu học của các bé"];
+const APP_VER = '2.19.0';
+const APP_NOTES = ["Mầm non có môn mới \"Bé khám phá\" (10 bài): tiếng Anh đồ dùng học tập (schoolbag, crayon, pen, pencil, book, table, chair – có giọng đọc tiếng Anh) và Mùa xuân – Tết (hoa đào, hoa mai, bánh chưng, lì xì, đèn lồng, múa lân, chúc Tết)", "Mục Bài hát thêm các bài hát, điệu múa mùa xuân – Tết và bài hát tiếng Anh cô gửi (mở bằng YouTube)", "Chơi không cần mạng: mở game một lần khi có mạng, lần sau mất mạng vẫn chơi được (bảng xếp hạng và YouTube vẫn cần mạng)", "Trò nối ở màn dọc: sợi tơ dài hơn, lời nhắc không che thẻ hình", "Chơi được khi cầm điện thoại dọc: mọi màn tự xếp lại theo chiều dọc, nút to vừa ngón tay; xoay máy giữa bài không mất bài đang làm", "Chữ mới đúng mẫu chữ in sách Tiếng Việt 1 (chữ a, g, r, số 7) và màu mới kiểu vở ô li, mực tím", "Máy chưa có hồ sơ: màn chào nói rõ game có gì, nhập tên bé là chơi được ngay (chủ đề chọn sẵn, đổi được); máy bật giảm chuyển động thì cảnh nền đứng yên", "Lớp 5 nâng cao đủ 4 quyển (85 bài, 862 câu): thêm Quyển 3 (hình tam giác, hình thang, hình tròn, hình hộp, chuyển động) và Quyển 4 (giả thiết tạm, phương pháp khử, ôn tập tổng hợp, luyện đề thi vào lớp 6); mở khi bé đạt hết bài kiểm tra Toán 5", "Giao diện mới gọn hơn: thanh trên chỉ còn nút quay lại, tên bé kèm số sao, tiến độ bài, Bộ sưu tập và nút menu ☰ (nhạc, giọng đọc, tốc độ, bảng xếp hạng, sửa hồ sơ, đổi bạn chơi)", "Màn hình chính: gộp Cập nhật – sao lưu, Khóa màn hình, Thông tin vào một nút \"Người lớn\" cho bố mẹ và thầy cô", "Mỗi bé chỉ chọn 1 chủ đề yêu thích (hồ sơ cũ chọn nhiều thì giữ chủ đề số 1); đổi chủ đề không mất quà", "Câu \"Nghe và tìm âm\" với chữ ă, â: không viết cách đọc “á”, “ớ” lên màn hình nữa để bé khỏi nhầm, khi đúng mới nhắc chữ ă đọc là “á”, chữ â đọc là “ớ”","Toán 5 đủ cả sách: thêm Chủ đề 6–12 (ôn tập học kì 1, tỉ số, thể tích, hình khối, thời gian – vận tốc, thống kê – xác suất, ôn tập cuối năm), bài 30–75 và bài kiểm tra mỗi chủ đề", "Mầm non – Toán: bài 1–8 thêm câu và dạng khó hơn (nhận chữ số, màu nào nhiều nhất); thêm cụm Nâng cao – Chuẩn bị vào lớp 1 (bài 19–27): chữ số đến 10, số còn thiếu, lớn nhất – bé nhất, gộp tách và thêm bớt trong phạm vi 10, thứ nhất – thứ hai, tìm quy luật, dài ngắn – trái phải, bài kiểm tra", "Sửa lỗi: Mầm non – chữ ă, â đọc và hiện thành \"undefined\"", "Tiếng Việt 1: chữ y chỉ ghép sau qu (quy, quý) như sách bài 28", "Màn hình mở đầu đổi theo chủ đề bé chọn: Xe cộ, Đại dương, Khủng long, Hoa & côn trùng, Lâu đài cổ tích (bé Nhện vẫn giữ nguyên)", "Mầm non – ôn tập tháng 11 đến tháng 1: Toán bài 15–18 (gộp tách nhóm 5, rộng hơn – hẹp hơn, hình tròn – hình vuông), 5 tranh tô màu mới (đồ dùng nghề nông, máy cày, vườn cây ăn quả, lẵng hoa, hoa đào – hoa mai), truyện Thần Sắt, thêm bài thơ và bài hát theo tháng", "Sửa lỗi: đang đọc thơ, chạm hoặc kéo lời bài không làm dừng giọng đọc nữa", "Thơ, đồng dao, bài hát: bố mẹ ghi âm giọng đọc, chia sẻ cho các gia đình khác (chờ duyệt), bình chọn ❤️ – giọng nhiều tim phát trước; giọng máy đọc thơ chậm và ngắt nhịp mềm hơn", "Mầm non: đọc to câu hỏi và từng đáp án (đáp án sáng lên khi được đọc), đáp án có hình minh họa thay cho chữ", "Mầm non: môn Truyện, thơ, hát (truyện kể lại + câu hỏi, đồng dao đọc theo, bài hát/thơ bố mẹ tự nhập lời hoặc mở YouTube)", "Mầm non: Ôn tập tháng 9–10 (số 4, nhóm 4, thêm bớt, đặc điểm hình, các khối) và môn Tô màu mới (bóng bay, hướng dương, quà Trung thu, khuôn mặt, kính mắt)", "Máy tính bảng: màn hình không tự tắt khi bé đang học (bé để yên quá 10 phút thì máy mới được tắt)","Lời khen phong phú theo mức độ câu hỏi (Xuất sắc, Tuyệt vời, Con giỏi quá…), khen chuỗi đúng liên tiếp và khen sự kiên trì, có đọc to", "Bảng xếp hạng chung tự có trên mọi máy, không cần nhập mã (chỉ hiện tên gọi của bé)", "Bảng xếp hạng chung: ô ⚙️ Bảng chung nhận luôn link riêng (tiện cho iPhone / máy đã thêm ra màn hình chính)", "Bảng xếp hạng chung: các bé ở nhiều máy cùng xếp hạng (bố mẹ nhập mã gia đình một lần trên mỗi máy)", "Máy tính bảng: cập nhật xong, thoát ra mở lại vẫn giữ bản mới", "Câu hỏi mở khóa / thoát game là phép tính thường dưới 100 (vd 37 + 48, 85 − 29, 7 × 9)", "Máy tính bảng: bàn phím không tự bật lên ở ô nhập tên và tự đóng khi sang màn hình khác", "Giọng đọc qua mạng ổn định hơn (tải trước, tự thử lại, báo khi mạng yếu); bảng ℹ️ cho biết đang dùng giọng nào", "Sửa lỗi: đang khóa màn hình vẫn bấm Cập nhật ngay được", "Máy không có giọng tiếng Việt (vd máy tính bảng Huawei) thì tự đọc bằng giọng qua mạng","Máy tính bảng: nút 🔒 Khóa màn hình (toàn màn hình, nằm ngang), mở khóa bằng câu hỏi dành cho bố mẹ","Đổi phông chữ: chữ a, g viết kiểu chữ in như sách giáo khoa Việt Nam (dùng được cả khi không có mạng)","Có thêm bộ chạy trên máy tính bảng (mở bằng trình duyệt), sao lưu dữ liệu ra file","Tự báo khi có phiên bản mới, bấm một nút là cập nhật", "Có nút ⬅️ Trở về ngay trong lúc làm bài","Chọn lớp → chọn môn → bản đồ bài học, có nút Trở về", "Bài chưa học hiện mờ, phải học xong bài trước (và đạt bài kiểm tra từ 8 điểm) mới mở bài sau", "Bản đồ gom bài thành từng hàng theo cụm ôn tập / chủ đề", "Bộ sưu tập Thủy cung, Công viên khủng long, Khu vườn, Lâu đài: mỗi bộ 32 hình","Toán 5 – thêm Chủ đề 5: Một số hình phẳng, chu vi và diện tích (bài 25–29) và bài kiểm tra chủ đề 5","Toán 5 – thêm Chủ đề 4: Các phép tính với số thập phân (bài 19–24) và bài kiểm tra chủ đề 4","Toán 5 – thêm Chủ đề 3: Một số đơn vị đo diện tích (bài 15–18) và bài kiểm tra chủ đề 3","Lớp 5: hình vẽ mới dễ thương, chữ và ô nhập to hơn, không còn chữ bị hình che","Mở Lớp 5 – Toán 5: Chủ đề 1 (Ôn tập và bổ sung) và Chủ đề 2 (Số thập phân), bài 1–14", "Bàn phím số, ô phân số, hình minh họa và gợi ý cách làm", "Bài kiểm tra cuối mỗi chủ đề (10 câu, đạt từ 8 điểm)","Đổi tên thành Nhện Nhí Học Vui (Mầm non đến Lớp 5)", "3 mức tốc độ mới: Chậm, Vừa, Nhanh", "Thêm mục Thông tin tác giả và Cập nhật ứng dụng", "Tự sao lưu dữ liệu học của các bé"];
 const SPEEDS = { cham: { ic: '🐢', n: 'Chậm', rate: 1.1, k: 1 }, vua: { ic: '🚶', n: 'Vừa', rate: 1.35, k: .7 }, nhanh: { ic: '🐇', n: 'Nhanh', rate: 1.6, k: .5 } };
 const SPD = () => SPEEDS[(G.p && G.p.speed) || 'vua'] || SPEEDS.vua;
 const D = ms => Math.round(ms * SPD().k);
@@ -2323,13 +2323,19 @@ let B = null;
 const rint = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const vpick = () => obPick();
 // Vị trí trò nối: cột số bên trái, các thẻ bên phải (màn dọc: thẻ hẹp hơn, cao hơn, cách xa nhau hơn)
-const MLAY = () => PORT ? { bx: 24, cl: 206, cw: 494, ch: 250, t0: 150, dy: Math.max(270, Math.min(340, Math.floor((STH - 460) / 2))) } : { bx: 150, cl: 460, cw: 690, ch: 172, t0: 130, dy: 200 };
+// màn dọc: bóng sát mép trái, thẻ bắt đầu ở 320 → sợi tơ dài ~150 như màn ngang; hàng đầu nằm dưới lời nhắc của mascot (~300);
+// chiều cao thẻ và khoảng cách hàng theo chiều cao máy
+function MLAY() {
+  if (!PORT) return { bx: 150, cl: 460, cw: 690, ch: 172, t0: 130, dy: 200 };
+  const t0 = 310, avail = STH - 70 - t0, ch = Math.max(190, Math.min(270, Math.floor((avail - 60) / 3)));
+  return { bx: 12, cl: 320, cw: 386, ch, t0, dy: ch + Math.max(30, Math.min(150, Math.floor((avail - 3 * ch) / 2))) };
+}
 function placeMatch() {
   if (!B || !B.bubs) return;
   const L = MLAY(); let web = '';
   Object.values(B.bubs).forEach(b => { const cy = L.t0 + L.ch / 2 + b.i * L.dy; b.el.style.left = L.bx + 'px'; b.el.style.top = (cy - 70) + 'px'; b.x = L.bx + 140; b.y = cy; });
   Object.entries(B.cards).forEach(([k, c]) => {
-    c.top = L.t0 + c.i * L.dy; c.x = L.cl; c.y = c.top + L.ch / 2; c.el.style.left = L.cl + 'px'; c.el.style.top = c.top + 'px';
+    c.top = L.t0 + c.i * L.dy; c.x = L.cl; c.y = c.top + L.ch / 2; c.el.style.left = L.cl + 'px'; c.el.style.top = c.top + 'px'; c.el.style.height = PORT ? L.ch + 'px' : '';
     if (c.done && B.bubs[k]) web += drawWeb(B.bubs[k].x, B.bubs[k].y, c.x, c.y, true);
   });
   $('#web').innerHTML = web;
@@ -2358,11 +2364,12 @@ function newCountLevel(min, max) {
     const ob = chosen[i], key = ob.key, name = ob.name, g = obStyle(ob);
     const d = document.createElement('div'); d.className = 'card';
     d.style.cssText = `background:${g.bg};border-color:${g.c};color:${g.c}`;
-    const cols2 = cnt <= 7 ? cnt : Math.ceil(cnt / 2), rows = cnt <= 7 ? 1 : 2;
+    const two = PORT ? cnt > 3 : cnt > 7;   // thẻ hẹp ở màn dọc: từ 4 con trở lên xếp 2 hàng cho hình to
+    const cols2 = two ? Math.ceil(cnt / 2) : cnt, rows = two ? 2 : 1;
     let cells = '';
     for (let k = 0; k < cnt; k++) cells += `<div class="cell">${drawOb(ob)}</div>`;
     d.innerHTML = `<div class="sock"></div><div class="vgrid" style="grid-template-columns:repeat(${cols2},1fr);grid-template-rows:repeat(${rows},1fr)">${cells}</div><div class="tag">${g.ic} ${name}</div>`;
-    if (cnt <= 2) d.querySelector('.vgrid').style.padding = '0 90px';
+    if (cnt <= 2) d.querySelector('.vgrid').style.padding = PORT ? '0 24px' : '0 90px';
     board.appendChild(d); B.cards[cnt] = { el: d, i, done: false, key, name };
     d.addEventListener('click', () => { if (B.sel != null && !B.cards[cnt].done) tryMatch(B.sel, cnt); });
   });
@@ -2580,7 +2587,7 @@ function renderQ() {
   const els = [...board.querySelectorAll('.bub.ans, .opt')], labels = order.map(optLabel);
   const readOpts = isMN() && kind !== 'word' && !q.noRead && labels.every(Boolean);
   const clearRd = () => els.forEach(e => e.classList.remove('rd'));
-  const sayIt = () => {
+  const sayIt = q.sayFn ? () => { VOICE.stop(); q.sayFn(); } : () => {
     if (!readOpts) return VOICE.say(q.say || stripT(q.text));
     VOICE.stop(); clearRd();
     speakSeq([{ text: q.say || stripT(q.text), show: () => { } }, ...els.map((el, i) => ({ text: labels[i], show: () => { clearRd(); el.classList.add('rd'); } }))], D(900)).then(clearRd);
@@ -3041,6 +3048,9 @@ if (UPD.web) {
 }
 // Bộ máy tính bảng: xin trình duyệt giữ dữ liệu lâu dài, mở toàn màn hình khi bé bắt đầu chơi
 if (UPD.web && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { });
+// Chơi không cần mạng: lưu bản game vào máy (sw.js để cạnh index.html). Mở một lần khi có mạng là lần sau mất mạng vẫn chơi được.
+if (UPD.web && 'serviceWorker' in navigator && (location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)))
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }));
 /* Giữ màn hình luôn sáng khi bé đang học (máy tính bảng hay tự tắt màn hình khi bé ngồi suy nghĩ).
    Bé không chạm gì quá 10 phút thì thả ra cho máy tự tắt, đỡ hao pin. */
 const AWAKE = {
@@ -4402,16 +4412,19 @@ const MN_BAI = [
   ['tho', 'Cô giáo của con', 'Tháng 11'], ['tho', 'Bé làm bao nhiêu nghề', 'Tháng 11'],
   ['hat', 'Cô giáo miền xuôi', 'Tháng 12'], ['hat', 'Lớn lên cháu lái máy cày', 'Tháng 12 (gõ đệm theo nhạc)'],
   ['hat', 'Gà trống, mèo con và cún con', 'Tháng 1'], ['hat', 'Em yêu cây xanh', 'Tháng 1'], ['hat', 'Sắp đến Tết rồi', 'Tháng 1'], ['hat', 'Cùng múa hát mừng xuân', 'Tháng 1'], ['hat', 'Thương con mèo', 'Tháng 1'], ['hat', 'Cá vàng bơi', 'Tháng 1'],
+  // cô gửi qua nhóm lớp tháng 12/2026: chỉ tên bài + link, không chép lời
+  ['hat', 'School things song (tiếng Anh)', 'Tiếng Anh – School things', 'https://www.youtube.com/watch?v=ZIkad55wsrk'], ['hat', 'Video từ vựng School things', 'Tiếng Anh – School things', 'https://www.youtube.com/watch?v=V-Xrq7NCQjY'],
+  ['hat', 'Mùa xuân đến rồi', 'Mùa xuân – Tết'], ['hat', 'Mùa xuân ơi', 'Mùa xuân – Tết'], ['hat', 'Ngày Tết quê em', 'Mùa xuân – Tết'], ['mua', 'Long phụng sum vầy', 'Mùa xuân – Tết'], ['mua', 'Đi cấy', 'Mùa xuân – Tết'], ['hat', 'Hoa thơm bướm lượn (quan họ)', 'Mùa xuân – Tết'],
 ];
-function songList() { const own = (DB.d.songs || {}); return [...MN_BAI.map(([k, t, m]) => ({ k, t, m })), ...Object.keys(own).filter(t => !MN_BAI.some(b => b[1] === t)).map(t => ({ k: own[t].k || 'hat', t, m: 'Bố mẹ thêm' }))]; }
+function songList() { const own = (DB.d.songs || {}); return [...MN_BAI.map(([k, t, m, u]) => ({ k, t, m, u })), ...Object.keys(own).filter(t => !MN_BAI.some(b => b[1] === t)).map(t => ({ k: own[t].k || 'hat', t, m: 'Bố mẹ thêm' }))]; }
 function startSongs() {
   const own = DB.d.songs || (DB.d.songs = {});
   let CNT = {}; if (LB.cfg) LB.call({ op: 'rec_counts' }).then(r => { if (r && r.ok && $('.song5')) { CNT = r.counts || {}; draw(); } }).catch(() => { });
   const draw = () => {
     $('#board').innerHTML = `<div class="q5 song5"><div class="q5h"><span class="q5tag" style="background:var(--coral)">🎵 Bài hát &amp; bài thơ của bé</span></div>
       <div class="sgInfo">Bài hát, bài thơ có tác giả nên game không có sẵn lời. Bố mẹ bấm <b>▶️ YouTube</b> cho bé nghe, hoặc bấm <b>✏️ Lời</b> để chép lời từ vở của cô vào — game sẽ đọc từng câu cho bé đọc theo.</div>
-      <div class="sgList">${songList().map((s, i, a) => { const o = own[s.t]; return `${i === 0 || a[i - 1].m !== s.m ? `<div class="sgHead">📅 ${esc(s.m)}</div>` : ''}<div class="sgRow"><span class="sgK">${s.k === 'tho' ? '📜 Thơ' : '🎵 Hát'}</span><b>${esc(s.t)}</b>
-        <span class="sgBtns"><button class="btn small" data-play="${esc(s.t)}">🎧 Nghe${CNT['bh:' + s.t] ? ` <small>(${CNT['bh:' + s.t]} giọng)</small>` : ''}</button><a class="btn small ytb" href="${o && o.url ? esc(o.url) : YT((s.k === 'tho' ? 'bài thơ ' : 'bài hát ') + s.t + ' mầm non')}" target="_blank" rel="noopener">▶️ YouTube</a><button class="btn gray small" data-edit="${esc(s.t)}">✏️ Lời</button></span></div>`; }).join('')}</div>
+      <div class="sgList">${songList().map((s, i, a) => { const o = own[s.t]; return `${i === 0 || a[i - 1].m !== s.m ? `<div class="sgHead">📅 ${esc(s.m)}</div>` : ''}<div class="sgRow"><span class="sgK">${s.k === 'tho' ? '📜 Thơ' : s.k === 'mua' ? '💃 Múa' : '🎵 Hát'}</span><b>${esc(s.t)}</b>
+        <span class="sgBtns"><button class="btn small" data-play="${esc(s.t)}">🎧 Nghe${CNT['bh:' + s.t] ? ` <small>(${CNT['bh:' + s.t]} giọng)</small>` : ''}</button><a class="btn small ytb" href="${o && o.url ? esc(o.url) : s.u ? esc(s.u) : YT(s.k === 'mua' ? 'múa ' + s.t + ' mầm non' :(s.k === 'tho' ? 'bài thơ ' : 'bài hát ') + s.t + ' mầm non')}" target="_blank" rel="noopener">▶️ YouTube</a><button class="btn gray small" data-edit="${esc(s.t)}">✏️ Lời</button></span></div>`; }).join('')}</div>
       <div class="kpn"><button class="btn blue small" id="sgAdd">➕ Thêm bài khác</button><button class="btn" id="sgDone">✅ Xong</button></div></div>`;
     document.querySelectorAll('[data-play]').forEach(b => b.onclick = () => { AU.sfx('tap'); const t = b.dataset.play, o = own[t] || {}; startPoem({ name: t, key: 'bh:' + t, lines: o.lines, url: o.url, emo: ['🎵', '🎤'], note: o.lines && o.lines.length ? 'Lời do bố mẹ nhập' : 'Chưa có lời – bố mẹ bấm ✏️ Lời để thêm', onDone: draw }); });
     document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => { AU.sfx('tap'); parentGate('Nhập lời bài', () => editSong(b.dataset.edit)); });
@@ -4446,6 +4459,150 @@ CUR.mn_tr = [
 ];
 SUBJ.mn_tr = ['📚', 'Truyện, thơ, hát']; SUBJ_COL.mn_tr = '#6cc24a';
 GRADE_TABS.mn.push('mn_tr');
+
+/* ═════════════════ MẦM NON – BÉ KHÁM PHÁ (theo tin nhắn của cô tháng 12/2026) ═════════════════
+   Tiếng Anh "School things – Đồ dùng học tập" (7 từ, mẫu câu What is it? – It's a …) và Mùa xuân – Tết.
+   Bài hát, điệu múa cô gửi chỉ có tên + link trong mục Bài hát (không chép lời). */
+const EN = {   // giọng đọc tiếng Anh của máy (iPhone, Android, Windows đều có sẵn)
+  v: null,
+  pick() {
+    const vs = ('speechSynthesis' in window ? speechSynthesis.getVoices() : []).filter(v => /^en/i.test(v.lang || ''));
+    const us = vs.filter(v => /en[-_]US/i.test(v.lang));
+    this.v = us.find(v => /Natural|Online|Samantha|Aria|Jenny|Google/i.test(v.name)) || us[0] || vs[0] || null;
+  },
+  say(text, rate = .8) {
+    return new Promise(res => {
+      let d = false; const fin = () => { if (!d) { d = true; AU.duck(false); res(); } };
+      if (!AU.voice || !('speechSynthesis' in window)) return setTimeout(fin, 200);
+      if (!this.v) this.pick();
+      const u = new SpeechSynthesisUtterance(text);
+      if (this.v) { u.voice = this.v; u.lang = this.v.lang; } else u.lang = 'en-US';
+      u.rate = Math.min(1.2, rate * SPD().rate / 1.35); u.pitch = 1.1;
+      u.onstart = () => AU.duck(true); u.onend = u.onerror = fin;
+      (VOICE.keep = VOICE.keep || []).push(u);
+      speechSynthesis.speak(u); setTimeout(fin, 5000);
+    });
+  },
+};
+// Câu tiếng Việt rồi đến câu tiếng Anh, đọc nối tiếp
+const sayViEn = (vi, en) => (vi ? sayP(vi) : Promise.resolve()).then(() => en ? EN.say(en) : null);
+const svgBox = (inner, s = 100, vb = '0 0 100 100') => `<svg viewBox="${vb}" width="${s}" height="${s}" style="overflow:visible">${inner}</svg>`;
+const KP_SVG = {
+  table: '<rect x="8" y="30" width="84" height="12" rx="4" fill="#c98a4b" stroke="#33256e" stroke-width="3.5"/><rect x="16" y="42" width="9" height="44" rx="3" fill="#a96b32" stroke="#33256e" stroke-width="3.5"/><rect x="75" y="42" width="9" height="44" rx="3" fill="#a96b32" stroke="#33256e" stroke-width="3.5"/><rect x="25" y="46" width="50" height="6" fill="#a96b32" stroke="#33256e" stroke-width="3"/>',
+  banhchung: '<rect x="12" y="12" width="76" height="76" rx="6" fill="#3f9b3a" stroke="#33256e" stroke-width="4"/><rect x="20" y="20" width="60" height="60" rx="3" fill="#57b84d"/><rect x="44" y="10" width="8" height="80" fill="#e8394a" stroke="#33256e" stroke-width="2.5"/><rect x="10" y="44" width="80" height="8" fill="#e8394a" stroke="#33256e" stroke-width="2.5"/>',
+  hoamai: [0, 72, 144, 216, 288].map(a => `<ellipse cx="50" cy="26" rx="15" ry="22" fill="#ffd23f" stroke="#33256e" stroke-width="3" transform="rotate(${a} 50 50)"/>`).join('') + '<circle cx="50" cy="50" r="10" fill="#f39c12" stroke="#33256e" stroke-width="3"/>',
+  hoadao: [0, 72, 144, 216, 288].map(a => `<ellipse cx="50" cy="27" rx="16" ry="21" fill="#ffa3c4" stroke="#33256e" stroke-width="3" transform="rotate(${a} 50 50)"/>`).join('') + '<circle cx="50" cy="50" r="9" fill="#e84b8a" stroke="#33256e" stroke-width="3"/>',
+};
+// Đồ vật: [mã, tên Việt, hình (emoji hoặc mã SVG)]
+const KP_OB = {
+  schoolbag: ['cái cặp', '🎒'], crayon: ['bút sáp màu', '🖍️'], pen: ['cái bút mực', '🖊️'], pencil: ['bút chì', '✏️'],
+  book: ['quyển sách', '📖'], table: ['cái bàn', 'svg:table'], chair: ['cái ghế', '🪑'],
+  hoadao: ['hoa đào', 'svg:hoadao'], hoamai: ['hoa mai', 'svg:hoamai'], quat: ['quả quất', '🍊'], banhchung: ['bánh chưng', 'svg:banhchung'],
+  lixi: ['bao lì xì', '🧧'], denlong: ['đèn lồng', '🏮'], phaohoa: ['pháo hoa', '🎆'], lan: ['múa lân', '🦁'],
+  dua: ['quả dưa hấu', '🍉'], chuoi: ['nải chuối', '🍌'], tao: ['quả táo', '🍎'], nho: ['chùm nho', '🍇'], xoai: ['quả xoài', '🥭'],
+  chim: ['chim én', '🐦'], mam: ['mầm cây', '🌱'], tuyet: ['người tuyết', '⛄'], kem: ['cây kem', '🍦'], dieu: ['cái diều', '🪁'], banhkem: ['bánh sinh nhật', '🎂'],
+};
+const kpPic = (k, s = 90) => { const p = KP_OB[k][1]; return p.startsWith('svg:') ? `<span class="emo ic">${svgBox(KP_SVG[p.slice(4)], Math.round(s * 1.15))}</span>` : VZ.emo(p, s); };
+const kpRow = (k, n, s) => `<div style="display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:center;align-items:center;width:max-content;max-width:660px">${Array.from({ length: n }, () => `<span class="kpc" style="position:relative;display:inline-block">${kpPic(k, s || (n > 6 ? 64 : n > 4 ? 76 : 92))}</span>`).join('')}</div>`;
+const EN_W = ['schoolbag', 'crayon', 'pen', 'pencil', 'book', 'table', 'chair'];
+const EN_NUM = ['zero', 'one', 'two', 'three', 'four', 'five'];
+const enA = w => `It's a ${w}.`;
+const enOpt = k => ({ v: k, html: kpPic(k, 86) });
+// Nghe từ tiếng Anh, chọn hình
+function qEnPick(words, pool = EN_W, n = 3) {
+  const w = pick(words), ot = shuffle(pool.filter(x => x !== w)).slice(0, n - 1);
+  const sayFn = () => sayViEn('Con nghe và chọn đúng nhé.', `${w}. ${w}.`);
+  return { text: `Nghe và chọn đúng: <b>${w}</b>`, noRead: 1, kind: 'card', opts: [w, ...ot].map(enOpt), ans: w,
+    vis: `<div class="kpEar" style="font-size:150px;line-height:1;cursor:pointer">🔊</div>`, onShow: () => { const e = $('.mq .kpEar'); if (e) e.onclick = () => { VOICE.stop(); EN.say(`${w}.`); }; },
+    sayFn, hint: 'Con bấm vào cái loa để nghe lại nhé!',
+    onOk: () => EN.say(enA(w)), ok: `Đúng rồi, ${w} là ${KP_OB[w][0]}!` };
+}
+// What is it? – hình to, chọn câu trả lời (nghe tiếng Anh): Is it a …? Có / Không
+function qEnYes(words, pool = EN_W) {
+  const w = pick(words), yes = Math.random() < .5, asked = yes ? w : pick(pool.filter(x => x !== w));
+  return { text: `<b>Is it a ${asked}?</b> Đúng hay sai?`, noRead: 1, kind: 'card', vis: `<div class="bigshape">${kpPic(w, 170)}</div>`,
+    opts: [{ v: 'y', html: `<div style="font-size:62px;line-height:1.15;margin-bottom:6px">✅</div><div class="cap2">Yes – Đúng</div>` }, { v: 'n', html: `<div style="font-size:62px;line-height:1.15;margin-bottom:6px">❌</div><div class="cap2">No – Sai</div>` }], keep: 1, ans: yes ? 'y' : 'n',
+    sayFn: () => EN.say(`Is it a ${asked}?`).then(() => sayP('Đúng hay sai?')), hint: 'Con nghe lại câu hỏi nhé!',
+    onOk: () => EN.say(yes ? `Yes! It's a ${w}.` : `No. It's a ${w}.`), ok: `Đây là ${KP_OB[w][0]}` };
+}
+// What is it? – nghe câu trả lời đúng: mỗi đáp án là một câu It's a … (bấm loa nghe từng câu rồi chọn)
+function qEnWhat(words, pool = EN_W) {
+  const w = pick(words), ot = shuffle(pool.filter(x => x !== w)).slice(0, 2), set = shuffle([w, ...ot]);
+  const lab = ['A', 'B', 'C'];
+  return { text: '<b>What is it?</b> Nghe 3 câu rồi chọn câu đúng', noRead: 1, kind: 'card', keep: 1, vis: `<div class="bigshape">${kpPic(w, 170)}</div>`,
+    opts: set.map((x, i) => ({ v: x, html: `<div style="font-size:54px;line-height:1">🔊</div><div class="cap2">Câu ${lab[i]}</div><div style="font-size:19px;color:var(--grayD);line-height:1.1">${enA(x)}</div>` })), ans: w,
+    sayFn: () => {   // đọc từng câu, thẻ của câu đang đọc sáng lên
+      const els = [...document.querySelectorAll('#board .opt')], lit = i => els.forEach((e, j) => e.classList.toggle('rd', j === i));
+      let p = EN.say('What is it?');
+      set.forEach((x, i) => { p = p.then(() => { lit(i); return sayP(`Câu ${lab[i]}`); }).then(() => EN.say(enA(x))); });
+      return p.then(() => lit(-1));
+    },
+    hint: 'Con bấm vào câu hỏi để nghe lại nhé!', onOk: () => EN.say(enA(w)), ok: `Đúng rồi! Đây là ${KP_OB[w][0]}` };
+}
+// How many …? – đếm và nghe số tiếng Anh
+function qEnCount(words) {
+  const w = pick(words), n = rint(1, 5);
+  return { text: `<b>How many?</b> Có mấy ${KP_OB[w][0]}?`, noRead: 1, vis: kpRow(w, n), opts: numOpts(n, 1, 5), ans: n,
+    sayFn: () => EN.say(`How many ${w}s?`).then(() => sayP(`Có mấy ${KP_OB[w][0]}?`)), hint: 'Con chỉ tay đếm từng cái nhé!',
+    onOk: () => EN.say(n === 1 ? `One ${w}.` : `${upFirst(EN_NUM[n])} ${w}s.`), ok: `Có ${WORDS[n]} ${KP_OB[w][0]}` };
+}
+// Tiếng Việt: chọn hình theo tên
+function qKpPick(keys, text, pool) {
+  const k = pick(keys), ot = shuffle((pool || keys).filter(x => x !== k)).slice(0, 2);
+  return { text: text ? text(k) : `Đâu là ${KP_OB[k][0]}?`, kind: 'card', opts: shuffle([k, ...ot]).map(x => ({ v: x, say: KP_OB[x][0], html: kpPic(x, 86) })), ans: k, ok: `Đây là ${KP_OB[k][0]}` };
+}
+function qKpCount(keys, max = 6) {
+  const k = pick(keys), n = rint(2, max);
+  return { text: `Có mấy ${KP_OB[k][0]}?`, say: `Có mấy ${KP_OB[k][0]}?`, vis: kpRow(k, n), opts: numOpts(n, 1, Math.max(6, max)), ans: n,
+    hint: 'Con chỉ tay đếm từng cái nhé: một, hai, ba…', onOk: () => countAloud(document.querySelectorAll('.mq .kpc')), ok: `Có ${WORDS[n]} ${KP_OB[k][0]}` };
+}
+// Câu hỏi chọn ý (chữ + hình), đọc to các ý
+const kpAsk = (text, right, wrong, vis) => () => {
+  const set = shuffle([right, ...shuffle(wrong).slice(0, 2)]);
+  return { text, vis: vis || `<div style="display:flex;gap:40px;align-items:center">${['🏮', 'svg:hoadao', '🧧', 'svg:hoamai', '🏮'].map(e => e.startsWith('svg:') ? kpPic(e.slice(4), 96) : VZ.emo(e, 96)).join('')}</div>`, kind: 'card', opts: set.map(([t, e], i) => kpCap(t === right[0] ? 'ok' : 'x' + i, t, e)), ans: 'ok', ok: right[2] || right[0] };
+};
+const MAU_OPT = (ok, txt) => () => { const cs = [['màu vàng', '🟡'], ['màu hồng', '🩷'], ['màu đỏ', '🔴'], ['màu xanh lá', '🟢'], ['màu xanh dương', '🔵']];
+  const r = cs.find(c => c[0] === ok), w = shuffle(cs.filter(c => c !== r)).slice(0, 2);
+  return { text: txt.q, vis: `<div class="bigshape">${kpPic(txt.k, 170)}</div>`, kind: 'card', opts: shuffle([r, ...w]).map(([t, e], i) => kpCap(t === ok ? 'ok' : 'x' + i, t, e)), ans: 'ok', ok: txt.ok }; };
+const kpCap = (v, t, e) => ({ v, say: t, html: `<div style="line-height:1.1">${VZ.emo(e, 62)}</div><div class="cap2" style="font-size:24px;line-height:1.2;padding:4px 6px 0">${t}</div>` });
+const KP_EN = 'Tiếng Anh – School things (Đồ dùng học tập)', KP_TET = 'Mùa xuân – Tết quê em';
+const KP_FRUIT = ['dua', 'chuoi', 'tao', 'nho', 'xoai'];
+CUR.mn_kp = [
+  { bai: 1, name: 'schoolbag, book – cái cặp, quyển sách', short: 'schoolbag, book', head: KP_EN, free: true,
+    make: () => [Q([() => qEnPick(['schoolbag', 'book'], ['schoolbag', 'book', 'pen', 'chair']), () => qEnPick(['schoolbag', 'book'], ['schoolbag', 'book', 'table']), () => qEnYes(['schoolbag', 'book'], ['schoolbag', 'book', 'pencil'])], 5)] },
+  { bai: 2, name: 'pen, pencil – bút mực, bút chì', short: 'pen, pencil', head: KP_EN,
+    make: () => [Q([() => qEnPick(['pen', 'pencil'], ['pen', 'pencil', 'book']), () => qEnPick(['pen', 'pencil', 'schoolbag']), () => qEnYes(['pen', 'pencil'], ['pen', 'pencil', 'book', 'schoolbag']), () => qEnCount(['pencil'])], 6)] },
+  { bai: 3, name: 'crayon – bút sáp màu', short: 'crayon', head: KP_EN,
+    make: () => [Q([() => qEnPick(['crayon'], ['crayon', 'pen', 'pencil']), () => qEnPick(['crayon', 'pen', 'pencil', 'book', 'schoolbag'], EN_W.slice(0, 5)), () => qEnYes(['crayon', 'pencil'], EN_W.slice(0, 5)), () => qEnCount(['crayon', 'book'])], 6)] },
+  { bai: 4, name: 'table, chair – cái bàn, cái ghế', short: 'table, chair', head: KP_EN,
+    make: () => [Q([() => qEnPick(['table', 'chair'], ['table', 'chair', 'schoolbag']), () => qEnPick(['table', 'chair'], EN_W), () => qEnYes(['table', 'chair'], EN_W), () => qEnCount(['chair'])], 6)] },
+  { bai: 5, name: 'What is it? – Ôn tập 7 từ', short: 'What is it?', head: KP_EN, rev: true,
+    make: () => [Q([() => qEnWhat(EN_W), () => qEnPick(EN_W, EN_W, 4), () => qEnYes(EN_W), () => qEnCount(EN_W), () => qEnWhat(EN_W)], 8)] },
+  { bai: 6, name: 'Hoa đào, hoa mai, cây quất', short: 'Hoa ngày Tết', head: KP_TET, free: true,
+    make: () => [Q([() => qKpPick(['hoadao', 'hoamai', 'quat'], null, ['hoadao', 'hoamai', 'quat', 'kem']), MAU_OPT('màu vàng', { q: 'Hoa mai có màu gì?', k: 'hoamai', ok: 'Hoa mai màu vàng' }), MAU_OPT('màu hồng', { q: 'Hoa đào có màu gì?', k: 'hoadao', ok: 'Hoa đào màu hồng' }), () => qKpCount(['hoadao', 'hoamai'], 6),
+      kpAsk('Hoa đào, hoa mai nở vào mùa nào?', ['Mùa xuân', '🌸', 'Hoa đào, hoa mai nở vào mùa xuân'], [['Mùa hè', '☀️'], ['Mùa đông', '⛄']])], 6)] },
+  { bai: 7, name: 'Bánh chưng, mâm ngũ quả', short: 'Bánh chưng', head: KP_TET,
+    make: () => [Q([() => qKpPick(['banhchung'], null, ['banhchung', 'banhkem', 'kem']), kpAsk('Bánh chưng có hình gì?', ['Hình vuông', '🟩', 'Bánh chưng hình vuông'], [['Hình tròn', '🟠'], ['Hình tam giác', '🔺']], `<div class="bigshape">${kpPic('banhchung', 170)}</div>`),
+      kpAsk('Bánh chưng được gói bằng lá gì?', ['Lá dong', '🍃', 'Bánh chưng gói bằng lá dong'], [['Lá cờ', '🚩'], ['Tờ giấy', '📄']]), () => qKpCount(KP_FRUIT, 6), () => qKpPick(KP_FRUIT, k => `Trên mâm ngũ quả, đâu là ${KP_OB[k][0]}?`)], 6)] },
+  { bai: 8, name: 'Lì xì, đèn lồng, pháo hoa', short: 'Lì xì, đèn lồng', head: KP_TET,
+    make: () => [Q([() => qKpPick(['lixi', 'denlong', 'phaohoa'], null, ['lixi', 'denlong', 'phaohoa', 'dieu']), () => qKpCount(['denlong', 'lixi'], 7),
+      kpAsk('Ngày Tết, bé chúc Tết ông bà thì được nhận gì?', ['Bao lì xì', '🧧', 'Bé được nhận bao lì xì đỏ'], [['Cây kem', '🍦'], ['Quả bóng', '⚽']]),
+      MAU_OPT('màu đỏ', { q: 'Bao lì xì thường có màu gì?', k: 'lixi', ok: 'Bao lì xì màu đỏ' }), kpAsk('Đêm giao thừa, trên trời có gì sáng rực rỡ?', ['Pháo hoa', '🎆', 'Đêm giao thừa có pháo hoa'], [['Cầu vồng', '🌈'], ['Mưa to', '🌧️']])], 6)] },
+  { bai: 9, name: 'Múa lân, chúc Tết lễ phép', short: 'Chúc Tết', head: KP_TET,
+    make: () => [Q([kpAsk('Ngày Tết, con vật nào được múa trên phố?', ['Con lân', '🦁', 'Ngày Tết có múa lân'], [['Con mèo', '🐱'], ['Con cá', '🐟']]),
+      kpAsk('Được ông bà lì xì, bé nói gì?', ['Con cảm ơn ông bà ạ!', '🙏', 'Bé khoanh tay cảm ơn ông bà'], [['Cho con thêm nữa!', '😝'], ['Không nói gì', '😶']]),
+      kpAsk('Bé chúc Tết ông bà thế nào?', ['Con chúc ông bà mạnh khỏe ạ!', '👵', 'Chúc ông bà mạnh khỏe, sống lâu'], [['Ông bà cho con kẹo!', '🍬'], ['Con đi chơi đây!', '🏃']]),
+      () => qKpCount(['lan', 'denlong'], 6)], 6)] },
+  { bai: 10, name: 'Ôn tập: Mùa xuân đến rồi', short: 'Ôn mùa xuân', head: KP_TET, rev: true,
+    make: () => [Q([kpAsk('Mùa xuân về, con chim nào bay về?', ['Chim én', '🐦', 'Mùa xuân có chim én bay về'], [['Chim cánh cụt', '🐧'], ['Con cú', '🦉']]),
+      kpAsk('Mùa xuân, cây cối thế nào?', ['Đâm chồi nảy lộc', '🌱', 'Mùa xuân cây đâm chồi nảy lộc'], [['Rụng hết lá', '🍂'], ['Phủ đầy tuyết', '⛄']]),
+      () => qKpPick(['banhchung', 'lixi', 'hoadao', 'hoamai', 'denlong'], k => `Đâu là ${KP_OB[k][0]}?`, ['banhchung', 'lixi', 'hoadao', 'hoamai', 'denlong', 'kem', 'tuyet']),
+      () => { const k = pick(['tuyet', 'kem', 'banhkem']), ot = shuffle(['banhchung', 'lixi', 'hoadao', 'hoamai', 'denlong']).slice(0, 2);
+        return { text: 'Cái nào <b>không phải</b> đồ ngày Tết?', say: 'Cái nào không phải đồ ngày Tết?', kind: 'card', opts: shuffle([k, ...ot]).map(x => ({ v: x, say: KP_OB[x][0], html: kpPic(x, 86) })), ans: k, ok: `${upFirst(KP_OB[k][0])} không phải đồ ngày Tết`, hint: 'Con tìm cái không có trong ngày Tết nhé!' }; },() => qKpCount(['hoadao', 'quat', 'lixi'], 8)], 8)] },
+].map(l => ({ ...l, id: 'mnk' + l.bai }));
+SUBJ.mn_kp = ['🌏', 'Bé khám phá']; SUBJ_COL.mn_kp = '#14b8a6';
+GRADE_TABS.mn.push('mn_kp');
+if ('speechSynthesis' in window) { const o = speechSynthesis.onvoiceschanged; speechSynthesis.onvoiceschanged = () => { o && o(); EN.pick(); }; }
 /* ═════════════════ LỚP 5 – TOÁN 5 (Kết nối tri thức) ═════════════════
    Câu hỏi giữ nguyên nội dung sách, chỉ thêm hình minh họa.
    Cách viết công thức trong dữ liệu:
