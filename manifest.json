@@ -3,10 +3,11 @@
   "short_name": "Nhện Nhí",
   "description": "Mầm non đến Lớp 5 • Tiếng Việt • Toán • Màu sắc",
   "lang": "vi",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
-  "orientation": "landscape",
+  "orientation": "any",
   "background_color": "#7cc8f5",
   "theme_color": "#a06cd5",
   "icons": [
