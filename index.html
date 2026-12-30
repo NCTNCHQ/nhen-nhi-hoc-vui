@@ -1822,8 +1822,8 @@ function nextGift() { for (const t of [...myThemes(), ...THEME_KEYS]) { const u 
 
 // ---------- Tốc độ đọc ----------
 // ── PHIÊN BẢN: mỗi lần thêm nội dung mới thì TĂNG số này (vd 2.0.0 → 2.1.0) và ghi điều mới vào APP_NOTES ──
-const APP_VER = '2.19.2';
-const APP_NOTES = ["Cầm ngang điện thoại (iPhone có tai thỏ): game kín hết màn hình, bài học rộng và to hơn", "Tên viết tắt của bé (như NCT) được đọc từng chữ cái: en xê tê", "Mầm non có môn mới \"Bé khám phá\" (10 bài): tiếng Anh đồ dùng học tập (schoolbag, crayon, pen, pencil, book, table, chair – có giọng đọc tiếng Anh) và Mùa xuân – Tết (hoa đào, hoa mai, bánh chưng, lì xì, đèn lồng, múa lân, chúc Tết)", "Mục Bài hát thêm các bài hát, điệu múa mùa xuân – Tết và bài hát tiếng Anh cô gửi (mở bằng YouTube)", "Chơi không cần mạng: mở game một lần khi có mạng, lần sau mất mạng vẫn chơi được (bảng xếp hạng và YouTube vẫn cần mạng)", "Trò nối ở màn dọc: sợi tơ dài hơn, lời nhắc không che thẻ hình","Chơi được khi cầm điện thoại dọc: mọi màn tự xếp lại theo chiều dọc, nút to vừa ngón tay; xoay máy giữa bài không mất bài đang làm", "Chữ mới đúng mẫu chữ in sách Tiếng Việt 1 (chữ a, g, r, số 7) và màu mới kiểu vở ô li, mực tím", "Máy chưa có hồ sơ: màn chào nói rõ game có gì, nhập tên bé là chơi được ngay (chủ đề chọn sẵn, đổi được); máy bật giảm chuyển động thì cảnh nền đứng yên", "Lớp 5 nâng cao đủ 4 quyển (85 bài, 862 câu): thêm Quyển 3 (hình tam giác, hình thang, hình tròn, hình hộp, chuyển động) và Quyển 4 (giả thiết tạm, phương pháp khử, ôn tập tổng hợp, luyện đề thi vào lớp 6); mở khi bé đạt hết bài kiểm tra Toán 5", "Giao diện mới gọn hơn: thanh trên chỉ còn nút quay lại, tên bé kèm số sao, tiến độ bài, Bộ sưu tập và nút menu ☰ (nhạc, giọng đọc, tốc độ, bảng xếp hạng, sửa hồ sơ, đổi bạn chơi)", "Màn hình chính: gộp Cập nhật – sao lưu, Khóa màn hình, Thông tin vào một nút \"Người lớn\" cho bố mẹ và thầy cô", "Mỗi bé chỉ chọn 1 chủ đề yêu thích (hồ sơ cũ chọn nhiều thì giữ chủ đề số 1); đổi chủ đề không mất quà", "Câu \"Nghe và tìm âm\" với chữ ă, â: không viết cách đọc “á”, “ớ” lên màn hình nữa để bé khỏi nhầm, khi đúng mới nhắc chữ ă đọc là “á”, chữ â đọc là “ớ”","Toán 5 đủ cả sách: thêm Chủ đề 6–12 (ôn tập học kì 1, tỉ số, thể tích, hình khối, thời gian – vận tốc, thống kê – xác suất, ôn tập cuối năm), bài 30–75 và bài kiểm tra mỗi chủ đề", "Mầm non – Toán: bài 1–8 thêm câu và dạng khó hơn (nhận chữ số, màu nào nhiều nhất); thêm cụm Nâng cao – Chuẩn bị vào lớp 1 (bài 19–27): chữ số đến 10, số còn thiếu, lớn nhất – bé nhất, gộp tách và thêm bớt trong phạm vi 10, thứ nhất – thứ hai, tìm quy luật, dài ngắn – trái phải, bài kiểm tra", "Sửa lỗi: Mầm non – chữ ă, â đọc và hiện thành \"undefined\"", "Tiếng Việt 1: chữ y chỉ ghép sau qu (quy, quý) như sách bài 28", "Màn hình mở đầu đổi theo chủ đề bé chọn: Xe cộ, Đại dương, Khủng long, Hoa & côn trùng, Lâu đài cổ tích (bé Nhện vẫn giữ nguyên)", "Mầm non – ôn tập tháng 11 đến tháng 1: Toán bài 15–18 (gộp tách nhóm 5, rộng hơn – hẹp hơn, hình tròn – hình vuông), 5 tranh tô màu mới (đồ dùng nghề nông, máy cày, vườn cây ăn quả, lẵng hoa, hoa đào – hoa mai), truyện Thần Sắt, thêm bài thơ và bài hát theo tháng", "Sửa lỗi: đang đọc thơ, chạm hoặc kéo lời bài không làm dừng giọng đọc nữa", "Thơ, đồng dao, bài hát: bố mẹ ghi âm giọng đọc, chia sẻ cho các gia đình khác (chờ duyệt), bình chọn ❤️ – giọng nhiều tim phát trước; giọng máy đọc thơ chậm và ngắt nhịp mềm hơn", "Mầm non: đọc to câu hỏi và từng đáp án (đáp án sáng lên khi được đọc), đáp án có hình minh họa thay cho chữ", "Mầm non: môn Truyện, thơ, hát (truyện kể lại + câu hỏi, đồng dao đọc theo, bài hát/thơ bố mẹ tự nhập lời hoặc mở YouTube)", "Mầm non: Ôn tập tháng 9–10 (số 4, nhóm 4, thêm bớt, đặc điểm hình, các khối) và môn Tô màu mới (bóng bay, hướng dương, quà Trung thu, khuôn mặt, kính mắt)", "Máy tính bảng: màn hình không tự tắt khi bé đang học (bé để yên quá 10 phút thì máy mới được tắt)","Lời khen phong phú theo mức độ câu hỏi (Xuất sắc, Tuyệt vời, Con giỏi quá…), khen chuỗi đúng liên tiếp và khen sự kiên trì, có đọc to", "Bảng xếp hạng chung tự có trên mọi máy, không cần nhập mã (chỉ hiện tên gọi của bé)", "Bảng xếp hạng chung: ô ⚙️ Bảng chung nhận luôn link riêng (tiện cho iPhone / máy đã thêm ra màn hình chính)", "Bảng xếp hạng chung: các bé ở nhiều máy cùng xếp hạng (bố mẹ nhập mã gia đình một lần trên mỗi máy)", "Máy tính bảng: cập nhật xong, thoát ra mở lại vẫn giữ bản mới", "Câu hỏi mở khóa / thoát game là phép tính thường dưới 100 (vd 37 + 48, 85 − 29, 7 × 9)", "Máy tính bảng: bàn phím không tự bật lên ở ô nhập tên và tự đóng khi sang màn hình khác", "Giọng đọc qua mạng ổn định hơn (tải trước, tự thử lại, báo khi mạng yếu); bảng ℹ️ cho biết đang dùng giọng nào", "Sửa lỗi: đang khóa màn hình vẫn bấm Cập nhật ngay được", "Máy không có giọng tiếng Việt (vd máy tính bảng Huawei) thì tự đọc bằng giọng qua mạng","Máy tính bảng: nút 🔒 Khóa màn hình (toàn màn hình, nằm ngang), mở khóa bằng câu hỏi dành cho bố mẹ","Đổi phông chữ: chữ a, g viết kiểu chữ in như sách giáo khoa Việt Nam (dùng được cả khi không có mạng)","Có thêm bộ chạy trên máy tính bảng (mở bằng trình duyệt), sao lưu dữ liệu ra file","Tự báo khi có phiên bản mới, bấm một nút là cập nhật", "Có nút ⬅️ Trở về ngay trong lúc làm bài","Chọn lớp → chọn môn → bản đồ bài học, có nút Trở về", "Bài chưa học hiện mờ, phải học xong bài trước (và đạt bài kiểm tra từ 8 điểm) mới mở bài sau", "Bản đồ gom bài thành từng hàng theo cụm ôn tập / chủ đề", "Bộ sưu tập Thủy cung, Công viên khủng long, Khu vườn, Lâu đài: mỗi bộ 32 hình","Toán 5 – thêm Chủ đề 5: Một số hình phẳng, chu vi và diện tích (bài 25–29) và bài kiểm tra chủ đề 5","Toán 5 – thêm Chủ đề 4: Các phép tính với số thập phân (bài 19–24) và bài kiểm tra chủ đề 4","Toán 5 – thêm Chủ đề 3: Một số đơn vị đo diện tích (bài 15–18) và bài kiểm tra chủ đề 3","Lớp 5: hình vẽ mới dễ thương, chữ và ô nhập to hơn, không còn chữ bị hình che","Mở Lớp 5 – Toán 5: Chủ đề 1 (Ôn tập và bổ sung) và Chủ đề 2 (Số thập phân), bài 1–14", "Bàn phím số, ô phân số, hình minh họa và gợi ý cách làm", "Bài kiểm tra cuối mỗi chủ đề (10 câu, đạt từ 8 điểm)","Đổi tên thành Nhện Nhí Học Vui (Mầm non đến Lớp 5)", "3 mức tốc độ mới: Chậm, Vừa, Nhanh", "Thêm mục Thông tin tác giả và Cập nhật ứng dụng", "Tự sao lưu dữ liệu học của các bé"];
+const APP_VER = '2.19.3';
+const APP_NOTES = ["Giọng đọc rõ và tròn chữ hơn, nhất là trên iPhone: tiếng đứng một mình (bé, bờ, sắc…) đọc chậm lại; các vần at, ich, ươc… đọc đúng là át, ích, ước", "Cầm ngang điện thoại (iPhone có tai thỏ): game kín hết màn hình, bài học rộng và to hơn", "Tên viết tắt của bé (như NCT) được đọc từng chữ cái: en xê tê", "Mầm non có môn mới \"Bé khám phá\" (10 bài): tiếng Anh đồ dùng học tập (schoolbag, crayon, pen, pencil, book, table, chair – có giọng đọc tiếng Anh) và Mùa xuân – Tết (hoa đào, hoa mai, bánh chưng, lì xì, đèn lồng, múa lân, chúc Tết)", "Mục Bài hát thêm các bài hát, điệu múa mùa xuân – Tết và bài hát tiếng Anh cô gửi (mở bằng YouTube)", "Chơi không cần mạng: mở game một lần khi có mạng, lần sau mất mạng vẫn chơi được (bảng xếp hạng và YouTube vẫn cần mạng)", "Trò nối ở màn dọc: sợi tơ dài hơn, lời nhắc không che thẻ hình","Chơi được khi cầm điện thoại dọc: mọi màn tự xếp lại theo chiều dọc, nút to vừa ngón tay; xoay máy giữa bài không mất bài đang làm", "Chữ mới đúng mẫu chữ in sách Tiếng Việt 1 (chữ a, g, r, số 7) và màu mới kiểu vở ô li, mực tím", "Máy chưa có hồ sơ: màn chào nói rõ game có gì, nhập tên bé là chơi được ngay (chủ đề chọn sẵn, đổi được); máy bật giảm chuyển động thì cảnh nền đứng yên", "Lớp 5 nâng cao đủ 4 quyển (85 bài, 862 câu): thêm Quyển 3 (hình tam giác, hình thang, hình tròn, hình hộp, chuyển động) và Quyển 4 (giả thiết tạm, phương pháp khử, ôn tập tổng hợp, luyện đề thi vào lớp 6); mở khi bé đạt hết bài kiểm tra Toán 5", "Giao diện mới gọn hơn: thanh trên chỉ còn nút quay lại, tên bé kèm số sao, tiến độ bài, Bộ sưu tập và nút menu ☰ (nhạc, giọng đọc, tốc độ, bảng xếp hạng, sửa hồ sơ, đổi bạn chơi)", "Màn hình chính: gộp Cập nhật – sao lưu, Khóa màn hình, Thông tin vào một nút \"Người lớn\" cho bố mẹ và thầy cô", "Mỗi bé chỉ chọn 1 chủ đề yêu thích (hồ sơ cũ chọn nhiều thì giữ chủ đề số 1); đổi chủ đề không mất quà", "Câu \"Nghe và tìm âm\" với chữ ă, â: không viết cách đọc “á”, “ớ” lên màn hình nữa để bé khỏi nhầm, khi đúng mới nhắc chữ ă đọc là “á”, chữ â đọc là “ớ”","Toán 5 đủ cả sách: thêm Chủ đề 6–12 (ôn tập học kì 1, tỉ số, thể tích, hình khối, thời gian – vận tốc, thống kê – xác suất, ôn tập cuối năm), bài 30–75 và bài kiểm tra mỗi chủ đề", "Mầm non – Toán: bài 1–8 thêm câu và dạng khó hơn (nhận chữ số, màu nào nhiều nhất); thêm cụm Nâng cao – Chuẩn bị vào lớp 1 (bài 19–27): chữ số đến 10, số còn thiếu, lớn nhất – bé nhất, gộp tách và thêm bớt trong phạm vi 10, thứ nhất – thứ hai, tìm quy luật, dài ngắn – trái phải, bài kiểm tra", "Sửa lỗi: Mầm non – chữ ă, â đọc và hiện thành \"undefined\"", "Tiếng Việt 1: chữ y chỉ ghép sau qu (quy, quý) như sách bài 28", "Màn hình mở đầu đổi theo chủ đề bé chọn: Xe cộ, Đại dương, Khủng long, Hoa & côn trùng, Lâu đài cổ tích (bé Nhện vẫn giữ nguyên)", "Mầm non – ôn tập tháng 11 đến tháng 1: Toán bài 15–18 (gộp tách nhóm 5, rộng hơn – hẹp hơn, hình tròn – hình vuông), 5 tranh tô màu mới (đồ dùng nghề nông, máy cày, vườn cây ăn quả, lẵng hoa, hoa đào – hoa mai), truyện Thần Sắt, thêm bài thơ và bài hát theo tháng", "Sửa lỗi: đang đọc thơ, chạm hoặc kéo lời bài không làm dừng giọng đọc nữa", "Thơ, đồng dao, bài hát: bố mẹ ghi âm giọng đọc, chia sẻ cho các gia đình khác (chờ duyệt), bình chọn ❤️ – giọng nhiều tim phát trước; giọng máy đọc thơ chậm và ngắt nhịp mềm hơn", "Mầm non: đọc to câu hỏi và từng đáp án (đáp án sáng lên khi được đọc), đáp án có hình minh họa thay cho chữ", "Mầm non: môn Truyện, thơ, hát (truyện kể lại + câu hỏi, đồng dao đọc theo, bài hát/thơ bố mẹ tự nhập lời hoặc mở YouTube)", "Mầm non: Ôn tập tháng 9–10 (số 4, nhóm 4, thêm bớt, đặc điểm hình, các khối) và môn Tô màu mới (bóng bay, hướng dương, quà Trung thu, khuôn mặt, kính mắt)", "Máy tính bảng: màn hình không tự tắt khi bé đang học (bé để yên quá 10 phút thì máy mới được tắt)","Lời khen phong phú theo mức độ câu hỏi (Xuất sắc, Tuyệt vời, Con giỏi quá…), khen chuỗi đúng liên tiếp và khen sự kiên trì, có đọc to", "Bảng xếp hạng chung tự có trên mọi máy, không cần nhập mã (chỉ hiện tên gọi của bé)", "Bảng xếp hạng chung: ô ⚙️ Bảng chung nhận luôn link riêng (tiện cho iPhone / máy đã thêm ra màn hình chính)", "Bảng xếp hạng chung: các bé ở nhiều máy cùng xếp hạng (bố mẹ nhập mã gia đình một lần trên mỗi máy)", "Máy tính bảng: cập nhật xong, thoát ra mở lại vẫn giữ bản mới", "Câu hỏi mở khóa / thoát game là phép tính thường dưới 100 (vd 37 + 48, 85 − 29, 7 × 9)", "Máy tính bảng: bàn phím không tự bật lên ở ô nhập tên và tự đóng khi sang màn hình khác", "Giọng đọc qua mạng ổn định hơn (tải trước, tự thử lại, báo khi mạng yếu); bảng ℹ️ cho biết đang dùng giọng nào", "Sửa lỗi: đang khóa màn hình vẫn bấm Cập nhật ngay được", "Máy không có giọng tiếng Việt (vd máy tính bảng Huawei) thì tự đọc bằng giọng qua mạng","Máy tính bảng: nút 🔒 Khóa màn hình (toàn màn hình, nằm ngang), mở khóa bằng câu hỏi dành cho bố mẹ","Đổi phông chữ: chữ a, g viết kiểu chữ in như sách giáo khoa Việt Nam (dùng được cả khi không có mạng)","Có thêm bộ chạy trên máy tính bảng (mở bằng trình duyệt), sao lưu dữ liệu ra file","Tự báo khi có phiên bản mới, bấm một nút là cập nhật", "Có nút ⬅️ Trở về ngay trong lúc làm bài","Chọn lớp → chọn môn → bản đồ bài học, có nút Trở về", "Bài chưa học hiện mờ, phải học xong bài trước (và đạt bài kiểm tra từ 8 điểm) mới mở bài sau", "Bản đồ gom bài thành từng hàng theo cụm ôn tập / chủ đề", "Bộ sưu tập Thủy cung, Công viên khủng long, Khu vườn, Lâu đài: mỗi bộ 32 hình","Toán 5 – thêm Chủ đề 5: Một số hình phẳng, chu vi và diện tích (bài 25–29) và bài kiểm tra chủ đề 5","Toán 5 – thêm Chủ đề 4: Các phép tính với số thập phân (bài 19–24) và bài kiểm tra chủ đề 4","Toán 5 – thêm Chủ đề 3: Một số đơn vị đo diện tích (bài 15–18) và bài kiểm tra chủ đề 3","Lớp 5: hình vẽ mới dễ thương, chữ và ô nhập to hơn, không còn chữ bị hình che","Mở Lớp 5 – Toán 5: Chủ đề 1 (Ôn tập và bổ sung) và Chủ đề 2 (Số thập phân), bài 1–14", "Bàn phím số, ô phân số, hình minh họa và gợi ý cách làm", "Bài kiểm tra cuối mỗi chủ đề (10 câu, đạt từ 8 điểm)","Đổi tên thành Nhện Nhí Học Vui (Mầm non đến Lớp 5)", "3 mức tốc độ mới: Chậm, Vừa, Nhanh", "Thêm mục Thông tin tác giả và Cập nhật ứng dụng", "Tự sao lưu dữ liệu học của các bé"];
 const SPEEDS = { cham: { ic: '🐢', n: 'Chậm', rate: 1.1, k: 1 }, vua: { ic: '🚶', n: 'Vừa', rate: 1.35, k: .7 }, nhanh: { ic: '🐇', n: 'Nhanh', rate: 1.6, k: .5 } };
 const SPD = () => SPEEDS[(G.p && G.p.speed) || 'vua'] || SPEEDS.vua;
 const D = ms => Math.round(ms * SPD().k);
@@ -1986,7 +1986,7 @@ const NETV = {
   fill() { for (const it of this.q) if (!this.assign(it)) break; },   // tải trước các câu sắp đọc
   add(text, h = {}) {
     const parts = this.split(text); if (!parts.length) { h.onend && h.onend(); return; }
-    parts.forEach((p, i) => this.q.push({ t: p, fast: h.fast, slow: h.slow, onstart: i === 0 ? h.onstart : null, onend: i === parts.length - 1 ? h.onend : null }));
+    parts.forEach((p, i) => this.q.push({ t: p, fast: h.fast, slow: h.slow, one: h.one, onstart: i === 0 ? h.onstart : null, onend: i === parts.length - 1 ? h.onend : null }));
     this.fill(); if (!this.cur) this.next();
   },
   release(it) { const a = it.el; if (!a) return; a.onended = a.onerror = a.onplaying = null; try { a.pause(); } catch (e) { } a._it = null; it.el = null; },
@@ -2002,7 +2002,7 @@ const NETV = {
       it.onend && it.onend(); this.fill(); this.next();
     };
     const play = () => { try { const p = el.play(); if (p && p.catch) p.catch(e => { if (e && e.name === 'NotAllowedError') fin(false); }); } catch (e) { fin(false); } };
-    el.defaultPlaybackRate = el.playbackRate = Math.max(.8, Math.min(1.8, SPD().rate / 1.1 * (it.fast ? 1.15 : 1) * (it.slow ? .88 : 1)));
+    el.defaultPlaybackRate = el.playbackRate = it.one ? Math.min(.9, SPD().rate / 1.1) : Math.max(.8, Math.min(1.8, SPD().rate / 1.1 * (it.fast ? 1.15 : 1) * (it.slow ? .88 : 1)));
     el.onplaying = () => { if (started) return; started = true; it.onstart && it.onstart(); clearTimeout(to); to = setTimeout(() => fin(true), 20000); };
     el.onended = () => fin(true);
     el.onerror = () => { if (it.retry) return fin(false); it.retry = 1; el.src = this.url(it.t) + '&r=' + Date.now(); play(); };   // lỗi thì thử lại 1 lần
@@ -2037,37 +2037,63 @@ function sayNames(t) {
   ps.forEach(p => [p.name, p.nick].forEach(n => String(n || '').split(/\s+/).forEach(w => w && isAbbr(w) && ws.add(w))));
   return ws.size ? t.replace(/\p{L}+/gu, w => ws.has(w) ? spellW(w) : w) : t;
 }
+// Vần tận cùng c, ch, t, p luôn đi với dấu sắc/nặng: "at", "ich", "bat" không dấu thì máy đọc méo → đọc "át", "ích", "bát" (như cô đánh vần).
+// Chữ ă, â đứng một mình đọc "á", "ớ". Chỉ đổi tiếng đọc, chữ trên màn hình giữ nguyên.
+const STOP_SYL = /^(ngh|ng|nh|ch|gh|gi|kh|ph|qu|th|tr|[bcdđghklmnpqrstvx])?([aăâeêioôơuưy]*[aăâeêioôơuưy])(ch|[cpt])$/;
+const fixSyl = t => t.replace(/\p{L}+/gu, w => w === 'ă' ? 'á' : w === 'â' ? 'ớ' : STOP_SYL.test(w) ? w.replace(/(ch|[cpt])$/, '\u0301$1').normalize('NFC') : w);
+const sayText = t => fixSyl(sayNames(noEmo(t)));
+// Một tiếng đứng riêng (bé, bờ, sắc…): đọc chậm và đúng cao độ gốc cho tròn chữ
+const oneSyl = t => /^\P{L}*\p{L}+\P{L}*$/u.test(t);
+// iPhone/iPad/Safari hiểu tốc độ khác: 1 → bình thường nhưng 2 đã là nhanh nhất, nên 1,35 nghe dồn và nuốt âm → quy đổi lại
+const APPLE = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && /Safari/.test(navigator.userAgent) && !/Chrome|Edg/.test(navigator.userAgent));
+const vRate = x => APPLE && x > 1 ? 1 + (x - 1) * .3 : x;
 const VOICE = {
-  v: null, net: false,
+  v: null, net: false, wq: [], hold: 0, wt: 0,
   get ok() { return !!this.v || this.net; },   // có cách đọc tiếng Việt không (giọng trên máy hoặc qua mạng)
   pick() {
     const vs = ('speechSynthesis' in window ? speechSynthesis.getVoices() : []).filter(v => (v.lang || '').toLowerCase().startsWith('vi'));
-    this.v = vs.find(v => /HoaiMy/i.test(v.name)) || vs.find(v => /Natural|Online/i.test(v.name)) || vs[0] || null;
+    this.v = vs.find(v => /HoaiMy/i.test(v.name)) || vs.find(v => /premium|enhanced|nâng cao|cao cấp/i.test(v.name + ' ' + v.voiceURI)) || vs.find(v => /Natural|Online/i.test(v.name)) || vs[0] || null;
     this.net = !this.v;   // không có giọng Việt trên máy → dùng giọng đọc qua mạng
     updateVoiceBtn();
   },
-  stop() { if (window.speechSynthesis) speechSynthesis.cancel(); NETV.stop(); },
+  // Ngắt câu đang đọc rồi đọc ngay câu mới thì máy hay nuốt phụ âm đầu ("bé" nghe thành "é") → nghỉ một nhịp ngắn giữa hai câu
+  stop() {
+    clearTimeout(this.wt); const w = this.wq; this.wq = [];
+    if (window.speechSynthesis) { if (speechSynthesis.speaking || speechSynthesis.pending) this.hold = Date.now() + 130; speechSynthesis.cancel(); }
+    w.forEach(u => setTimeout(() => u.onerror && u.onerror(), 0));   // câu chưa kịp đọc: báo xong như khi bị ngắt
+    NETV.stop();
+  },
+  out(u) {
+    const d = this.hold - Date.now();
+    if (d <= 0 && !this.wq.length) return speechSynthesis.speak(u);
+    this.wq.push(u); clearTimeout(this.wt);
+    this.wt = setTimeout(() => { const w = this.wq; this.wq = []; w.forEach(x => speechSynthesis.speak(x)); }, Math.max(0, d));
+  },
+  tune(u, text, h = {}) {   // h.num: đang đếm số, giữ nhịp đếm
+    const one = oneSyl(text) && !h.num, x = SPD().rate * (h.fast ? 1.1 : 1) * (h.slow ? .8 : 1);
+    u.rate = one ? Math.min(.85, x) : Math.min(2, vRate(x)); u.pitch = one || APPLE ? 1 : h.slow ? 1.25 : 1.15;
+  },
   say(text) {
-    text = sayNames(noEmo(text));
+    text = sayText(text);
     if (!AU.voice || !this.ok || this.seq) return;   // đang đếm / đánh vần thì không chen ngang
     this.stop();
-    if (!this.v) return NETV.add(text);
+    if (!this.v) return NETV.add(text, { one: oneSyl(text) });
     const u = new SpeechSynthesisUtterance(text);
-    u.voice = this.v; u.lang = this.v.lang; u.rate = SPD().rate; u.pitch = 1.15;
+    u.voice = this.v; u.lang = this.v.lang; this.tune(u, text);
     u.onstart = () => AU.duck(true); u.onend = u.onerror = () => AU.duck(false);
-    speechSynthesis.speak(u);
+    this.out(u);
   },
   // Đọc nối tiếp (không ngắt câu trước), báo lại lúc bắt đầu và lúc đọc xong
   sayQ(text, h = {}) {
-    text = sayNames(noEmo(text));
+    text = sayText(text);
     if (!AU.voice || !this.ok) return false;
-    if (!this.v) { NETV.add(text, h); return true; }
+    if (!this.v) { NETV.add(text, Object.assign({}, h, { one: oneSyl(text) && !h.num })); return true; }
     const u = new SpeechSynthesisUtterance(text);
-    u.voice = this.v; u.lang = this.v.lang; u.rate = Math.min(2, SPD().rate * (h.fast ? 1.1 : 1) * (h.slow ? .8 : 1)); u.pitch = h.slow ? 1.25 : 1.15;
+    u.voice = this.v; u.lang = this.v.lang; this.tune(u, text, h);
     u.onstart = () => { AU.duck(true); h.onstart && h.onstart(); };
     u.onend = u.onerror = () => { AU.duck(false); h.onend && h.onend(); };
     (this.keep = this.keep || []).push(u); if (this.keep.length > 30) this.keep.shift();
-    speechSynthesis.speak(u);
+    this.out(u);
     return true;
   },
 };
@@ -2089,7 +2115,7 @@ function speakSeq(list, gap) {
     SKIP = () => { VOICE.stop(); finish(); };
     const fast = list.length >= 6;   // đếm nhiều thì đọc nhanh hơn một chút
     if (VOICE.ok && AU.voice) {
-      list.forEach((it, j) => VOICE.sayQ(it.text, { fast, slow: it.slow, onstart: () => showUpTo(j), onend: () => { if (j === list.length - 1) setTimeout(finish, 40); } }));
+      list.forEach((it, j) => VOICE.sayQ(it.text, { fast, slow: it.slow, num: it.num, onstart: () => showUpTo(j), onend: () => { if (j === list.length - 1) setTimeout(finish, 40); } }));
       // dự phòng nếu giọng đọc bị kẹt: tự hiện mục tiếp theo
       let last = -2, t0 = Date.now();
       wd = setInterval(() => {
@@ -2111,7 +2137,7 @@ function sayP(text, maxMs = 6000) {
 }
 // Đếm to: một, hai, ba… và gắn số lên từng xe đúng lúc đọc
 function countAloud(cells) {
-  return speakSeq([...cells].map((c, i) => ({ text: WORDS[i + 1], show: () => { c.insertAdjacentHTML('beforeend', `<div class="badge">${i + 1}</div>`); c.classList.add('hop'); AU.sfx('pop', i); } })));
+  return speakSeq([...cells].map((c, i) => ({ text: WORDS[i + 1], num: 1, show: () => { c.insertAdjacentHTML('beforeend', `<div class="badge">${i + 1}</div>`); c.classList.add('hop'); AU.sfx('pop', i); } })));
 }
 if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => VOICE.pick();
 setTimeout(() => VOICE.pick(), 300); setTimeout(() => VOICE.pick(), 1500);
@@ -3737,7 +3763,8 @@ function qToneFind(base, tone, L1) {
 }
 function qListen(word, pool) {
   const others = shuffle(pool.filter(w => w !== word)).slice(0, 2);
-  return { text: VOICE.ok ? 'Nghe và chọn đúng tiếng' : `Tìm tiếng “${word}”`, say: word, kind: 'word', opts: [word, ...others].map(v => ({ v })), ans: word, ok: word };
+  return { text: VOICE.ok ? 'Nghe và chọn đúng tiếng' : `Tìm tiếng “${word}”`, say: word, kind: 'word', opts: [word, ...others].map(v => ({ v })), ans: word, ok: word,
+    sayFn: () => speakSeq(['Con nghe tiếng này nhé', word, word].map(t => ({ text: t, show: () => { } }))) };
 }
 function qVanOf(word, van, vans) {
   const others = shuffle(vans.filter(v => v !== van)).slice(0, 2);
@@ -4521,7 +4548,7 @@ const EN = {   // giọng đọc tiếng Anh của máy (iPhone, Android, Window
       u.rate = Math.min(1.2, rate * SPD().rate / 1.35); u.pitch = 1.1;
       u.onstart = () => AU.duck(true); u.onend = u.onerror = fin;
       (VOICE.keep = VOICE.keep || []).push(u);
-      speechSynthesis.speak(u); setTimeout(fin, 5000);
+      VOICE.out(u); setTimeout(fin, 5000);
     });
   },
 };
