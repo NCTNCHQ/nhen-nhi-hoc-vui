@@ -815,7 +815,7 @@ html:not(.port) #trace .side{left:calc(808px + var(--cx))}
     <div class="mi" id="spdBtn"><span class="ic" id="spdIc">🚶</span>Tốc độ đọc<span class="st" id="spdSt">Vừa</span></div>
     <div class="msep"></div>
     <div class="mi" id="rankBtn"><span class="ic">🏆</span>Bảng xếp hạng</div>
-    <div class="mi" id="editBtn"><span class="ic">✏️</span>Sửa hồ sơ của bé</div>
+    <div class="mi" id="editBtn"><span class="ic">✏️</span>Sửa hồ sơ của con</div>
     <div class="mi" id="homeBtn"><span class="ic">👋</span>Đổi bạn chơi</div>
   </div>
 
@@ -847,18 +847,18 @@ html:not(.port) #trace .side{left:calc(808px + var(--cx))}
   <!-- TẠO / SỬA HỒ SƠ -->
   <div class="scr" id="create">
     <div class="panel">
-      <h1 id="cTitle">Chào bạn mới! ✨</h1>
+      <h1 id="cTitle">Chào con! ✨</h1>
       <div id="cp1">
-        <div class="label">Bé tên là gì?</div>
-        <input id="nameInput" maxlength="14" autocomplete="off" placeholder="Nhập tên bé...">
-        <div class="crow2"><span class="label">Bé là:</span><div class="chips2" id="cGender"></div></div>
+        <div class="label">Con tên là gì?</div>
+        <input id="nameInput" maxlength="14" autocomplete="off" placeholder="Nhập tên con...">
+        <div class="crow2"><span class="label">Con là:</span><div class="chips2" id="cGender"></div></div>
         <div class="label">Chọn hình đại diện:</div>
         <div class="avgrid" id="avgrid"></div>
       </div>
       <div id="cp2" style="display:none">
-        <div class="label">Bé mấy tuổi?</div><div class="chips2" id="cAge"></div>
-        <div class="label">Bé học lớp mấy?</div><div class="chips2" id="cGrade"></div>
-        <div class="label">Bé thích chủ đề nào? <small class="hintc">(chọn 1 chủ đề)</small></div>
+        <div class="label">Con mấy tuổi?</div><div class="chips2" id="cAge"></div>
+        <div class="label">Con học lớp mấy?</div><div class="chips2" id="cGrade"></div>
+        <div class="label">Con thích chủ đề nào? <small class="hintc">(chọn 1 chủ đề)</small></div>
         <div class="thcards" id="cThemes"></div>
         <div class="crow2"><span class="label">Tốc độ đọc:</span><div class="chips2" id="cSpeed"></div></div>
       </div>
@@ -1183,8 +1183,8 @@ const GROUPS = {
 };
 const V = [
   ['xe_dap', 'Xe đạp', 'bo', 'Xe đạp có 2 bánh, chạy bằng sức đạp của đôi chân. Đi xe đạp vừa vui lại vừa khỏe!'],
-  ['xe_may', 'Xe máy', 'bo', 'Xe máy là phương tiện nhiều nhất ở Việt Nam. Ngồi xe máy, bé nhớ đội mũ bảo hiểm nhé!'],
-  ['o_to', 'Ô tô con', 'bo', 'Ô tô con có 4 bánh, chở được cả gia đình. Ngồi ô tô, bé nhớ thắt dây an toàn!'],
+  ['xe_may', 'Xe máy', 'bo', 'Xe máy là phương tiện nhiều nhất ở Việt Nam. Ngồi xe máy, con nhớ đội mũ bảo hiểm nhé!'],
+  ['o_to', 'Ô tô con', 'bo', 'Ô tô con có 4 bánh, chở được cả gia đình. Ngồi ô tô, con nhớ thắt dây an toàn!'],
   ['taxi', 'Xe taxi', 'bo', 'Xe taxi chở khách đi khắp nơi. Trên nóc xe có biển chữ TAXI.'],
   ['xe_buyt', 'Xe buýt', 'bo', 'Xe buýt chở rất nhiều người và dừng ở các trạm xe buýt. Đi xe buýt giúp phố bớt tắc đường.'],
   ['xe_tai', 'Xe tải', 'bo', 'Xe tải chở hàng nặng như gạo, rau, trái cây đi khắp mọi miền đất nước.'],
@@ -1192,7 +1192,7 @@ const V = [
   ['canh_sat', 'Xe cảnh sát', 'bo', 'Xe cảnh sát có đèn xanh đỏ nhấp nháy. Các chú cảnh sát giữ cho đường phố an toàn. Gọi cảnh sát: số 113.'],
   ['cuu_thuong', 'Xe cứu thương', 'bo', 'Xe cứu thương đưa người bệnh đến bệnh viện thật nhanh. Gọi cấp cứu: số 115. Nghe còi xe, mọi người phải nhường đường!'],
   ['cuu_hoa', 'Xe cứu hỏa', 'bo', 'Xe cứu hỏa màu đỏ, có thang dài và vòi phun nước để dập lửa. Gọi cứu hỏa: số 114.'],
-  ['xe_rac', 'Xe chở rác', 'bo', 'Xe chở rác giúp thành phố luôn sạch đẹp. Bé nhớ bỏ rác đúng nơi quy định nhé!'],
+  ['xe_rac', 'Xe chở rác', 'bo', 'Xe chở rác giúp thành phố luôn sạch đẹp. Con nhớ bỏ rác đúng nơi quy định nhé!'],
   ['xe_khach', 'Xe khách', 'bo', 'Xe khách chở người đi đường xa, từ tỉnh này sang tỉnh khác.'],
   ['ban_tai', 'Xe bán tải', 'bo', 'Xe bán tải vừa chở người trong cabin, vừa chở đồ ở thùng phía sau.'],
   ['may_cay', 'Máy cày', 'bo', 'Máy cày giúp các bác nông dân cày ruộng thật nhanh để gieo trồng lúa.'],
@@ -1203,7 +1203,7 @@ const V = [
   ['xe_bon', 'Xe bồn', 'bo', 'Xe bồn có thùng chứa hình tròn để chở xăng, dầu hoặc nước sạch.'],
   ['thuyen_thung', 'Thuyền thúng', 'thuy', 'Thuyền thúng tròn như cái thúng, đan bằng tre. Đây là chiếc thuyền độc đáo của ngư dân miền Trung Việt Nam.'],
   ['ca_no', 'Ca nô', 'thuy', 'Ca nô chạy rất nhanh trên sông và biển, rẽ nước tung bọt trắng xóa.'],
-  ['tau_thuy', 'Tàu thủy', 'thuy', 'Tàu thủy chở khách ra các hòn đảo. Đi tàu, bé nhớ mặc áo phao nhé!'],
+  ['tau_thuy', 'Tàu thủy', 'thuy', 'Tàu thủy chở khách ra các hòn đảo. Đi tàu, con nhớ mặc áo phao nhé!'],
   ['tau_hoa', 'Tàu hỏa', 'sat', 'Tàu hỏa chạy trên đường ray. Tàu Thống Nhất chạy dọc đất nước từ Hà Nội vào Thành phố Hồ Chí Minh.'],
   ['tau_dien', 'Tàu điện metro', 'sat', 'Tàu điện metro chạy bằng điện, trên cao hoặc dưới lòng đất. Hà Nội và Thành phố Hồ Chí Minh đều có tàu metro.'],
   ['may_bay', 'Máy bay', 'khong', 'Máy bay bay trên bầu trời cao, đưa người đi xa thật nhanh. Bay từ Hà Nội vào Thành phố Hồ Chí Minh chỉ mất khoảng 2 giờ!'],
@@ -1491,7 +1491,7 @@ const SEA = [['ca_he', 'Cá hề', 'bien', 'Cá hề sống trong rặng san hô
   ['sao_bien', 'Sao biển', 'bien', 'Sao biển có 5 cánh, mất một cánh thì có thể mọc lại.'],
   ['cua', 'Con cua', 'bien', 'Cua có 2 cái càng to và bò ngang rất nhanh.'],
   ['bach_tuoc', 'Bạch tuộc', 'bien', 'Bạch tuộc có 8 cái xúc tu và biết phun mực để trốn kẻ thù.'],
-  ['sua', 'Con sứa', 'bien', 'Sứa trong suốt như chiếc ô, trôi theo dòng nước. Bé đừng chạm vào sứa nhé!'],
+  ['sua', 'Con sứa', 'bien', 'Sứa trong suốt như chiếc ô, trôi theo dòng nước. Con đừng chạm vào sứa nhé!'],
   ['ca_ngua', 'Cá ngựa', 'bien', 'Cá ngựa bơi đứng. Cá ngựa bố giữ trứng trong túi cho đến khi nở.'],
   ['tom', 'Con tôm', 'bien', 'Tôm búng đuôi để bơi giật lùi rất nhanh.'],
   ['ca_voi', 'Cá voi', 'bien', 'Cá voi xanh là con vật lớn nhất trên Trái Đất.'],
@@ -1511,7 +1511,7 @@ const DINO = [['trung', 'Trứng khủng long', 'khunglong', 'Khủng long con n
   ['thang_lan_bien', 'Thằn lằn cổ rắn', 'khunglong', 'Nó sống dưới biển và bơi bằng 4 chiếc vây như mái chèo.']];
 const FLORA = [['huong_duong', 'Hoa hướng dương', 'hoa', 'Hoa hướng dương luôn quay mặt về phía mặt trời.'],
   ['sen', 'Hoa sen', 'hoa', 'Hoa sen mọc trong đầm, là loài hoa rất được yêu quý ở Việt Nam.'],
-  ['hong', 'Hoa hồng', 'hoa', 'Hoa hồng rất thơm nhưng thân có gai, bé cẩn thận nhé!'],
+  ['hong', 'Hoa hồng', 'hoa', 'Hoa hồng rất thơm nhưng thân có gai, con cẩn thận nhé!'],
   ['dao', 'Hoa đào', 'hoa', 'Hoa đào màu hồng nở vào dịp Tết ở miền Bắc.'],
   ['mai', 'Hoa mai', 'hoa', 'Hoa mai vàng nở rực rỡ vào dịp Tết ở miền Nam.'],
   ['tulip', 'Hoa tulip', 'hoa', 'Hoa tulip có hình như chiếc cốc, có rất nhiều màu.'],
@@ -1639,7 +1639,7 @@ SEA.push(
   ['canh_cut', 'Chim cánh cụt', 'bien', 'Chim cánh cụt không biết bay nhưng bơi lặn rất cừ.'],
   ['san_ho', 'San hô', 'bien', 'San hô là nhà của rất nhiều loài cá nhỏ dưới biển.'],
   ['ngoc_trai', 'Con trai ngọc', 'bien', 'Trong vỏ con trai có thể có viên ngọc trai sáng lấp lánh.'],
-  ['cau_gai', 'Nhím biển', 'bien', 'Nhím biển có rất nhiều gai, bé đi biển nhớ cẩn thận nhé!'],
+  ['cau_gai', 'Nhím biển', 'bien', 'Nhím biển có rất nhiều gai, con đi biển nhớ cẩn thận nhé!'],
   ['hai_quy', 'Hải quỳ', 'bien', 'Hải quỳ trông như bông hoa, là ngôi nhà an toàn của cá hề.'],
   ['ca_kiem', 'Cá kiếm', 'bien', 'Cá kiếm có chiếc mũi dài và nhọn như thanh kiếm.'],
   ['ca_chuon', 'Cá chuồn', 'bien', 'Cá chuồn có thể bay vọt lên khỏi mặt nước một đoạn khá xa.'],
@@ -1772,7 +1772,7 @@ FAIRY.push(
   ['qua_tao', 'Quả táo đỏ', 'lautai', 'Trong truyện Bạch Tuyết có quả táo đỏ của mụ phù thủy.'],
   ['dau_than', 'Cây đậu thần', 'lautai', 'Cây đậu thần mọc cao vút lên tận những đám mây.'],
   ['dong_ho', 'Đồng hồ nửa đêm', 'lautai', 'Lọ Lem phải về nhà trước khi đồng hồ điểm 12 giờ đêm.'],
-  ['ngoi_sao_uoc', 'Ngôi sao ước', 'lautai', 'Thấy sao băng, bé hãy nhắm mắt và ước một điều tốt đẹp.'],
+  ['ngoi_sao_uoc', 'Ngôi sao ước', 'lautai', 'Thấy sao băng, con hãy nhắm mắt và ước một điều tốt đẹp.'],
   ['thanh_kiem', 'Thanh kiếm thần', 'lautai', 'Trong truyền thuyết, Lê Lợi được Rùa Vàng trao gươm thần.'],
   ['khien', 'Chiếc khiên', 'lautai', 'Chiếc khiên giúp hiệp sĩ che chắn trong trận chiến.'],
   ['tien_ca', 'Nàng tiên cá', 'lautai', 'Nàng tiên cá có đuôi cá và giọng hát rất hay.'],
@@ -1822,8 +1822,8 @@ function nextGift() { for (const t of [...myThemes(), ...THEME_KEYS]) { const u 
 
 // ---------- Tốc độ đọc ----------
 // ── PHIÊN BẢN: mỗi lần thêm nội dung mới thì TĂNG số này (vd 2.0.0 → 2.1.0) và ghi điều mới vào APP_NOTES ──
-const APP_VER = '2.19.4';
-const APP_NOTES = ["Bài tìm âm: lời đọc rõ hơn (Con tìm âm…), âm cần tìm đọc chậm 2 lần; sửa chữ bé bị giọng iPhone đọc thành bớ", "Giọng đọc rõ và tròn chữ hơn, nhất là trên iPhone: tiếng đứng một mình (bé, bờ, sắc…) đọc chậm lại; các vần at, ich, ươc… đọc đúng là át, ích, ước", "Cầm ngang điện thoại (iPhone có tai thỏ): game kín hết màn hình, bài học rộng và to hơn", "Tên viết tắt của bé (như NCT) được đọc từng chữ cái: en xê tê", "Mầm non có môn mới \"Bé khám phá\" (10 bài): tiếng Anh đồ dùng học tập (schoolbag, crayon, pen, pencil, book, table, chair – có giọng đọc tiếng Anh) và Mùa xuân – Tết (hoa đào, hoa mai, bánh chưng, lì xì, đèn lồng, múa lân, chúc Tết)", "Mục Bài hát thêm các bài hát, điệu múa mùa xuân – Tết và bài hát tiếng Anh cô gửi (mở bằng YouTube)", "Chơi không cần mạng: mở game một lần khi có mạng, lần sau mất mạng vẫn chơi được (bảng xếp hạng và YouTube vẫn cần mạng)", "Trò nối ở màn dọc: sợi tơ dài hơn, lời nhắc không che thẻ hình","Chơi được khi cầm điện thoại dọc: mọi màn tự xếp lại theo chiều dọc, nút to vừa ngón tay; xoay máy giữa bài không mất bài đang làm", "Chữ mới đúng mẫu chữ in sách Tiếng Việt 1 (chữ a, g, r, số 7) và màu mới kiểu vở ô li, mực tím", "Máy chưa có hồ sơ: màn chào nói rõ game có gì, nhập tên bé là chơi được ngay (chủ đề chọn sẵn, đổi được); máy bật giảm chuyển động thì cảnh nền đứng yên", "Lớp 5 nâng cao đủ 4 quyển (85 bài, 862 câu): thêm Quyển 3 (hình tam giác, hình thang, hình tròn, hình hộp, chuyển động) và Quyển 4 (giả thiết tạm, phương pháp khử, ôn tập tổng hợp, luyện đề thi vào lớp 6); mở khi bé đạt hết bài kiểm tra Toán 5", "Giao diện mới gọn hơn: thanh trên chỉ còn nút quay lại, tên bé kèm số sao, tiến độ bài, Bộ sưu tập và nút menu ☰ (nhạc, giọng đọc, tốc độ, bảng xếp hạng, sửa hồ sơ, đổi bạn chơi)", "Màn hình chính: gộp Cập nhật – sao lưu, Khóa màn hình, Thông tin vào một nút \"Người lớn\" cho bố mẹ và thầy cô", "Mỗi bé chỉ chọn 1 chủ đề yêu thích (hồ sơ cũ chọn nhiều thì giữ chủ đề số 1); đổi chủ đề không mất quà", "Câu \"Nghe và tìm âm\" với chữ ă, â: không viết cách đọc “á”, “ớ” lên màn hình nữa để bé khỏi nhầm, khi đúng mới nhắc chữ ă đọc là “á”, chữ â đọc là “ớ”","Toán 5 đủ cả sách: thêm Chủ đề 6–12 (ôn tập học kì 1, tỉ số, thể tích, hình khối, thời gian – vận tốc, thống kê – xác suất, ôn tập cuối năm), bài 30–75 và bài kiểm tra mỗi chủ đề", "Mầm non – Toán: bài 1–8 thêm câu và dạng khó hơn (nhận chữ số, màu nào nhiều nhất); thêm cụm Nâng cao – Chuẩn bị vào lớp 1 (bài 19–27): chữ số đến 10, số còn thiếu, lớn nhất – bé nhất, gộp tách và thêm bớt trong phạm vi 10, thứ nhất – thứ hai, tìm quy luật, dài ngắn – trái phải, bài kiểm tra", "Sửa lỗi: Mầm non – chữ ă, â đọc và hiện thành \"undefined\"", "Tiếng Việt 1: chữ y chỉ ghép sau qu (quy, quý) như sách bài 28", "Màn hình mở đầu đổi theo chủ đề bé chọn: Xe cộ, Đại dương, Khủng long, Hoa & côn trùng, Lâu đài cổ tích (bé Nhện vẫn giữ nguyên)", "Mầm non – ôn tập tháng 11 đến tháng 1: Toán bài 15–18 (gộp tách nhóm 5, rộng hơn – hẹp hơn, hình tròn – hình vuông), 5 tranh tô màu mới (đồ dùng nghề nông, máy cày, vườn cây ăn quả, lẵng hoa, hoa đào – hoa mai), truyện Thần Sắt, thêm bài thơ và bài hát theo tháng", "Sửa lỗi: đang đọc thơ, chạm hoặc kéo lời bài không làm dừng giọng đọc nữa", "Thơ, đồng dao, bài hát: bố mẹ ghi âm giọng đọc, chia sẻ cho các gia đình khác (chờ duyệt), bình chọn ❤️ – giọng nhiều tim phát trước; giọng máy đọc thơ chậm và ngắt nhịp mềm hơn", "Mầm non: đọc to câu hỏi và từng đáp án (đáp án sáng lên khi được đọc), đáp án có hình minh họa thay cho chữ", "Mầm non: môn Truyện, thơ, hát (truyện kể lại + câu hỏi, đồng dao đọc theo, bài hát/thơ bố mẹ tự nhập lời hoặc mở YouTube)", "Mầm non: Ôn tập tháng 9–10 (số 4, nhóm 4, thêm bớt, đặc điểm hình, các khối) và môn Tô màu mới (bóng bay, hướng dương, quà Trung thu, khuôn mặt, kính mắt)", "Máy tính bảng: màn hình không tự tắt khi bé đang học (bé để yên quá 10 phút thì máy mới được tắt)","Lời khen phong phú theo mức độ câu hỏi (Xuất sắc, Tuyệt vời, Con giỏi quá…), khen chuỗi đúng liên tiếp và khen sự kiên trì, có đọc to", "Bảng xếp hạng chung tự có trên mọi máy, không cần nhập mã (chỉ hiện tên gọi của bé)", "Bảng xếp hạng chung: ô ⚙️ Bảng chung nhận luôn link riêng (tiện cho iPhone / máy đã thêm ra màn hình chính)", "Bảng xếp hạng chung: các bé ở nhiều máy cùng xếp hạng (bố mẹ nhập mã gia đình một lần trên mỗi máy)", "Máy tính bảng: cập nhật xong, thoát ra mở lại vẫn giữ bản mới", "Câu hỏi mở khóa / thoát game là phép tính thường dưới 100 (vd 37 + 48, 85 − 29, 7 × 9)", "Máy tính bảng: bàn phím không tự bật lên ở ô nhập tên và tự đóng khi sang màn hình khác", "Giọng đọc qua mạng ổn định hơn (tải trước, tự thử lại, báo khi mạng yếu); bảng ℹ️ cho biết đang dùng giọng nào", "Sửa lỗi: đang khóa màn hình vẫn bấm Cập nhật ngay được", "Máy không có giọng tiếng Việt (vd máy tính bảng Huawei) thì tự đọc bằng giọng qua mạng","Máy tính bảng: nút 🔒 Khóa màn hình (toàn màn hình, nằm ngang), mở khóa bằng câu hỏi dành cho bố mẹ","Đổi phông chữ: chữ a, g viết kiểu chữ in như sách giáo khoa Việt Nam (dùng được cả khi không có mạng)","Có thêm bộ chạy trên máy tính bảng (mở bằng trình duyệt), sao lưu dữ liệu ra file","Tự báo khi có phiên bản mới, bấm một nút là cập nhật", "Có nút ⬅️ Trở về ngay trong lúc làm bài","Chọn lớp → chọn môn → bản đồ bài học, có nút Trở về", "Bài chưa học hiện mờ, phải học xong bài trước (và đạt bài kiểm tra từ 8 điểm) mới mở bài sau", "Bản đồ gom bài thành từng hàng theo cụm ôn tập / chủ đề", "Bộ sưu tập Thủy cung, Công viên khủng long, Khu vườn, Lâu đài: mỗi bộ 32 hình","Toán 5 – thêm Chủ đề 5: Một số hình phẳng, chu vi và diện tích (bài 25–29) và bài kiểm tra chủ đề 5","Toán 5 – thêm Chủ đề 4: Các phép tính với số thập phân (bài 19–24) và bài kiểm tra chủ đề 4","Toán 5 – thêm Chủ đề 3: Một số đơn vị đo diện tích (bài 15–18) và bài kiểm tra chủ đề 3","Lớp 5: hình vẽ mới dễ thương, chữ và ô nhập to hơn, không còn chữ bị hình che","Mở Lớp 5 – Toán 5: Chủ đề 1 (Ôn tập và bổ sung) và Chủ đề 2 (Số thập phân), bài 1–14", "Bàn phím số, ô phân số, hình minh họa và gợi ý cách làm", "Bài kiểm tra cuối mỗi chủ đề (10 câu, đạt từ 8 điểm)","Đổi tên thành Nhện Nhí Học Vui (Mầm non đến Lớp 5)", "3 mức tốc độ mới: Chậm, Vừa, Nhanh", "Thêm mục Thông tin tác giả và Cập nhật ứng dụng", "Tự sao lưu dữ liệu học của các bé"];
+const APP_VER = '2.19.5';
+const APP_NOTES = ["Cả game gọi thống nhất là con (chữ trên màn hình và lời đọc); môn Bé khám phá đổi tên thành Con khám phá", "Bài tìm âm: lời đọc rõ hơn (Con tìm âm…), âm cần tìm đọc chậm 2 lần; sửa chữ bé bị giọng iPhone đọc thành bớ", "Giọng đọc rõ và tròn chữ hơn, nhất là trên iPhone: tiếng đứng một mình (bé, bờ, sắc…) đọc chậm lại; các vần at, ich, ươc… đọc đúng là át, ích, ước", "Cầm ngang điện thoại (iPhone có tai thỏ): game kín hết màn hình, bài học rộng và to hơn", "Tên viết tắt của bé (như NCT) được đọc từng chữ cái: en xê tê", "Mầm non có môn mới \"Bé khám phá\" (10 bài): tiếng Anh đồ dùng học tập (schoolbag, crayon, pen, pencil, book, table, chair – có giọng đọc tiếng Anh) và Mùa xuân – Tết (hoa đào, hoa mai, bánh chưng, lì xì, đèn lồng, múa lân, chúc Tết)", "Mục Bài hát thêm các bài hát, điệu múa mùa xuân – Tết và bài hát tiếng Anh cô gửi (mở bằng YouTube)", "Chơi không cần mạng: mở game một lần khi có mạng, lần sau mất mạng vẫn chơi được (bảng xếp hạng và YouTube vẫn cần mạng)", "Trò nối ở màn dọc: sợi tơ dài hơn, lời nhắc không che thẻ hình","Chơi được khi cầm điện thoại dọc: mọi màn tự xếp lại theo chiều dọc, nút to vừa ngón tay; xoay máy giữa bài không mất bài đang làm", "Chữ mới đúng mẫu chữ in sách Tiếng Việt 1 (chữ a, g, r, số 7) và màu mới kiểu vở ô li, mực tím", "Máy chưa có hồ sơ: màn chào nói rõ game có gì, nhập tên bé là chơi được ngay (chủ đề chọn sẵn, đổi được); máy bật giảm chuyển động thì cảnh nền đứng yên", "Lớp 5 nâng cao đủ 4 quyển (85 bài, 862 câu): thêm Quyển 3 (hình tam giác, hình thang, hình tròn, hình hộp, chuyển động) và Quyển 4 (giả thiết tạm, phương pháp khử, ôn tập tổng hợp, luyện đề thi vào lớp 6); mở khi bé đạt hết bài kiểm tra Toán 5", "Giao diện mới gọn hơn: thanh trên chỉ còn nút quay lại, tên bé kèm số sao, tiến độ bài, Bộ sưu tập và nút menu ☰ (nhạc, giọng đọc, tốc độ, bảng xếp hạng, sửa hồ sơ, đổi bạn chơi)", "Màn hình chính: gộp Cập nhật – sao lưu, Khóa màn hình, Thông tin vào một nút \"Người lớn\" cho bố mẹ và thầy cô", "Mỗi bé chỉ chọn 1 chủ đề yêu thích (hồ sơ cũ chọn nhiều thì giữ chủ đề số 1); đổi chủ đề không mất quà", "Câu \"Nghe và tìm âm\" với chữ ă, â: không viết cách đọc “á”, “ớ” lên màn hình nữa để bé khỏi nhầm, khi đúng mới nhắc chữ ă đọc là “á”, chữ â đọc là “ớ”","Toán 5 đủ cả sách: thêm Chủ đề 6–12 (ôn tập học kì 1, tỉ số, thể tích, hình khối, thời gian – vận tốc, thống kê – xác suất, ôn tập cuối năm), bài 30–75 và bài kiểm tra mỗi chủ đề", "Mầm non – Toán: bài 1–8 thêm câu và dạng khó hơn (nhận chữ số, màu nào nhiều nhất); thêm cụm Nâng cao – Chuẩn bị vào lớp 1 (bài 19–27): chữ số đến 10, số còn thiếu, lớn nhất – bé nhất, gộp tách và thêm bớt trong phạm vi 10, thứ nhất – thứ hai, tìm quy luật, dài ngắn – trái phải, bài kiểm tra", "Sửa lỗi: Mầm non – chữ ă, â đọc và hiện thành \"undefined\"", "Tiếng Việt 1: chữ y chỉ ghép sau qu (quy, quý) như sách bài 28", "Màn hình mở đầu đổi theo chủ đề bé chọn: Xe cộ, Đại dương, Khủng long, Hoa & côn trùng, Lâu đài cổ tích (bé Nhện vẫn giữ nguyên)", "Mầm non – ôn tập tháng 11 đến tháng 1: Toán bài 15–18 (gộp tách nhóm 5, rộng hơn – hẹp hơn, hình tròn – hình vuông), 5 tranh tô màu mới (đồ dùng nghề nông, máy cày, vườn cây ăn quả, lẵng hoa, hoa đào – hoa mai), truyện Thần Sắt, thêm bài thơ và bài hát theo tháng", "Sửa lỗi: đang đọc thơ, chạm hoặc kéo lời bài không làm dừng giọng đọc nữa", "Thơ, đồng dao, bài hát: bố mẹ ghi âm giọng đọc, chia sẻ cho các gia đình khác (chờ duyệt), bình chọn ❤️ – giọng nhiều tim phát trước; giọng máy đọc thơ chậm và ngắt nhịp mềm hơn", "Mầm non: đọc to câu hỏi và từng đáp án (đáp án sáng lên khi được đọc), đáp án có hình minh họa thay cho chữ", "Mầm non: môn Truyện, thơ, hát (truyện kể lại + câu hỏi, đồng dao đọc theo, bài hát/thơ bố mẹ tự nhập lời hoặc mở YouTube)", "Mầm non: Ôn tập tháng 9–10 (số 4, nhóm 4, thêm bớt, đặc điểm hình, các khối) và môn Tô màu mới (bóng bay, hướng dương, quà Trung thu, khuôn mặt, kính mắt)", "Máy tính bảng: màn hình không tự tắt khi bé đang học (bé để yên quá 10 phút thì máy mới được tắt)","Lời khen phong phú theo mức độ câu hỏi (Xuất sắc, Tuyệt vời, Con giỏi quá…), khen chuỗi đúng liên tiếp và khen sự kiên trì, có đọc to", "Bảng xếp hạng chung tự có trên mọi máy, không cần nhập mã (chỉ hiện tên gọi của bé)", "Bảng xếp hạng chung: ô ⚙️ Bảng chung nhận luôn link riêng (tiện cho iPhone / máy đã thêm ra màn hình chính)", "Bảng xếp hạng chung: các bé ở nhiều máy cùng xếp hạng (bố mẹ nhập mã gia đình một lần trên mỗi máy)", "Máy tính bảng: cập nhật xong, thoát ra mở lại vẫn giữ bản mới", "Câu hỏi mở khóa / thoát game là phép tính thường dưới 100 (vd 37 + 48, 85 − 29, 7 × 9)", "Máy tính bảng: bàn phím không tự bật lên ở ô nhập tên và tự đóng khi sang màn hình khác", "Giọng đọc qua mạng ổn định hơn (tải trước, tự thử lại, báo khi mạng yếu); bảng ℹ️ cho biết đang dùng giọng nào", "Sửa lỗi: đang khóa màn hình vẫn bấm Cập nhật ngay được", "Máy không có giọng tiếng Việt (vd máy tính bảng Huawei) thì tự đọc bằng giọng qua mạng","Máy tính bảng: nút 🔒 Khóa màn hình (toàn màn hình, nằm ngang), mở khóa bằng câu hỏi dành cho bố mẹ","Đổi phông chữ: chữ a, g viết kiểu chữ in như sách giáo khoa Việt Nam (dùng được cả khi không có mạng)","Có thêm bộ chạy trên máy tính bảng (mở bằng trình duyệt), sao lưu dữ liệu ra file","Tự báo khi có phiên bản mới, bấm một nút là cập nhật", "Có nút ⬅️ Trở về ngay trong lúc làm bài","Chọn lớp → chọn môn → bản đồ bài học, có nút Trở về", "Bài chưa học hiện mờ, phải học xong bài trước (và đạt bài kiểm tra từ 8 điểm) mới mở bài sau", "Bản đồ gom bài thành từng hàng theo cụm ôn tập / chủ đề", "Bộ sưu tập Thủy cung, Công viên khủng long, Khu vườn, Lâu đài: mỗi bộ 32 hình","Toán 5 – thêm Chủ đề 5: Một số hình phẳng, chu vi và diện tích (bài 25–29) và bài kiểm tra chủ đề 5","Toán 5 – thêm Chủ đề 4: Các phép tính với số thập phân (bài 19–24) và bài kiểm tra chủ đề 4","Toán 5 – thêm Chủ đề 3: Một số đơn vị đo diện tích (bài 15–18) và bài kiểm tra chủ đề 3","Lớp 5: hình vẽ mới dễ thương, chữ và ô nhập to hơn, không còn chữ bị hình che","Mở Lớp 5 – Toán 5: Chủ đề 1 (Ôn tập và bổ sung) và Chủ đề 2 (Số thập phân), bài 1–14", "Bàn phím số, ô phân số, hình minh họa và gợi ý cách làm", "Bài kiểm tra cuối mỗi chủ đề (10 câu, đạt từ 8 điểm)","Đổi tên thành Nhện Nhí Học Vui (Mầm non đến Lớp 5)", "3 mức tốc độ mới: Chậm, Vừa, Nhanh", "Thêm mục Thông tin tác giả và Cập nhật ứng dụng", "Tự sao lưu dữ liệu học của các bé"];
 const SPEEDS = { cham: { ic: '🐢', n: 'Chậm', rate: 1.1, k: 1 }, vua: { ic: '🚶', n: 'Vừa', rate: 1.35, k: .7 }, nhanh: { ic: '🐇', n: 'Nhanh', rate: 1.6, k: .5 } };
 const SPD = () => SPEEDS[(G.p && G.p.speed) || 'vua'] || SPEEDS.vua;
 const D = ms => Math.round(ms * SPD().k);
@@ -2155,7 +2155,7 @@ DB.load(); AU.music = DB.d.music !== false; AU.voice = DB.d.voice !== false;
 const G = { p: null, level: 1, stars: 0, unlocked: START };
 function saveProg() { if (G.p) { Object.assign(G.p, { level: G.level, stars: G.stars, unlocked: G.unlocked }); DB.save(); if (typeof LB !== 'undefined') LB.soon(G.p); } }
 const challengeReady = () => Math.floor((G.level - 1) / EVERY) > gifts() && !!nextGift();
-const pname = () => G.p ? G.p.name : 'Bé';
+const pname = () => G.p ? G.p.name : 'Con';
 addEventListener('pointerdown', () => AU.init(), true);
 
 /* ═════════════════ CẢNH NỀN ═════════════════ */
@@ -2257,8 +2257,8 @@ function showHome() {
   const ps = [...DB.d.players].sort((a, b) => (a.id === DB.d.last ? -1 : b.id === DB.d.last ? 1 : 0));
   let h = ps.slice(0, 8).map(p => `<div class="pcard" data-id="${p.id}">${avatar(p.avatar)}<b>${esc(p.name)}</b><small>Màn ${p.level} • ⭐ ${p.stars}</small></div>`).join('');
   const first = !DB.d.players.length;   // máy mới: nói rõ game có gì, mời bắt đầu
-  $('#homeH').textContent = first ? 'Chào mừng bé! 👋' : 'Ai đang chơi nào? 👋';
-  $('#homeIntro').textContent = first ? 'Học chữ, học số, tập viết, tô màu và giải toán – từ Mầm non đến Lớp 5. Bấm “Bắt đầu”, nhập tên bé là chơi được ngay.' : '';
+  $('#homeH').textContent = first ? 'Chào mừng con! 👋' : 'Ai đang chơi nào? 👋';
+  $('#homeIntro').textContent = first ? 'Học chữ, học số, tập viết, tô màu và giải toán – từ Mầm non đến Lớp 5. Bấm “Bắt đầu”, nhập tên con là chơi được ngay.' : '';
   h += `<div class="pcard new" id="newP"><div class="plus">＋</div><b>${first ? 'Bắt đầu' : 'Bạn mới'}</b><small style="color:#3f8f25">Tạo hồ sơ</small></div>`;
   $('#plist').innerHTML = h; $('#plist').classList.toggle('first', first);
   document.querySelectorAll('.pcard[data-id]').forEach(c => c.onclick = () => startPlayer(DB.d.players.find(p => p.id === c.dataset.id)));
@@ -2274,7 +2274,7 @@ function showCreate(p) {
   const f = { avatar: p ? p.avatar : 'nhen', gender: p ? p.gender || '' : '', age: p ? p.age || 0 : 0, grade: p ? p.grade || 'l1' : 'l1',
     themes: p && p.themes && p.themes.length ? p.themes.slice(0, 1) : [homeTheme()], speed: p ? p.speed || 'vua' : 'vua' };
   let page = 1;
-  $('#cTitle').textContent = p ? 'Hồ sơ của bé ✏️' : 'Chào bạn mới! ✨';
+  $('#cTitle').textContent = p ? 'Hồ sơ của con ✏️' : 'Chào con! ✨';
   // máy cảm ứng (máy tính bảng): không tự bật bàn phím, bố mẹ chạm vào ô tên mới hiện bàn phím
   const inp = $('#nameInput'); inp.value = p ? p.name : ''; if (!matchMedia('(pointer: coarse)').matches) setTimeout(() => inp.focus(), 100);
   $('#cErr').textContent = '';
@@ -2282,7 +2282,7 @@ function showCreate(p) {
     el.innerHTML = items.map(([v, label]) => `<button class="chipb ${v === cur ? 'on' : ''}" data-v="${v}">${label}</button>`).join('');
     el.querySelectorAll('.chipb').forEach(b => b.onclick = () => { onPick(b.dataset.v); AU.sfx('pop', 2); });
   };
-  const renderGender = () => chips($('#cGender'), [['nam', '👦 Bé trai'], ['nu', '👧 Bé gái']], f.gender, v => { f.gender = v; renderGender(); });
+  const renderGender = () => chips($('#cGender'), [['nam', '👦 Con trai'], ['nu', '👧 Con gái']], f.gender, v => { f.gender = v; renderGender(); });
   const renderAge = () => chips($('#cAge'), [4, 5, 6, 7, 8, 9, 10].map(a => [String(a), a + ' tuổi']), String(f.age), v => { f.age = +v; f.grade = AGE_GRADE[v]; renderAge(); renderGrade(); });
   const renderGrade = () => chips($('#cGrade'), Object.entries(GRADES).map(([k, g]) => [k, g.n + (g.soon ? ' <small>🔜</small>' : '')]), f.grade, v => { f.grade = v; renderGrade(); });
   const renderSpeed = () => chips($('#cSpeed'), Object.entries(SPEEDS).map(([k, sp]) => [k, sp.ic + ' ' + sp.n]), f.speed, v => { f.speed = v; renderSpeed(); });
@@ -2302,13 +2302,13 @@ function showCreate(p) {
   renderGender(); renderAge(); renderGrade(); renderSpeed(); renderThemes();
   const name = () => inp.value.trim().replace(/\s+/g, ' ').slice(0, 14);
   const done = () => {
-    if (!f.themes.length) { $('#cErr').textContent = 'Bé chọn ít nhất 1 chủ đề mình thích nhé! 😊'; AU.sfx('wrong'); return; }
+    if (!f.themes.length) { $('#cErr').textContent = 'Con chọn ít nhất 1 chủ đề mình thích nhé! 😊'; AU.sfx('wrong'); return; }
     const data = { name: name(), avatar: f.avatar, gender: f.gender, age: f.age, grade: f.grade, themes: f.themes, speed: f.speed };
     if (p) { Object.assign(p, data); DB.save(); startPlayer(p); }
     else { const np = Object.assign({ id: String(Date.now()), level: 1, stars: 0, unlocked: START }, data); DB.d.players.push(np); DB.save(); startPlayer(np); }
   };
   const go = n => {
-    if (n === 2 && !name()) { $('#cErr').textContent = 'Bé hãy nhập tên của mình nhé! 😊'; AU.sfx('wrong'); inp.focus(); return; }
+    if (n === 2 && !name()) { $('#cErr').textContent = 'Con hãy nhập tên của mình nhé! 😊'; AU.sfx('wrong'); inp.focus(); return; }
     page = n; $('#cErr').textContent = ''; if (n === 2) inp.blur();
     $('#cp1').style.display = n === 1 ? '' : 'none'; $('#cp2').style.display = n === 2 ? '' : 'none';
     const b = $('#cBtns'); b.innerHTML = '';
@@ -2902,7 +2902,7 @@ function standings() {
 const rankOf = id => standings().findIndex(x => x.p.id === id) + 1;
 /* ── BẢNG XẾP HẠNG CHUNG (nhiều máy) ──
    Bố mẹ dán "mã gia đình" (NN1|địa chỉ cổng|khóa bí mật) một lần trên mỗi máy; mã chỉ lưu trên máy, không nằm trong file game.
-   Bé nào tạo hồ sơ là tự động có trong bảng chung; game tự gửi điểm (do game tính) sau mỗi bài khi có mạng. */
+   Con nào tạo hồ sơ là tự động có trong bảng chung; game tự gửi điểm (do game tính) sau mỗi bài khi có mạng. */
 // Cổng nhận điểm mặc định (bố mẹ chọn KHÔNG khóa: mọi máy tự có bảng xếp hạng chung, không cần nhập gì)
 const LB_DEFAULT = { u: 'https://script.google.com/macros/s/AKfycbzN4MGCp1BussRzGX4jfaArxLSSGfq8Z8pj7RiiTVrXKuPJvMIG-81hO3NVgomcfAzepQ/exec', k: '92601f54566a4729ba03446c7e10f6c6b7c392d0' };
 const LB = {
@@ -3043,7 +3043,7 @@ function showLBSet() {
   $('#infoPanel').innerHTML = `<div class="wtitle" style="color:var(--sky)">🌏 Bảng xếp hạng chung</div>
     <div class="infoBox">${c ? '✅ Máy này <b>đã kết nối</b> bảng xếp hạng chung.' : '⚪ Máy này <b>chưa kết nối</b>.'}
       <small>Dán <b>link riêng</b> bố mẹ được gửi (hoặc <b>mã gia đình</b> NN1|…). Mã chỉ lưu trên máy này.
-      Các bé tạo hồ sơ trên máy sẽ tự có trong bảng chung.</small></div>
+      Các con tạo hồ sơ trên máy sẽ tự có trong bảng chung.</small></div>
     <textarea id="lbCode" class="lbCode" placeholder="Dán link riêng: https://nctnchq.github.io/nhen-nhi-hoc-vui/#lb=…" autocomplete="off" spellcheck="false"></textarea>
     <div class="updMsg" id="lbMsg"></div>
     <div class="updRow"><button class="btn small" id="lbSave">💾 Lưu & kiểm tra</button>${c ? '<button class="btn gray small" id="lbDel">🗑️ Gỡ kết nối</button>' : ''}<button class="btn grape small" id="lbOk">👍 Đóng</button></div>`;
@@ -3058,7 +3058,7 @@ function showLBSet() {
     LB.call({ op: 'list' }).then(r => {
       if (!r || !r.ok) throw new Error(r && r.err || 'lỗi');
       DB.d.players.forEach(p => delete p.lbSent); DB.save(); LB.syncAll();
-      msg(`✅ Kết nối thành công! Bảng chung đang có ${r.rows.length} bạn. Các bé trên máy này sẽ được gửi điểm ngay.`); AU.sfx('tada');
+      msg(`✅ Kết nối thành công! Bảng chung đang có ${r.rows.length} bạn. Các con trên máy này sẽ được gửi điểm ngay.`); AU.sfx('tada');
     }).catch(e => { DB.d.lbc = old; DB.save(); msg('😿 Chưa kết nối được: ' + esc(e.message === 'Failed to fetch' ? 'không có mạng hoặc địa chỉ sai' : e.message) + '.'); });
   };
 }
@@ -3067,7 +3067,7 @@ $('#homeRank').onclick = () => { AU.init(); AU.sfx('tap'); showRank(); };
 
 /* ═════════════════ TÁC GIẢ & CẬP NHẬT ỨNG DỤNG ═════════════════
    Trình mở game (NhenNhiHocVui.exe) chạy một cổng nhỏ trên máy (127.0.0.1) và truyền ?port=…&tk=… vào trang.
-   Cập nhật chỉ thay file game, còn dữ liệu của các bé vẫn nằm nguyên chỗ cũ; trước khi thay luôn sao lưu dữ liệu ra file. */
+   Cập nhật chỉ thay file game, còn dữ liệu của các con vẫn nằm nguyên chỗ cũ; trước khi thay luôn sao lưu dữ liệu ra file. */
 const UPD = (() => {
   const q = new URLSearchParams(location.search), port = q.get('port'), tk = q.get('tk') || '';
   const api = port ? `http://127.0.0.1:${port}` : null;
@@ -3170,14 +3170,14 @@ const infoClose = () => { AU.sfx('tap'); $('#ovInfo').classList.remove('on'); };
 function showAuthor() {
   $('#infoPanel').innerHTML = `<div class="wtitle" style="color:var(--grape)">ℹ️ Thông tin ứng dụng</div>
     <div class="infoBox">🕷️ <b>Nhện Nhí Học Vui</b><small>Mầm non đến Lớp 5 • Tiếng Việt • Toán • Màu sắc</small>
-      ✏️ Tác giả: <b>Nguyễn Công Trung</b><br>✉️ congtrung127@gmail.com<small>Phiên bản ${APP_VER}<br>🗣️ Giọng đọc: ${VOICE.v ? 'có sẵn trong máy (' + esc(VOICE.v.name) + ')' : VOICE.net ? 'qua mạng (cần internet)' : 'không có'}<br>💡 Giữ màn hình sáng: ${AWAKE.lock ? 'đang bật ✅' : 'wakeLock' in navigator ? 'có (bật khi bé chạm màn hình)' : 'trình duyệt này không hỗ trợ'}</small></div>
+      ✏️ Tác giả: <b>Nguyễn Công Trung</b><br>✉️ congtrung127@gmail.com<small>Phiên bản ${APP_VER}<br>🗣️ Giọng đọc: ${VOICE.v ? 'có sẵn trong máy (' + esc(VOICE.v.name) + ')' : VOICE.net ? 'qua mạng (cần internet)' : 'không có'}<br>💡 Giữ màn hình sáng: ${AWAKE.lock ? 'đang bật ✅' : 'wakeLock' in navigator ? 'có (bật khi con chạm màn hình)' : 'trình duyệt này không hỗ trợ'}</small></div>
     <button class="btn grape" id="iOk">👍 Đóng</button>`;
   $('#ovInfo').classList.add('on'); $('#iOk').onclick = infoClose;
 }
 function showUpdate(auto) {
   const P = $('#infoPanel');
   P.innerHTML = `<div class="wtitle" style="color:var(--leaf)">🔄 Cập nhật ứng dụng</div>
-    <div class="infoBox">Phiên bản đang dùng: <b>${APP_VER}</b><small>Dữ liệu học của các bé được giữ nguyên và tự sao lưu trước khi cập nhật.</small></div>
+    <div class="infoBox">Phiên bản đang dùng: <b>${APP_VER}</b><small>Dữ liệu học của các con được giữ nguyên và tự sao lưu trước khi cập nhật.</small></div>
     <div class="updMsg" id="uMsg">⏳ Đang kiểm tra bản mới…</div><div id="uBody"></div>
     <div class="updRow"><button class="btn gray small" id="uBk">💾 Bản sao lưu</button><button class="btn grape small" id="uOk">👍 Đóng</button></div>`;
   $('#ovInfo').classList.add('on'); $('#uOk').onclick = infoClose;
@@ -3191,7 +3191,7 @@ function showUpdate(auto) {
     body(((r.notes || []).length ? `<ul class="updNotes">${r.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : '') +
       `<div class="updRow" style="margin-bottom:14px"><button class="btn" id="uGo">⬇️ Cập nhật ngay</button></div>`);
     $('#uGo').onclick = () => {
-      AU.sfx('tap'); $('#uGo').disabled = true; msg('💾 Đang sao lưu dữ liệu của các bé…');
+      AU.sfx('tap'); $('#uGo').disabled = true; msg('💾 Đang sao lưu dữ liệu của các con…');
       UPD.backup('truoc-cap-nhat').then(b => {
         if (!b || !b.ok) throw new Error('Không sao lưu được dữ liệu, chưa cập nhật để giữ an toàn.');
         msg('⬇️ Đang tải bản mới…'); return UPD.update();
@@ -3207,7 +3207,7 @@ function showUpdate(auto) {
 // Máy tính bảng: dữ liệu nằm trong trình duyệt → cho bố mẹ lưu ra file và khôi phục từ file
 function showBackupsWeb() {
   $('#infoPanel').innerHTML = `<div class="wtitle" style="color:var(--grape)">💾 Sao lưu dữ liệu</div>
-    <div class="infoBox">Dữ liệu học của các bé đang lưu trong trình duyệt của máy này.
+    <div class="infoBox">Dữ liệu học của các con đang lưu trong trình duyệt của máy này.
       <small>Đừng xoá dữ liệu trình duyệt. Thỉnh thoảng nên lưu ra file để phòng khi đổi máy hay cài lại.</small></div>
     <div class="updMsg" id="bMsg"></div>
     <div class="updRow" style="margin-bottom:14px"><button class="btn" id="wSave">💾 Lưu ra file</button><button class="btn blue" id="wLoad">📂 Khôi phục từ file</button></div>
@@ -3243,7 +3243,7 @@ function showNewVer(r) {
   if ($('#ovInfo').classList.contains('on')) return; // đang mở bảng khác thì chỉ để chấm đỏ
   $('#infoPanel').innerHTML = `<div class="wtitle" style="color:var(--leaf)">🎁 Có phiên bản mới!</div>
     <div class="infoBox">Bản mới: <b>${esc(r.ver)}</b> • Đang dùng: <b>${APP_VER}</b>
-      <small>Dữ liệu học của các bé được giữ nguyên và tự sao lưu trước khi cập nhật.</small></div>
+      <small>Dữ liệu học của các con được giữ nguyên và tự sao lưu trước khi cập nhật.</small></div>
     ${(r.notes || []).length ? `<div class="updMsg">✨ Có gì mới:</div><ul class="updNotes">${r.notes.slice(0, 4).map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
     <div class="updRow"><button class="btn" id="nvGo">⬇️ Cập nhật ngay</button><button class="btn gray small" id="nvLater">⏰ Để sau</button></div>`;
   $('#ovInfo').classList.add('on'); AU.sfx('tada');
@@ -3251,7 +3251,7 @@ function showNewVer(r) {
   $('#nvGo').onclick = () => { AU.init(); AU.sfx('tap'); showUpdate(true); };
 }
 /* ═════════════════ KHÓA MÀN HÌNH (chỉ bộ máy tính bảng) ═════════════════
-   Bật khóa: toàn màn hình + giữ nằm ngang; bé bấm "quay lại" hay vuốt thoát toàn màn hình thì game giữ lại / mời chạm để chơi tiếp.
+   Bật khóa: toàn màn hình + giữ nằm ngang; con bấm "quay lại" hay vuốt thoát toàn màn hình thì game giữ lại / mời chạm để chơi tiếp.
    Muốn tắt khóa phải trả lời một câu toán dành cho người lớn (căn bậc hai, lũy thừa – chương trình tiểu học chưa học). */
 const KL = {
   on: false,
@@ -3269,7 +3269,7 @@ const lkHide = () => $('#ovLock').classList.remove('on');
 function lockOn() {
   AU.sfx('tap'); KL.set(true); KL.trap(); goFull();
   $('#lockPanel').innerHTML = `<div class="wtitle" style="color:var(--coral)">🔒 Đã khóa màn hình</div>
-    <div class="infoBox">Bé chơi thoải mái, bấm “quay lại” hay vuốt ra ngoài cũng không thoát được game.
+    <div class="infoBox">Con chơi thoải mái, bấm “quay lại” hay vuốt ra ngoài cũng không thoát được game.
       <small>Muốn mở khóa: về màn hình chính của game, bấm “🔒 Đang khóa” (hoặc “Người lớn” → “Mở khóa màn hình”) rồi trả lời câu hỏi dành cho bố mẹ.</small></div>
     <button class="btn" id="lkOk">👍 Bắt đầu chơi</button>`;
   $('#ovLock').classList.add('on'); $('#lkOk').onclick = () => { AU.sfx('tap'); goFull(); lkHide(); };
@@ -3903,7 +3903,7 @@ const TOAN_ROWS = [
   [41, 'Ôn tập chung', 'Ôn tập chung', () => [Q([qTens, () => qMath('+', 10), () => q100('-', 2), qShape, qClock, qDays], 5)], 1],
 ];
 const CUR = { tv: [], toan: [], mau: [] };
-MAU_ROWS.forEach(([bai, name, short, cols, gens, rev]) => CUR.mau.push({ id: 'mau' + bai, bai, name, short, rev: !!rev, head: 'Màu sắc quanh em 🎨',
+MAU_ROWS.forEach(([bai, name, short, cols, gens, rev]) => CUR.mau.push({ id: 'mau' + bai, bai, name, short, rev: !!rev, head: 'Màu sắc quanh con 🎨',
   make: () => [Q(gens.map(g => () => g(cols)), 5)] }));
 TVL.forEach((r, i) => {
   const [bai, name, kind, , tone] = r;
@@ -4128,7 +4128,7 @@ CUR.mn_chu = MN_CHU.map((g, i) => ({ id: 'mnc' + (i + 1), bai: i + 1, name: g ==
   short: g === 'on' ? 'Ôn tập' : g.map(x => upFirst(x) + x).join(' '), rev: g === 'on', head: 'Mầm non – Làm quen chữ cái', make: () => mnChuLesson(i), traceOf: () => mnChuLesson(i).slice(-1)[0].items }));
 
 /* ═════════════════ MẦM NON – TÔ MÀU (tạo hình) ═════════════════
-   Bé chọn màu rồi chạm vào từng phần của tranh để tô; có bút vẽ tự do; tranh khuôn mặt thêm bộ phận còn thiếu;
+   Con chọn màu rồi chạm vào từng phần của tranh để tô; có bút vẽ tự do; tranh khuôn mặt thêm bộ phận còn thiếu;
    tranh kính mắt (STEAM) chọn kiểu mắt kính rồi tô. Vùng tô: phần tử có data-r. */
 const PAL = ['#ff6b6b', '#ff9f43', '#ffd23f', '#6cc24a', '#4d96ff', '#a06cd5', '#ff8fab', '#a0522d', '#8fd3ff', '#ffd9b8', '#3d2c5e', '#ffffff'];
 const PW = '#ffffff';   // màu ban đầu của vùng chưa tô
@@ -4438,7 +4438,7 @@ function openRecorder(key, title, onSaved) {
     <div class="updRow" style="margin-bottom:10px"><button class="btn coral" id="rcGo">⏺ Bắt đầu</button><button class="btn blue" id="rcPlay" disabled>▶️ Nghe lại</button></div>
     <input id="rcName" class="sgIn" maxlength="30" placeholder="Tên hiển thị, ví dụ: Mẹ bé Na">
     <label class="rcOk"><input type="checkbox" id="rcAgree"> Tôi đồng ý chia sẻ giọng đọc này cho các gia đình khác dùng app nghe</label>
-    <div class="updRow"><button class="btn small" id="rcSave" disabled>💾 Lưu cho bé nhà mình</button><button class="btn small grape" id="rcShare" disabled>📤 Lưu và chia sẻ</button><button class="btn gray small" id="rcX">✕ Thôi</button></div>`;
+    <div class="updRow"><button class="btn small" id="rcSave" disabled>💾 Lưu cho con nhà mình</button><button class="btn small grape" id="rcShare" disabled>📤 Lưu và chia sẻ</button><button class="btn gray small" id="rcX">✕ Thôi</button></div>`;
   $('#ovInfo').classList.add('on');
   const msg = t => { $('#rcMsg').innerHTML = t; };
   const old = RECV.own(key); if (old && old.name) $('#rcName').value = old.name;
@@ -4471,7 +4471,7 @@ function openRecorder(key, title, onSaved) {
       RECV.saveOwn(key, r); msg('⏳ Đang gửi bản ghi…'); $('#rcShare').disabled = true;
       return LB.call({ op: 'rec_up', song: key, name: r.name, dur: r.dur, mime: r.mime, b64: r.b64 }, 60000).then(x => {
         if (!x || !x.ok) throw new Error(x && x.err || 'lỗi');
-        AU.sfx('tada'); msg('🎉 Đã gửi! Bản ghi sẽ hiện cho các bé sau khi được <b>duyệt</b>. Trên máy nhà mình thì nghe được ngay.');
+        AU.sfx('tada'); msg('🎉 Đã gửi! Bản ghi sẽ hiện cho các con sau khi được <b>duyệt</b>. Trên máy nhà mình thì nghe được ngay.');
         setTimeout(() => { close(); onSaved && onSaved(r); }, 2600);
       });
     }).catch(e => { $('#rcShare').disabled = false; msg('😿 Chưa gửi được: ' + esc(e.message === 'Failed to fetch' ? 'không có mạng' : e.message || 'lỗi') + '. Bản ghi vẫn đã lưu trên máy.'); });
@@ -4492,8 +4492,8 @@ function startSongs() {
   const own = DB.d.songs || (DB.d.songs = {});
   let CNT = {}; if (LB.cfg) LB.call({ op: 'rec_counts' }).then(r => { if (r && r.ok && $('.song5')) { CNT = r.counts || {}; draw(); } }).catch(() => { });
   const draw = () => {
-    $('#board').innerHTML = `<div class="q5 song5"><div class="q5h"><span class="q5tag" style="background:var(--coral)">🎵 Bài hát &amp; bài thơ của bé</span></div>
-      <div class="sgInfo">Bài hát, bài thơ có tác giả nên game không có sẵn lời. Bố mẹ bấm <b>▶️ YouTube</b> cho bé nghe, hoặc bấm <b>✏️ Lời</b> để chép lời từ vở của cô vào — game sẽ đọc từng câu cho bé đọc theo.</div>
+    $('#board').innerHTML = `<div class="q5 song5"><div class="q5h"><span class="q5tag" style="background:var(--coral)">🎵 Bài hát &amp; bài thơ của con</span></div>
+      <div class="sgInfo">Bài hát, bài thơ có tác giả nên game không có sẵn lời. Bố mẹ bấm <b>▶️ YouTube</b> cho con nghe, hoặc bấm <b>✏️ Lời</b> để chép lời từ vở của cô vào — game sẽ đọc từng câu cho con đọc theo.</div>
       <div class="sgList">${songList().map((s, i, a) => { const o = own[s.t]; return `${i === 0 || a[i - 1].m !== s.m ? `<div class="sgHead">📅 ${esc(s.m)}</div>` : ''}<div class="sgRow"><span class="sgK">${s.k === 'tho' ? '📜 Thơ' : s.k === 'mua' ? '💃 Múa' : '🎵 Hát'}</span><b>${esc(s.t)}</b>
         <span class="sgBtns"><button class="btn small" data-play="${esc(s.t)}">🎧 Nghe${CNT['bh:' + s.t] ? ` <small>(${CNT['bh:' + s.t]} giọng)</small>` : ''}</button><a class="btn small ytb" href="${o && o.url ? esc(o.url) : s.u ? esc(s.u) : YT(s.k === 'mua' ? 'múa ' + s.t + ' mầm non' :(s.k === 'tho' ? 'bài thơ ' : 'bài hát ') + s.t + ' mầm non')}" target="_blank" rel="noopener">▶️ YouTube</a><button class="btn gray small" data-edit="${esc(s.t)}">✏️ Lời</button></span></div>`; }).join('')}</div>
       <div class="kpn"><button class="btn blue small" id="sgAdd">➕ Thêm bài khác</button><button class="btn" id="sgDone">✅ Xong</button></div></div>`;
@@ -4508,7 +4508,7 @@ function startSongs() {
       ${t ? '' : '<input id="sgT" class="sgIn" maxlength="60" placeholder="Tên bài hát / bài thơ">'}
       <textarea id="sgLyr" class="lbCode" style="height:200px;font-family:inherit;font-size:20px" placeholder="Chép lời bài vào đây, mỗi câu một dòng">${esc((o.lines || []).join('\n'))}</textarea>
       <input id="sgUrl" class="sgIn" placeholder="(Không bắt buộc) dán link YouTube của bài" value="${esc(o.url || '')}">
-      <div class="updMsg" style="font-size:15px">Lời bài chỉ lưu trên máy này để bé đọc theo, không gửi đi đâu.</div>
+      <div class="updMsg" style="font-size:15px">Lời bài chỉ lưu trên máy này để con đọc theo, không gửi đi đâu.</div>
       <div class="updRow"><button class="btn small" id="sgSave">💾 Lưu</button>${t && own[t] ? '<button class="btn gray small" id="sgDel">🗑️ Xóa lời</button>' : ''}<button class="btn grape small" id="sgX">✕ Thôi</button></div>`;
     $('#ovInfo').classList.add('on');
     $('#sgX').onclick = () => { AU.sfx('tap'); $('#ovInfo').classList.remove('on'); };
@@ -4526,7 +4526,7 @@ function startSongs() {
 CUR.mn_tr = [
   ...MN_TRUYEN.map((s, i) => ({ id: 'mnt_' + s.id, bai: i + 1, name: s.name, short: s.name, free: true, head: s.head || 'Truyện (ôn tháng 9 – 10)', make: s.make })),
   ...DONG_DAO.map((d, i) => ({ id: 'mnt_' + d.id, bai: MN_TRUYEN.length + i + 1, name: d.name, short: d.name.replace('Đồng dao: ', ''), free: true, head: 'Đồng dao', make: () => [{ t: 'poem', p: d }] })),
-  { id: 'mnt_bai', bai: MN_TRUYEN.length + DONG_DAO.length + 1, name: 'Bài hát & bài thơ của bé', short: 'Bài hát, bài thơ', free: true, head: 'Bài hát, bài thơ (tháng 9 – tháng 1)', make: () => [{ t: 'songs' }] },
+  { id: 'mnt_bai', bai: MN_TRUYEN.length + DONG_DAO.length + 1, name: 'Bài hát & bài thơ của con', short: 'Bài hát, bài thơ', free: true, head: 'Bài hát, bài thơ (tháng 9 – tháng 1)', make: () => [{ t: 'songs' }] },
 ];
 SUBJ.mn_tr = ['📚', 'Truyện, thơ, hát']; SUBJ_COL.mn_tr = '#6cc24a';
 GRADE_TABS.mn.push('mn_tr');
@@ -4671,7 +4671,7 @@ CUR.mn_kp = [
       () => { const k = pick(['tuyet', 'kem', 'banhkem']), ot = shuffle(['banhchung', 'lixi', 'hoadao', 'hoamai', 'denlong']).slice(0, 2);
         return { text: 'Cái nào <b>không phải</b> đồ ngày Tết?', say: 'Cái nào không phải đồ ngày Tết?', kind: 'card', opts: shuffle([k, ...ot]).map(x => ({ v: x, say: KP_OB[x][0], html: kpPic(x, 86) })), ans: k, ok: `${upFirst(KP_OB[k][0])} không phải đồ ngày Tết`, hint: 'Con tìm cái không có trong ngày Tết nhé!' }; },() => qKpCount(['hoadao', 'quat', 'lixi'], 8)], 8)] },
 ].map(l => ({ ...l, id: 'mnk' + l.bai }));
-SUBJ.mn_kp = ['🌏', 'Bé khám phá']; SUBJ_COL.mn_kp = '#14b8a6';
+SUBJ.mn_kp = ['🌏', 'Con khám phá']; SUBJ_COL.mn_kp = '#14b8a6';
 GRADE_TABS.mn.push('mn_kp');
 if ('speechSynthesis' in window) { const o = speechSynthesis.onvoiceschanged; speechSynthesis.onvoiceschanged = () => { o && o(); EN.pick(); }; }
 /* ═════════════════ LỚP 5 – TOÁN 5 (Kết nối tri thức) ═════════════════
@@ -5351,7 +5351,7 @@ const T5 = [
     QC('Năm nào cửa hàng bán được ít sản phẩm nhất?', ['2020', '2021', '2022', '2023'], 1, { stem: 'Trong bốn năm, một cửa hàng đã thống kê số sản phẩm bán được như bảng số liệu dưới đây.', vis: VZ.tbl([['Năm', '2020', '2021', '2022', '2023'], ['Số sản phẩm bán được', '2 873', '2 837', '3 293', '3 018']]) }),
     QC('a) Hỏi người bán hàng đã làm tròn doanh thu đến hàng nào?', ['Hàng chục nghìn', 'Hàng trăm nghìn', 'Hàng triệu'], 1, { stem: 'Cuối ngày, người bán hàng nói rằng: "Doanh thu cả ngày của cửa hàng được khoảng 2 500 000 đồng". Thực tế doanh thu cả ngày của cửa hàng là 2 545 000 đồng.', vis: EM('🏪', 70) + EM('💵', 60) }),
     QN('b) Hãy làm tròn doanh thu thực tế của cửa hàng (2 545 000 đồng) đến hàng chục nghìn.', '2 545 000 ≈ [2 550 000] đồng', { hint: 'Chữ số hàng nghìn là 5, nên làm tròn lên.' }),
-    QN('Rô-bốt lập số 863 749 bằng các tấm thẻ như hình. Em hãy đổi chỗ 2 tấm thẻ để nhận được một số lẻ lớn nhất.', 'Số lẻ lớn nhất: [873 649]', { vis: VZ.cards(['8', '6', '3', '7', '4', '9']) + RB(), hint: 'Số lẻ có chữ số tận cùng là 1, 3, 5, 7, 9. Con thử đưa chữ số lớn lên hàng cao hơn.' }),
+    QN('Rô-bốt lập số 863 749 bằng các tấm thẻ như hình. Con hãy đổi chỗ 2 tấm thẻ để nhận được một số lẻ lớn nhất.', 'Số lẻ lớn nhất: [873 649]', { vis: VZ.cards(['8', '6', '3', '7', '4', '9']) + RB(), hint: 'Số lẻ có chữ số tận cùng là 1, 3, 5, 7, 9. Con thử đưa chữ số lớn lên hàng cao hơn.' }),
   ] },
   { bai: 2, cd: 1, name: 'Ôn tập các phép tính với số tự nhiên', qs: () => [
     QN('Đặt tính rồi tính.', ['a) 7 318 + 3 191 = [10 509]', '83 500 − 28 150 = [55 350]', '681 + 14 609 = [15 290]'], { sol: VZ.col([['7', '3', '1', '8'], ['3', '1', '9', '1'], ['1', '0', '5', '0', '9']], '+') }),
@@ -5384,7 +5384,7 @@ const T5 = [
     QO('Cho các phân số {3/4}; {7/12}; {20/16}; {19/24}. a) Viết theo thứ tự từ bé đến lớn (chạm lần lượt).', ['{7/12}', '{3/4}', '{19/24}', '{20/16}'], { hint: 'Quy đồng mẫu số 48 rồi so sánh tử số.' }),
     QO('b) Viết các phân số {3/4}; {7/12}; {20/16}; {19/24} theo thứ tự từ lớn đến bé.', ['{20/16}', '{19/24}', '{3/4}', '{7/12}']),
     QC('Trong các môn thể thao trên, môn nào được học sinh khối 5 của trường tiểu học đó tham gia nhiều nhất?', [EM('🏸', 34) + ' Cầu lông: {1/3}', EM('⚽', 34) + ' Bóng đá: {2/5}', EM('🥋', 34) + ' Võ: {1/5}', EM('🏀', 34) + ' Bóng rổ: {4/15}'], 1, { stem: 'Cho biết số học sinh khối 5 tham gia các môn thể thao ở Câu lạc bộ thể thao của một trường tiểu học (so với số học sinh của khối 5).', rawOpts: 1, hint: 'Quy đồng mẫu số 15 rồi so sánh.' }),
-    QN('Đố em! Số?', '{3/8} < {[4]/8} < {4/7}', { hint: 'So sánh với {4/7}: {4/7} = {32/56}, còn {?/8} = {? × 7/56}.' }),
+    QN('Đố con! Số?', '{3/8} < {[4]/8} < {4/7}', { hint: 'So sánh với {4/7}: {4/7} = {32/56}, còn {?/8} = {? × 7/56}.' }),
   ] },
   { bai: 4, cd: 1, name: 'Phân số thập phân', kp: [
     { t: 'Đây là các phân số chỉ phần đã tô màu của mỗi hình.', h: `<div class="row5">${VZ.cap(VZ.vbar(3, 10, '#16a34a'), '{3/10}')}${VZ.cap(VZ.vbar(8, 10, '#facc15'), '{8/10}')}${VZ.cap(VZ.grid(10, 10, 57, '#0ea5e9', 20), '{57/100}')}</div><div class="note5">{3/10}; {8/10}; {57/100} là những phân số thập phân.<br>Các phân số thập phân có mẫu số là 10, 100, 1 000,…</div>` },
@@ -5412,7 +5412,7 @@ const T5 = [
     QN('Tính giá trị của biểu thức.', ['a) {9/7} × ({7/9} − {2/3}) = [[1/7]]', 'b) {20/24} + {10/4} : 3 = [[5/3]]']),
     QN('Hưởng ứng phong trào quyên góp sách vào thư viện trường học, lớp 5A quyên góp được 96 quyển sách, lớp 5B quyên góp được số quyển sách bằng {7/8} số quyển sách của lớp 5A. Hỏi cả lớp 5A và lớp 5B quyên góp được bao nhiêu quyển sách?', 'Cả hai lớp: [180] quyển', { vis: EM('📚', 64) + EM('🏫', 64), hint: 'Lớp 5B: 96 × {7/8} = 84 quyển.' }),
     QN('Tính bằng cách thuận tiện.', '{5/6} × {3/7} + {3/7} × {7/6} = [[6/7]]', { hint: '{3/7} × ({5/6} + {7/6})' }),
-    QC('Đố em! Từ băng giấy dài {2/3} m, làm thế nào lấy được đoạn băng giấy dài {1/2} m mà không dùng thước đo?', ['Gấp băng giấy làm 2 phần bằng nhau, lấy 1 phần', 'Gấp băng giấy làm 4 phần bằng nhau, lấy 3 phần', 'Gấp băng giấy làm 3 phần bằng nhau, lấy 2 phần'], 1, { vis: VZ.bar(3, 4, '#facc15', 320, 30), hint: 'Mỗi phần khi gấp 4 dài {2/3} : 4 = {1/6} m.', sol: '{2/3} : 4 = {1/6} (m); 3 phần dài {3/6} = {1/2} (m).' }),
+    QC('Đố con! Từ băng giấy dài {2/3} m, làm thế nào lấy được đoạn băng giấy dài {1/2} m mà không dùng thước đo?', ['Gấp băng giấy làm 2 phần bằng nhau, lấy 1 phần', 'Gấp băng giấy làm 4 phần bằng nhau, lấy 3 phần', 'Gấp băng giấy làm 3 phần bằng nhau, lấy 2 phần'], 1, { vis: VZ.bar(3, 4, '#facc15', 320, 30), hint: 'Mỗi phần khi gấp 4 dài {2/3} : 4 = {1/6} m.', sol: '{2/3} : 4 = {1/6} (m); 3 phần dài {3/6} = {1/2} (m).' }),
   ] },
   { bai: 6, cd: 1, name: 'Cộng, trừ hai phân số khác mẫu số', kp: [
     { t: 'a) Việt đổ {1/5} l nước, Mai đổ {1/2} l nước vào bình. Cả hai bạn đã đổ bao nhiêu phần lít nước vào bình?', h: `<div class="row5">${EM('🫗', 64)}${VZ.bar(2, 10, '#4d96ff', 300, 30)}${EM('🫗', 64)}${VZ.bar(5, 10, '#ff9f43', 300, 30)}</div><div class="note5">Quy đồng mẫu số: {1/5} = {2/10}; {1/2} = {5/10}<br>{1/5} + {1/2} = {2/10} + {5/10} = {7/10} (l)</div>` },
@@ -5538,11 +5538,11 @@ const T5 = [
     { t: 'Làm tròn số thập phân đến hàng phần mười, hàng phần trăm.', h: `<div class="row5">${EM('🍉', 60)}<span class="tag5">2,52 kg ≈ 2,5 kg</span></div><div class="note5">Phần mười: 2,52 → 2,5; 3,25 → 3,3; 1,57 → 1,6<br>Phần trăm: 6,324 → 6,32; 6,325 → 6,33; 6,327 → 6,33</div><div class="note5" style="background:#e0f2fe">Làm tròn đến hàng phần mười: so sánh chữ số hàng phần trăm với 5. Làm tròn đến hàng phần trăm: so sánh chữ số hàng phần nghìn với 5. Bé hơn 5 thì làm tròn xuống, còn lại thì làm tròn lên.</div>` },
   ], qs: () => [
     QN('Làm tròn các số thập phân đến số tự nhiên gần nhất.', ['42,305 ≈ [42]   513,59 ≈ [514]   0,806 ≈ [1]']),
-    QN('Chiều cao, cân nặng chuẩn của trẻ 10 tuổi theo Tổ chức Y tế Thế giới (WHO). Em hãy làm tròn các số đo trong bảng đến số tự nhiên gần nhất.', ['Trẻ trai: 137,8 cm ≈ [138] cm; 31,2 kg ≈ [31] kg', 'Trẻ gái: 138,6 cm ≈ [139] cm; 31,9 kg ≈ [32] kg'], { vis: VZ.tbl([['', 'Chiều cao (cm)', 'Cân nặng (kg)'], ['👦 Trẻ trai', '137,8', '31,2'], ['👧 Trẻ gái', '138,6', '31,9']]) }),
+    QN('Chiều cao, cân nặng chuẩn của trẻ 10 tuổi theo Tổ chức Y tế Thế giới (WHO). Con hãy làm tròn các số đo trong bảng đến số tự nhiên gần nhất.', ['Trẻ trai: 137,8 cm ≈ [138] cm; 31,2 kg ≈ [31] kg', 'Trẻ gái: 138,6 cm ≈ [139] cm; 31,9 kg ≈ [32] kg'], { vis: VZ.tbl([['', 'Chiều cao (cm)', 'Cân nặng (kg)'], ['👦 Trẻ trai', '137,8', '31,2'], ['👧 Trẻ gái', '138,6', '31,9']]) }),
     QN('Làm tròn các số thập phân 9,345; 21,663; 0,4571. a) Đến hàng phần mười.', ['9,345 ≈ [9,3]   21,663 ≈ [21,7]   0,4571 ≈ [0,5]'], { exact: 1 }),
     QN('Làm tròn các số thập phân 9,345; 21,663; 0,4571. b) Đến hàng phần trăm.', ['9,345 ≈ [9,35]   21,663 ≈ [21,66]   0,4571 ≈ [0,46]'], { exact: 1 }),
     QS('Đ, S? Làm tròn 139,7 đến số tự nhiên gần nhất.', ['a) Việt nói: Đường chéo màn hình ti vi dài khoảng 139 cm. [S]', 'b) Nam nói: Đường chéo màn hình ti vi dài khoảng 140 cm. [Đ]'], ['Đ', 'S'], { vis: EM('📺', 80) + `<span class="tag5">Đường chéo 55 inch = 139,7 cm</span>` + RB() }),
-    QN('Số Pi là một số đặc biệt trong lịch sử toán học, được biểu diễn bằng chữ cái Hy Lạp π. Đó là một số thập phân mà phần thập phân có rất nhiều chữ số: 3,141592… Em hãy làm tròn số Pi đến hàng phần mười, hàng phần trăm.', ['Đến hàng phần mười: [3,1]', 'Đến hàng phần trăm: [3,14]'], { vis: `<div class="pi5">π<small>3,141592…</small></div>`, exact: 1 }),
+    QN('Số Pi là một số đặc biệt trong lịch sử toán học, được biểu diễn bằng chữ cái Hy Lạp π. Đó là một số thập phân mà phần thập phân có rất nhiều chữ số: 3,141592… Con hãy làm tròn số Pi đến hàng phần mười, hàng phần trăm.', ['Đến hàng phần mười: [3,1]', 'Đến hàng phần trăm: [3,14]'], { vis: `<div class="pi5">π<small>3,141592…</small></div>`, exact: 1 }),
   ] },
   { bai: 14, cd: 2, name: 'Luyện tập chung', qs: () => [
     QN('Nêu số thập phân thích hợp.', ['Ba chục, bảy đơn vị, ba phần mười, sáu phần trăm, bốn phần nghìn: [37,364]', 'Năm trăm linh tám đơn vị, bốn mươi hai phần trăm: [508,42]']),
@@ -5590,7 +5590,7 @@ const T5 = [
     QN('Bác Tư có 1 ha đất. Bác đã dùng {9/10} mảnh đất để trồng cây, làm đường và phần còn lại để xây nhà. Hỏi bác Tư dùng bao nhiêu mét vuông đất để xây nhà?', 'Đất xây nhà: [1 000] m²', { vis: VZ.barM([[9, '#6cc24a'], [1, '#ff9f43']]) + icSVG('house', 70), hint: '1 ha = 10 000 m². Phần xây nhà là {1/10} mảnh đất.' }),
   ] },
   { bai: 17, cd: 3, name: 'Thực hành và trải nghiệm với một số đơn vị đo đại lượng', kp: [
-    { t: '👨‍👩‍👧 Cùng làm với bố mẹ: Nhà trường lên kế hoạch lát lại toàn bộ sàn các phòng học. Khối lớp Năm được giao nhiệm vụ đo và tính diện tích mặt sàn phòng học của các lớp, từ đó dự tính chi phí cho việc lát sàn.', h: `<div class="row5">${EM('👧', 64)}${EM('👦', 64)}${RB()}</div><div class="note5" style="text-align:left">1. a) Thực hành đo và tính diện tích mặt sàn phòng học của lớp em.<br>b) Tính số tiền mua gạch để lát mặt sàn phòng học lớp em. Mẫu gạch được chọn có dạng hình vuông cạnh 50 cm, được đóng theo hộp 4 viên, mỗi hộp có giá 140 000 đồng.<br>2. Giả sử các phòng học khác trong trường có diện tích mặt sàn bằng phòng học của lớp em. Tính số tiền để mua gạch lát lại mặt sàn của tất cả các phòng học trong trường em.</div><div class="note5" style="background:#e0f2fe">💡 Con dùng thước dây đo chiều dài, chiều rộng phòng (hoặc phòng ở nhà) cùng bố mẹ nhé! Mỗi viên gạch rộng 50 cm × 50 cm = 2 500 cm².</div>` },
+    { t: '👨‍👩‍👧 Cùng làm với bố mẹ: Nhà trường lên kế hoạch lát lại toàn bộ sàn các phòng học. Khối lớp Năm được giao nhiệm vụ đo và tính diện tích mặt sàn phòng học của các lớp, từ đó dự tính chi phí cho việc lát sàn.', h: `<div class="row5">${EM('👧', 64)}${EM('👦', 64)}${RB()}</div><div class="note5" style="text-align:left">1. a) Thực hành đo và tính diện tích mặt sàn phòng học của lớp con.<br>b) Tính số tiền mua gạch để lát mặt sàn phòng học lớp con. Mẫu gạch được chọn có dạng hình vuông cạnh 50 cm, được đóng theo hộp 4 viên, mỗi hộp có giá 140 000 đồng.<br>2. Giả sử các phòng học khác trong trường có diện tích mặt sàn bằng phòng học của lớp con. Tính số tiền để mua gạch lát lại mặt sàn của tất cả các phòng học trong trường con.</div><div class="note5" style="background:#e0f2fe">💡 Con dùng thước dây đo chiều dài, chiều rộng phòng (hoặc phòng ở nhà) cùng bố mẹ nhé! Mỗi viên gạch rộng 50 cm × 50 cm = 2 500 cm².</div>` },
   ], qs: () => [
     QN('Các bạn lớp 5A lên kế hoạch làm giá sách của lớp. Các bạn dự định đặt mua 4 tấm gỗ 200 cm × 25 cm và 10 tấm gỗ 25 cm × 40 cm. Loại gỗ công nghiệp được chọn có giá 250 000 đồng cho 1 m². Tính số tiền mua gỗ để làm giá sách đó.', ['4 tấm gỗ dài: [2] m²   10 tấm gỗ ngắn: [1] m²', 'Số tiền mua gỗ: [750 000] đồng'], { vis: VZ.tbl([['Tấm gỗ', 'Số lượng'], [VZ.rect(200, 25, '200 cm', '25 cm', { col: '#d99a4e' }), '4'], [VZ.rect(25, 40, '25 cm', '40 cm', { col: '#d99a4e' }), '10']]), hint: '200 × 25 = 5 000 cm²; 1 m² = 10 000 cm².', sol: '4 tấm dài: 200 × 25 × 4 = 20 000 cm² = 2 m²<br>10 tấm ngắn: 25 × 40 × 10 = 10 000 cm² = 1 m²<br>Số tiền: (2 + 1) × 250 000 = 750 000 (đồng)' }),
   ] },
@@ -5751,7 +5751,7 @@ const T5 = [
     QN('Một giếng nước có miệng giếng là một hình tròn bán kính 8 dm. Người ta xây thành giếng trên phần đất rộng 3 dm bao quanh miệng giếng (như hình). Tính diện tích phần đất xây thành giếng đó.', 'Diện tích thành giếng: [178,98] dm²', { vis: `<svg viewBox="-4 -4 228 228" style="width:200px"><circle cx="110" cy="110" r="110" fill="#9ca3af" stroke="${K}" stroke-width="3"/><circle cx="110" cy="110" r="80" fill="#bae6fd" stroke="${K}" stroke-width="3"/><line x1="110" y1="110" x2="190" y2="110" stroke="${K}" stroke-width="2"/><line x1="190" y1="110" x2="220" y2="110" stroke="#ef4444" stroke-width="3"/><text x="150" y="102" font-size="16" font-weight="800" text-anchor="middle">8 dm</text><text x="205" y="132" font-size="15" font-weight="800" text-anchor="middle">3 dm</text></svg>`, hint: 'Lấy diện tích hình tròn bán kính 11 dm trừ diện tích hình tròn bán kính 8 dm.' }),
   ] },
   { bai: 28, cd: 5, name: 'Thực hành và trải nghiệm đo, vẽ, lắp ghép, tạo hình', kp: [
-    { t: '👨‍👩‍👧 Cùng làm với bố mẹ: Tạo hình ngôi nhà, trồng hoa, nuôi gà.', h: `<div class="row5">${icSVG('house', 110)}${icSVG('flower', 80)}${EM('🐔', 70)}</div><div class="note5" style="text-align:left">1. Làm nhà: cắt các hình tam giác, hình thang, hình chữ nhật bằng giấy màu rồi dán để tạo hình ngôi nhà.<br>2. Trồng hoa, nuôi gà: cắt rồi dán để tạo hình các con gà và các bông hoa.<br>Hãy cùng chia sẻ ngôi nhà của em nhé!</div>` },
+    { t: '👨‍👩‍👧 Cùng làm với bố mẹ: Tạo hình ngôi nhà, trồng hoa, nuôi gà.', h: `<div class="row5">${icSVG('house', 110)}${icSVG('flower', 80)}${EM('🐔', 70)}</div><div class="note5" style="text-align:left">1. Làm nhà: cắt các hình tam giác, hình thang, hình chữ nhật bằng giấy màu rồi dán để tạo hình ngôi nhà.<br>2. Trồng hoa, nuôi gà: cắt rồi dán để tạo hình các con gà và các bông hoa.<br>Hãy cùng chia sẻ ngôi nhà của con nhé!</div>` },
     { t: '👨‍👩‍👧 Cùng làm với bố mẹ: Trò chơi xếp hình (7 miếng ghép) và gấp thuyền buồm.', h: `<div class="row5">${POLY([[0, 0], [160, 0], [160, 160], [0, 160]], [], { w: 160, h: 160, size: 170, fill: '#fca5a5', stroke: '#fff', lines: [[0, 0, 160, 160, '#fff'], [160, 0, 0, 160, '#fff'], [80, 0, 160, 80, '#fff']] })}${POLY([[30, 60], [160, 60], [130, 90], [60, 90]], [], { w: 160, h: 90, size: 170, fill: '#fbcfe8', stroke: '#db2777', lines: [[95, 10, 95, 60, '#db2777']] })}</div><div class="note5" style="text-align:left">• Cắt hình vuông thành 7 miếng ghép rồi xếp thành con thỏ, người chạy, hình mũi tên.<br>• Gấp thuyền buồm: gấp đôi tờ giấy, gấp thành tam giác, gấp mép lên, mở thành hình vuông, gấp thành tam giác, tạo hình vuông rồi kéo hai góc ra để được thuyền buồm.</div>` },
   ], qs: () => [] },
   { bai: 29, cd: 5, name: 'Luyện tập chung', qs: () => [
@@ -6113,7 +6113,7 @@ const T5 = [
     QN('Trong hộp đáy vuông cạnh 15 cm, phần nước cao 15 cm. Thể tích phần nước là:', '[3 375] cm³', { vis: TANK(120, 120, 60, 1, '15 cm', '15 cm', '15 cm', { col: '#fca5a5' }), hint: '15 × 15 × 15' }),
   ] },
   { bai: 54, cd: 9, name: 'Thực hành tính toán và ước lượng thể tích một số hình khối', kp: [
-    { t: '👨‍👩‍👧 Cùng làm với bố mẹ: trò chơi "Đường đua" đoán thể tích.', h: `<div class="row5">${EM('📦', 80)}${EM('🥛', 70)}${EM('🎁', 80)}</div><div class="note5">1. Tìm vài chiếc hộp trong nhà: hộp sữa, hộp giày, hộp bánh…<br>2. Bố mẹ đọc một số đo thể tích, ví dụ 1 dm³.<br>3. Bé chọn chiếc hộp có thể tích gần bằng số đo đó nhất.<br>4. Đo rồi tính lại. Đúng thì được 1 điểm, chơi 5 lượt nhé!</div>` },
+    { t: '👨‍👩‍👧 Cùng làm với bố mẹ: trò chơi "Đường đua" đoán thể tích.', h: `<div class="row5">${EM('📦', 80)}${EM('🥛', 70)}${EM('🎁', 80)}</div><div class="note5">1. Tìm vài chiếc hộp trong nhà: hộp sữa, hộp giày, hộp bánh…<br>2. Bố mẹ đọc một số đo thể tích, ví dụ 1 dm³.<br>3. Con chọn chiếc hộp có thể tích gần bằng số đo đó nhất.<br>4. Đo rồi tính lại. Đúng thì được 1 điểm, chơi 5 lượt nhé!</div>` },
   ], qs: () => [
     QN('Lớp 5A đựng mỗi chậu cây trong một hộp hình lập phương cạnh 2 dm. Thể tích của hộp là:', '[8] dm³', { vis: EM('🪴', 70) + BOX3(110, 110, 60, '2 dm', '2 dm', '2 dm', '#fed7aa') }),
     QN('Ước lượng: thùng dài 6 dm, rộng 4 dm, cao 4 dm xếp được bao nhiêu hộp lập phương cạnh 2 dm?', 'Xếp được [12] hộp', { vis: BOX3(190, 130, 90, '6 dm', '4 dm', '4 dm', '#fed7aa'), hint: 'Dài xếp 3 hộp, rộng 2 hộp, cao 2 hộp.' }),
@@ -6232,11 +6232,11 @@ const T5 = [
     QN('Tàu hoả rời ga A lúc 6 giờ 10 phút, đến ga B lúc 10 giờ 40 phút với vận tốc 80 km/h. Khoảng cách giữa hai ga là:', ['Thời gian đi: [4,5] giờ', 'Khoảng cách: [360] km'], { vis: ROAD([['🚂', '6 giờ 10'], ['🚉', '10 giờ 40']], ['? km']), hint: '4 giờ 30 phút = 4,5 giờ' }),
   ] },
   { bai: 61, cd: 10, name: 'Thực hành tính toán và ước lượng về vận tốc, quãng đường, thời gian trong chuyển động đều', kp: [
-    { t: '👨‍👩‍👧 Cùng làm với bố mẹ: đo vận tốc đi bộ của bé.', h: `<div class="row5">${EM('🚶', 70)}${EM('⏱️', 70)}</div><div class="note5">1. Đo một đoạn đường dài 40 m ở sân hoặc vỉa hè.<br>2. Bé đi bộ hết đoạn đó, bố mẹ bấm giờ.<br>3. Tính vận tốc: 40 : số giây.<br>4. Bé đi một vòng quanh sân, bấm giờ rồi ước lượng chu vi sân:<br>vận tốc × số giây đi một vòng.</div>` },
+    { t: '👨‍👩‍👧 Cùng làm với bố mẹ: đo vận tốc đi bộ của con.', h: `<div class="row5">${EM('🚶', 70)}${EM('⏱️', 70)}</div><div class="note5">1. Đo một đoạn đường dài 40 m ở sân hoặc vỉa hè.<br>2. Con đi bộ hết đoạn đó, bố mẹ bấm giờ.<br>3. Tính vận tốc: 40 : số giây.<br>4. Con đi một vòng quanh sân, bấm giờ rồi ước lượng chu vi sân:<br>vận tốc × số giây đi một vòng.</div>` },
   ], qs: () => [
     QN('Một bạn đi bộ 40 m hết 31 giây. Vận tốc của bạn (làm tròn đến một chữ số ở phần thập phân) là:', '[1,3] m/s', { vis: ROAD([['🚶', '0 giây'], ['⏱️', '31 giây']], ['40 m']), hint: '40 : 31 = 1,29…' }),
     QN('Bạn đó đi một vòng quanh sân trường hết 125 giây với vận tốc khoảng 1,3 m/s. Chu vi sân trường khoảng:', '[162,5] m', { vis: EM('🏫', 90), hint: '1,3 × 125' }),
-    QC('Từ trường em đến trường bạn có hai con đường. Đi đường nào hết ít thời gian hơn?', ['Con đường thứ nhất', 'Con đường thứ hai'], 0, { vis: VZ.tbl([['Con đường', 'Quãng đường', 'Vận tốc'], ['Thứ nhất', '180 km', '80 km/h'], ['Thứ hai', '160 km', '50 km/h']], 1), hint: 'Đường thứ nhất: 2,25 giờ. Đường thứ hai: 3,2 giờ.' }),
+    QC('Từ trường con đến trường bạn có hai con đường. Đi đường nào hết ít thời gian hơn?', ['Con đường thứ nhất', 'Con đường thứ hai'], 0, { vis: VZ.tbl([['Con đường', 'Quãng đường', 'Vận tốc'], ['Thứ nhất', '180 km', '80 km/h'], ['Thứ hai', '160 km', '50 km/h']], 1), hint: 'Đường thứ nhất: 2,25 giờ. Đường thứ hai: 3,2 giờ.' }),
     QN('Con đường thứ nhất dài 180 km, xe đi với vận tốc 80 km/h. Thời gian đi là:', ['180 : 80 = [2,25] (giờ)', '2,25 giờ = [2] giờ [15] phút'], { vis: EM('🚌', 90) }),
     QN('Đường dài 180 km. Xe đi 1 giờ với vận tốc 80 km/h thì dừng nghỉ. Điểm nghỉ cách nơi đến bao nhiêu ki-lô-mét?', '[100] km', { vis: ROAD([['🏫', 'Trường'], ['🚌', 'Nghỉ'], ['🌳', 'Nơi đến']], ['80 km', '? km']) }),
     QN('Nghỉ xong, xe đi 100 km còn lại hết 1 giờ 36 phút. Vận tốc của xe là:', ['1 giờ 36 phút = [1,6] giờ', 'Vận tốc: [62,5] km/h'], { vis: ROAD([['🚌', 'Nghỉ'], ['🌳', 'Nơi đến']], ['100 km']) }),
@@ -6309,13 +6309,13 @@ const T5 = [
   { bai: 66, cd: 11, name: 'Thực hành và trải nghiệm thu thập, phân tích, biểu diễn các số liệu thống kê', kp: [
     { t: '👨‍👩‍👧 Cùng làm với bố mẹ: gieo xúc xắc chia việc nhà.', h: `<div class="row5">${DIE(1)}${DIE(2)}${DIE(4)}${DIE(6)}</div><div class="note5">1 chấm: quét nhà. 2 chấm: lau cửa.<br>3 hoặc 4 chấm: kê bàn ghế. 5 hoặc 6 chấm: trang trí.<br>Cả nhà lần lượt gieo rồi ghi kết quả vào bảng.</div>` },
     { t: '👨‍👩‍👧 Cùng làm với bố mẹ: đổi đồ cũ lấy cây xanh.', h: `<div class="row5">${EM('👕', 60)}${EM('👖', 60)}${EM('📅', 60)}${EM('🪴', 60)}</div><div class="note5">Cùng bố mẹ gom quần áo và lịch cũ.<br>Phân loại, đếm rồi ghi vào bảng. Sau đó tặng cho người cần nhé!</div>` },
-    { t: '👨‍👩‍👧 Cùng làm với bố mẹ: khảo sát điều em nhớ nhất.', h: `<div class="row5">${EM('🏫', 60)}${EM('👧', 60)}${EM('📚', 60)}</div><div class="note5">Hỏi bạn bè: nhớ nhất điều gì ở trường tiểu học?<br>Khuôn viên trường, bạn bè, thầy cô hay thư viện?<br>Ghi số bạn chọn vào bảng.</div>` },
+    { t: '👨‍👩‍👧 Cùng làm với bố mẹ: khảo sát điều con nhớ nhất.', h: `<div class="row5">${EM('🏫', 60)}${EM('👧', 60)}${EM('📚', 60)}</div><div class="note5">Hỏi bạn bè: nhớ nhất điều gì ở trường tiểu học?<br>Khuôn viên trường, bạn bè, thầy cô hay thư viện?<br>Ghi số bạn chọn vào bảng.</div>` },
   ], qs: () => [
     QN('30 bạn gieo xúc xắc để chia nhóm trực nhật. Nhóm trang trí có bao nhiêu bạn?', [], { vis: () => VZ.tbl([['Nhóm', 'Số bạn'], ['Quét và lau sàn', '6'], ['Lau cửa', '4'], ['Kê bàn ghế', '9'], ['Trang trí lớp', '[11]']], 1), hint: '30 − 6 − 4 − 9' }),
     QC('Nhóm nào có nhiều bạn nhất?', ['Quét và lau sàn', 'Kê bàn ghế', 'Trang trí lớp'], 2, { vis: VZ.tbl([['Nhóm', 'Số bạn'], ['Quét và lau sàn', '6'], ['Lau cửa', '4'], ['Kê bàn ghế', '9'], ['Trang trí lớp', '11']], 1) }),
     QN('Trong 30 lần gieo, mặt 1 chấm xuất hiện 6 lần. Viết tỉ số của số lần ra mặt 1 chấm so với tổng số lần gieo:', '[[6/30]]', { vis: DIE(1, 110) }),
     QN('2 áo đổi 1 cây cà chua, 1 quần dài đổi 1 cây chà là, 2 quyển lịch đổi 1 cây bơ. Lớp góp 18 áo, 7 quần, 12 lịch. Đổi được bao nhiêu cây?', ['Cà chua: [9] cây   Chà là: [7] cây', 'Bơ: [6] cây'], { vis: EM('👕', 60) + EM('👖', 60) + EM('📅', 60) + EM('🪴', 60) }),
-    QC('Một lớp trả lời: điều gì ở trường khiến em nhớ nhất? Điều nào được nhiều bạn chọn nhất?', ['Khuôn viên', 'Bạn bè', 'Thầy cô', 'Thư viện'], 1, { vis: BARV(['Khuôn viên', 'Bạn bè', 'Thầy cô', 'Thư viện'], [5, 13, 9, 4], 15, 5) }),
+    QC('Một lớp trả lời: điều gì ở trường khiến con nhớ nhất? Điều nào được nhiều bạn chọn nhất?', ['Khuôn viên', 'Bạn bè', 'Thầy cô', 'Thư viện'], 1, { vis: BARV(['Khuôn viên', 'Bạn bè', 'Thầy cô', 'Thư viện'], [5, 13, 9, 4], 15, 5) }),
     QN('10 bạn chấm điểm ngôi trường: 5; 4; 5; 3; 5; 4; 5; 4; 5; 5. Điền số bạn:', [], { vis: () => VZ.tbl([['Số điểm', 'Số bạn'], ['3', '[1]'], ['4', '[3]'], ['5', '[6]']], 1) }),
     QN('10 bạn chấm: 1 bạn 3 điểm, 3 bạn 4 điểm, 6 bạn 5 điểm. Điểm trung bình là:', ['Tổng số điểm: [45]', 'Trung bình: [4,5] điểm'], { vis: EM('🏫', 90), hint: '3 + 4 × 3 + 5 × 6' }),
   ] },
@@ -6448,7 +6448,7 @@ const T5 = [
     QN('Tính: 9 phút 15 giây × 4', ['= 36 phút [60] giây', '= [37] phút'], { vis: COLT('×', '9 phút 15 giây', '4', '?') }),
     QN('Tính: 16 giờ 10 phút : 5', '[3] giờ [14] phút', { vis: `<div class="tag5">16 giờ 10 phút : 5 = ?</div>`, hint: '16 giờ : 5 được 3 giờ, dư 1 giờ. 60 + 10 = 70 phút.' }),
     QN('Tàu rời ga Hà Nội lúc 6 giờ 10 phút, đến ga Sài Gòn lúc 18 giờ ngày hôm sau. Tàu đi hết:', '[35] giờ [50] phút', { vis: ROAD([['🚂', 'Hà Nội'], ['🏁', 'Sài Gòn']], ['? giờ']), hint: '18 giờ ngày hôm sau là 24 + 18 = 42 giờ.' }),
-    QN('Đố em: từ bây giờ đến nửa đêm bằng {1/2} thời gian từ đầu ngày hôm nay đến bây giờ. Bây giờ là mấy giờ?', '[16] giờ', { vis: SEG([['Đã qua', 2], ['Còn lại', 1]], { sum: '24 giờ' }), hint: 'Chia 24 giờ thành 3 phần bằng nhau.' }),
+    QN('Đố con: từ bây giờ đến nửa đêm bằng {1/2} thời gian từ đầu ngày hôm nay đến bây giờ. Bây giờ là mấy giờ?', '[16] giờ', { vis: SEG([['Đã qua', 2], ['Còn lại', 1]], { sum: '24 giờ' }), hint: 'Chia 24 giờ thành 3 phần bằng nhau.' }),
   ] },
   { bai: 73, cd: 12, name: 'Ôn tập toán chuyển động đều', kp: [
     { t: 'Nhớ lại ba công thức.', h: `<div class="tag5">v = s : t</div><div class="tag5">s = v × t</div><div class="tag5">t = s : v</div><div class="note5">v là vận tốc, s là quãng đường, t là thời gian.</div>`, say: 'Nhớ lại ba công thức. Vận tốc bằng quãng đường chia cho thời gian. Quãng đường bằng vận tốc nhân với thời gian. Thời gian bằng quãng đường chia cho vận tốc.' },
@@ -6541,7 +6541,7 @@ CUR.toan5 = [];
 });
 
 /* ═════════════════ LỚP 5 NÂNG CAO (bộ sách Toán 5 ARC, 4 quyển) ═════════════════
-   Mở khi bé đạt từ 8 điểm ở cả 12 bài kiểm tra chủ đề của Toán 5.
+   Mở khi con đạt từ 8 điểm ở cả 12 bài kiểm tra chủ đề của Toán 5.
    Dữ liệu ở tools\arc5_q1.js …, chèn bằng: python -I tools\chen_arc5.py 1
    Mỗi mục: { id, tuan, name, kp?, qs }  hoặc phiếu cuối tuần { id, tuan, test: 1, name, short, qs } */
 const A5 = [], A5H = {};
@@ -7966,7 +7966,7 @@ function drawTrace() {
   $('#tTitle').textContent = isNum ? `Tập viết số ${num} ✍️` : `Tập viết ${wi.isVan ? 'vần' : 'chữ'} ${num} ✍️`;
   const gt = nextGift() ? THEMES[nextGift().t] : TH();
   $('#tHead').textContent = lessonMode ? '✍️ Tập viết' : `🎁 ${upFirst(gt.gn)} bí ẩn`;
-  $('#tSub').textContent = lessonMode ? 'Bé viết thật đẹp nhé!' : `Tô xong để mở khóa ${gt.gn} nhé!`;
+  $('#tSub').textContent = lessonMode ? 'Con viết thật đẹp nhé!' : `Tô xong để mở khóa ${gt.gn} nhé!`;
   $('#tMyst').innerHTML = lessonMode ? `<div class="tword">${T.items.map(x => x.v).join(' ')}</div>` : drawOb(nextGift()) + '<b>?</b>';
   $('#tLater').textContent = lessonMode ? 'Bỏ qua phần viết' : 'Để sau, chơi tiếp';
   $('#tChips').innerHTML = T.items.map((x, i) => `<div class="${i < T.i ? 'done' : i === T.i ? 'cur' : ''}" style="font-size:${String(x.v).length > 2 ? 24 : 34}px">${i < T.i ? '✔' : x.v}</div>`).join('');
